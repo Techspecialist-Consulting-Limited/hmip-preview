@@ -6,10 +6,11 @@ interface Props {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  error?: string;
 }
 
 /** Naira amount that groups thousands once the person leaves the field. */
-export function MoneyInput({ id, label, value, onChange }: Props) {
+export function MoneyInput({ id, label, value, onChange, error }: Props) {
   return (
     <TextInput
       id={id}
@@ -18,6 +19,7 @@ export function MoneyInput({ id, label, value, onChange }: Props) {
       inputMode="numeric"
       autoComplete="off"
       value={value}
+      errorMessage={error}
       onChange={(e) => onChange(e.target.value.replace(/[^\d,]/g, ''))}
       onBlur={() => {
         const n = parseAmount(value);

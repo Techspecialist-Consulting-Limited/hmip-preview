@@ -8,10 +8,8 @@ export type PropertyType = (typeof PROPERTY_TYPES)[number];
 export const HOMES = 'homes';
 export const isHome = (type: PropertyType) => type === 'House' || type === 'Apartment';
 
-/** Three independent decisions (FRS 6). None of them implies another. */
-export type SellerCheck = 'verified' | 'pending' | 'failed';
+/** FRS 6.2. Nothing in the app records 'registry-confirmed': no registry process has been agreed. */
 export type PropertyCheck = 'documents-submitted' | 'under-review' | 'review-completed' | 'registry-confirmed';
-export type Publication = 'draft' | 'submitted' | 'approved' | 'rejected' | 'withdrawn';
 export type SellerCategory = 'Individual property owner' | 'Estate agent' | 'Property developer';
 
 /** FRS 6.2 wording. "Verified property" is deliberately never used. */
@@ -31,11 +29,8 @@ export const PROPERTY_CHECKS: Record<PropertyCheck, { label: string; meaning: st
   },
 };
 
-export function sellerCheckLabel(seller: { sellerCategory: SellerCategory; sellerCheck: SellerCheck }): string {
-  const who = seller.sellerCategory === 'Estate agent' ? 'agency' : 'seller';
-  if (seller.sellerCheck === 'verified') return `Verified ${who}`;
-  return seller.sellerCheck === 'pending' ? `${who === 'agency' ? 'Agency' : 'Seller'} not yet verified` : `${who === 'agency' ? 'Agency' : 'Seller'} verification failed`;
-}
+/** Only listings from verified sellers are public, so this is the one public wording. */
+export const sellerCheckLabel = (l: { sellerCategory: SellerCategory }) => (l.sellerCategory === 'Estate agent' ? 'Verified agency' : 'Verified seller');
 
 /** Everything here may appear on a public page. Never add documents or seller identifiers (FRS 8). */
 export interface Listing {
@@ -56,7 +51,7 @@ export interface Listing {
   toilets?: number;
   sizeSqm: number;
   amenities: string[];
-  availability: 'Available' | 'Under offer';
+  availability: 'Available' | 'Under offer' | 'Sold' | 'Let';
   completion?: 'Completed' | 'Under construction';
   listedOn: string;
   updatedOn: string;
@@ -64,9 +59,8 @@ export interface Listing {
   photos: { src: string; alt: string }[];
   sellerName: string;
   sellerCategory: SellerCategory;
-  sellerCheck: SellerCheck;
+  sellerCheck: 'verified';
   propertyCheck: PropertyCheck;
-  publication: Publication;
 }
 
 export type SortOrder = 'newest' | 'price-low' | 'price-high';
@@ -88,8 +82,6 @@ export interface ListingQuery {
   sort?: SortOrder;
 }
 
-export const isPublic = (l: Listing) => l.publication === 'approved';
-
 export function searchListings(listings: readonly Listing[], q: ListingQuery): Listing[] {
   const words = (q.text ?? '').toLowerCase().split(/\s+/).filter(Boolean);
   const same = (wanted: string | undefined, actual: string) => !wanted || wanted === actual;
@@ -98,7 +90,8 @@ export function searchListings(listings: readonly Listing[], q: ListingQuery): L
   const matches = listings.filter((l) => {
     const haystack = `${l.reference} ${l.title} ${l.neighbourhood} ${l.city} ${l.lga} ${l.state}`.toLowerCase();
     return (
-      isPublic(l) &&
+      l.availability !== 'Sold' &&
+      l.availability !== 'Let' &&
       same(q.transaction, l.transaction) &&
       (q.type === HOMES ? isHome(l.type) : same(q.type, l.type)) &&
       same(q.state, l.state) &&

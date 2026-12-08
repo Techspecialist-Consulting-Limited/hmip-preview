@@ -1,39 +1,47 @@
 import { Button, Link, Textarea } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
-import { accountService } from '../services/accountService';
+import { enquiryService } from '../services/enquiryService';
+import { Problem, useAction } from './form';
 import { useAccount } from './hooks';
 
 /** Buyers enquire from the listing (FRS 4.4). Signing in returns them here. */
 export function EnquiryForm({ listingId }: { listingId: string }) {
   const account = useAccount();
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const [sent, setSent] = useState(false);
+  const [sentId, setSentId] = useState('');
+  const { problem, busy, run } = useAction();
 
   if (!account) {
-    return <Button href={`/sign-in?next=/homes/${listingId}`} variant="outline" fullWidth>Sign in to enquire</Button>;
+    const next = encodeURIComponent(`/homes/${listingId}#enquire`);
+    return (
+      <>
+        <Button href={`/sign-in?next=${next}`} fullWidth>Sign in to enquire</Button>
+        <p className="h-note"><a className="nds-link" href={`/register?role=buyer&next=${next}`}>Create a buyer account</a></p>
+      </>
+    );
   }
-  if (account.role !== 'buyer') return <p>Enquiries are sent from a buyer account.</p>;
-  if (sent) {
+  if (account.role !== 'buyer') return <p className="h-note">Enquiries are sent from a buyer account.</p>;
+  const existing = enquiryService.mine().find((e) => e.listingId === listingId);
+  if (sentId || existing) {
     return (
       <div role="status">
-        <p><strong>Enquiry sent.</strong></p>
-        <Link href="/account" standalone>View my enquiries</Link>
+        <p><strong>{sentId ? 'Enquiry sent.' : 'You have enquired about this property.'}</strong></p>
+        <Link href={`/account/enquiries/${sentId || existing!.id}`} standalone>View the conversation</Link>
       </div>
     );
   }
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (message.trim().length < 10) return setError('Write at least 10 characters.');
-    accountService.sendEnquiry(listingId, message);
-    setSent(true);
+    run(() => setSentId(enquiryService.send(listingId, message)));
   }
 
   return (
     <form onSubmit={submit} noValidate>
-      <Textarea id="enquiry" name="enquiry" label="Your message to the seller" rows={4} value={message} errorMessage={error} onChange={(e) => setMessage(e.target.value)} />
-      <Button type="submit" variant="outline">Send enquiry</Button>
+      <Textarea id="enquiry" name="enquiry" label="Your message to the seller" rows={4} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
+      <p className="h-note">The seller will see your name, email address and phone number.</p>
+      <Problem message={problem} />
+      <Button type="submit" disabled={busy}>Send enquiry</Button>
     </form>
   );
 }

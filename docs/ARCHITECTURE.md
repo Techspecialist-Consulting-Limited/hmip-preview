@@ -5,10 +5,10 @@ Single-page React app. No backend yet.
 ```
 src/
   app/        shell, routes, navigation, identity, styles
-  pages/      one file per route
+  pages/      one file per route; account/ is the signed-in workspace, review/ the local review desk
   ui/         reusable components and hooks
-  services/   async data access (the seam for a future API)
-  domain/     pure types and logic: loans, listing search, formatting
+  services/   data access and rule enforcement (the seam for a future API)
+  domain/     pure types and rules: accounts, properties, listings, enquiries, loans
   data/       sourced reference data; data/dev/ holds invented data
 ```
 
@@ -17,29 +17,74 @@ src/
 | Route | Page |
 | --- | --- |
 | `/` | Homepage |
-| `/homes`, `/homes/:id` | Property search and details, with buyer enquiries |
-| `/market` | Sourced housing indicators |
-| `/finance` | Affordability, loan comparison, repayments (`/calculators` redirects here) |
-| `/directory` | Housing market organisations |
-| `/resources`, `/resources/:slug` | Guides and publications |
-| `/about` | About, sources, photo credits (no NMRC contact details yet) |
+| `/homes`, `/homes/:id` | Catalogue and property details, enquiry and issue report |
+| `/market`, `/finance`, `/directory`, `/resources`, `/about` | Information pages (`/calculators` redirects to `/finance`) |
 | `/sell` | Seller entry point |
-| `/register`, `/sign-in`, `/account` | Buyer and seller accounts |
+| `/register`, `/sign-in`, `/recover` | Accounts and password reset |
+| `/account` | Seller overview; buyers go to their enquiries |
+| `/account/properties`, `…/new`, `…/:id`, `…/:id/edit` | Seller properties and the five-stage form |
+| `/account/verification` | Seller profile and verification |
+| `/account/enquiries`, `…/:id` | Conversations, for buyers and sellers |
+| `/account/settings` | Contact details and password |
+| `/local-review` | **Development only.** Stands in for the Admin Portal |
 
-## FRS gaps still open
+## Data layer
 
-- Property submission form and document upload (5, 8).
-- Seller listing management and seller replies to enquiries.
-- Simulated administrator decisions: verify a seller, review a property, approve publication (9). Until then a
-  seller account stays "awaiting review".
-- Issue reporting (10), password recovery, account editing.
-- Photographs for most listings (2.1, 2.3).
+`services/db.ts` is one versioned record set in `localStorage` (accounts, properties, enquiries, reports, audit,
+outbox). Uploaded files are in IndexedDB (`services/fileStore.ts`). Every workflow reads the same records, and tabs
+stay in step. Services check the signed-in account and ownership themselves; pages never pass a user id.
+
+## States kept separately
+
+| State | Where | Values | Set by |
+| --- | --- | --- | --- |
+| Seller verification | account | not submitted, submitted, more information, verified, rejected | reviewer |
+| Submission review | property | draft, submitted, in review, more information, approved, rejected | seller sends; reviewer decides |
+| Property checks | property | documents submitted, under review, review completed | submission and reviewer |
+| Publication | property | unpublished, published, withdrawn, suspended, removed | reviewer; seller may withdraw |
+| Availability | property | available, under offer, sold or let | seller |
+
+Registry confirmation exists in the type and wording but nothing can set it: no registry process is agreed.
+
+## Rules (enforced in services, covered by `services/workflow.test.ts`)
+
+- Only a verified seller can create, change or submit a property.
+- Publication needs a verified seller and an approved submission. Approval does not publish.
+- The public reads only `publicListing()`: published, with a verified seller. Documents and seller identifiers are
+  never copied into it. Sold and let properties leave search; an old link says what happened.
+- A published listing keeps its approved snapshot. Any change except availability needs review before it shows.
+- Withdrawing a seller's verification takes their listings offline.
+- A withdrawn listing returns only if the seller sends it for review again.
+- One account per email address. Enquiries are visible only to their buyer and seller.
+
+## Using the review desk
+
+Run `npm run dev` and open `http://localhost:5173/local-review` in a second tab. It verifies sellers, reviews,
+approves, publishes, suspends and removes properties, closes reports, shows password reset codes (the stand-in for
+email) and resets the sample data. It is not linked from the platform and production builds leave it out, so
+`npm run preview` cannot complete the review steps.
+
+## Decisions for NMRC
+
+- **Buyer verification** (FRS 3.3, 7.1): no policy is agreed, so it blocks nothing. The desk can record it.
+- **Seller evidence**: one supporting document, plus business name and registration number for agents and
+  developers. No government identifier is asked for. The approved procedure may differ.
+- **Property evidence**: at least one photograph and one document to submit.
+- **Publication requirements**: currently verified seller plus approved submission. A listing can be published
+  while its checks read "Under review". Decide whether completed checks should be required.
+- **Review approach**: administrator-led (FRS 6.3, approach one) until a registry route is agreed.
 
 ## Before production
 
-- Accounts and enquiries live in the browser's local storage. This is not real authentication, and enquiries reach
-  nobody. Replace `services/accountService.ts` with a server.
-- Listings are bundled into the browser app, including unpublished ones, which are only filtered on screen. A
-  server must enforce publication status, authentication and document access.
+- Everything is in the browser: it can be read or edited there. A server must provide authentication, authorisation,
+  publication rules, document storage and access, malware scanning, rate limiting and the audit trail.
+- Password reset needs a real email service. Passwords must be hashed server-side.
+- The Admin Portal must replace the review desk.
+- Sample data (`data/dev/`) is loaded into any browser that opens this build. Remove the seed before release.
 - No real documents or personal data should be put into this local build.
 - The host must serve `index.html` for unknown paths.
+
+## Not built
+
+Email or SMS notifications, changing a registered email address, deleting an account, reordering photographs beyond
+choosing the cover, clearing files left behind by replaced versions, and pagination of the catalogue.

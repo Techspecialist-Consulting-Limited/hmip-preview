@@ -50,7 +50,7 @@ puts the admin portal out of scope. The brief is followed until the stakeholders
 - Never invent official statistics or attribute synthetic data to an institution.
 - Sourced facts carry their source on screen and are logged in `docs/DATA.md`.
 - Invented data stays in `src/data/dev/`.
-- Seller verification, property verification and publication approval are three separate states.
+- Seller verification, submission review, property checks, publication and availability are separate states.
 - A simulated check must never read as registry confirmation or government certification.
 - Calculations, filters and counts must agree with each other everywhere.
 
@@ -65,4 +65,5 @@ puts the admin portal out of scope. The brief is followed until the stakeholders
 `npm run dev` (http://localhost:5173), `npm test`, `npm run typecheck`, `npm run build`, `npm run preview`.
 If Vitest fails with "reading 'config'" on Windows, run it from a path with an upper-case drive letter (`C:\`).
 
-See `docs/ARCHITECTURE.md` for structure and routes.
+See `docs/ARCHITECTURE.md` for structure, routes, states and rules. Review decisions are simulated at `/local-review`
+(development only); nothing in the public, buyer or seller screens may link to it or import `services/reviewService.ts`.

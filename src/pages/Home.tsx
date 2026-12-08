@@ -17,8 +17,7 @@ const HEADLINE_INDICATORS = ['deficit', 'urban', 'urban-growth', 'slums'];
 export function Home() {
   usePageTitle();
   const forSale = useAsync(() => listingService.search({ transaction: 'For sale', type: HOMES }), 'featured');
-  // Lead with listings that have a photograph; the rest keep their newest-first order.
-  const featured = forSale && [...forSale.data].sort((a, b) => b.photos.length - a.photos.length).slice(0, 3);
+  const featured = forSale?.data.slice(0, 3);
 
   return (
     <>

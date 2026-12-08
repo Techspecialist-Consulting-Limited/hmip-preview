@@ -3,8 +3,9 @@ import type { Listing } from '../../domain/listing';
 /**
  * DEVELOPMENT DATA. Every listing, seller and check result here is invented.
  * None of it comes from NMRC, a registry or a government body. See docs/DATA.md.
+ * Pictures are illustrations drawn by scripts/make-illustrations.mjs.
  */
-export const devListings: Listing[] = [
+export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boolean })[] = [
   {
     "id": "hm-101",
     "reference": "HMIP-000101",
@@ -29,18 +30,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-12-04",
     "updatedOn": "2026-12-04",
-    "description": "Second-floor flat in a gated block with a fitted kitchen and one parking space.",
+    "description": "Second-floor flat in a gated block with a fitted kitchen and one parking space. The block has a shared borehole and a gatehouse. Shops and a bus stop are within a short walk.",
     "photos": [
       {
-        "src": "/images/properties/abuja-flats.jpg",
-        "alt": "White block of flats with a dark tiled roof"
+        "src": "/images/dev/hm-101-1.svg",
+        "alt": "Illustration of the outside of a 2-bedroom flat"
+      },
+      {
+        "src": "/images/dev/hm-101-2.svg",
+        "alt": "Illustration of a living room"
       }
     ],
     "sellerName": "Northgate Homes",
     "sellerCategory": "Property developer",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-102",
@@ -67,18 +70,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-28",
     "updatedOn": "2026-11-28",
-    "description": "Three-bedroom terrace with a guest toilet, small rear yard and parking for two cars.",
+    "description": "Three-bedroom terrace with a guest toilet, small rear yard and parking for two cars. The living room opens to the yard, and all bedrooms have fitted wardrobes. Electricity is on a prepaid meter.",
     "photos": [
       {
-        "src": "/images/properties/abuja-terrace.jpg",
-        "alt": "Cream house with a black tiled roof"
+        "src": "/images/dev/hm-102-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom terraced house"
+      },
+      {
+        "src": "/images/dev/hm-102-2.svg",
+        "alt": "Illustration of a living room"
       }
     ],
     "sellerName": "Amina Bello",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-103",
@@ -106,18 +111,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-12",
     "updatedOn": "2026-11-12",
-    "description": "Five-bedroom house with staff quarters on a walled plot.",
+    "description": "Five-bedroom house with staff quarters on a walled plot. There are two living rooms, a study and a two-room staff quarters, with a borehole and parking for four cars.",
     "photos": [
       {
-        "src": "/images/properties/abuja-detached.jpg",
-        "alt": "Walled cream house with a grey roof and parking"
+        "src": "/images/dev/hm-103-1.svg",
+        "alt": "Illustration of the outside of a 5-bedroom detached house"
+      },
+      {
+        "src": "/images/dev/hm-103-2.svg",
+        "alt": "Illustration of a living room"
       }
     ],
     "sellerName": "Crestfield Properties",
     "sellerCategory": "Estate agent",
-    "sellerCheck": "verified",
-    "propertyCheck": "under-review",
-    "publication": "approved"
+    "propertyCheck": "under-review"
   },
   {
     "id": "hm-104",
@@ -142,13 +149,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-12-01",
     "updatedOn": "2026-12-01",
-    "description": "First-floor flat close to the rail station.",
-    "photos": [],
+    "description": "First-floor flat close to the rail station. The flat has a living and dining area, a fitted kitchen and a guest toilet. Water comes from a borehole.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-104-1.svg",
+        "alt": "Illustration of the outside of a 2-bedroom flat"
+      },
+      {
+        "src": "/images/dev/hm-104-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Tunde Adeyemi",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-105",
@@ -174,13 +188,20 @@ export const devListings: Listing[] = [
     "completion": "Under construction",
     "listedOn": "2026-11-20",
     "updatedOn": "2026-11-20",
-    "description": "Four-bedroom semi-detached house due for handover in mid 2027.",
-    "photos": [],
+    "description": "Four-bedroom semi-detached house due for handover in mid 2027. Buyers can choose internal finishes before handover. The close has one controlled entrance.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-105-1.svg",
+        "alt": "Illustration of the outside of a 4-bedroom semi-detached house"
+      },
+      {
+        "src": "/images/dev/hm-105-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Lagoonside Developments",
     "sellerCategory": "Property developer",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-106",
@@ -206,13 +227,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-30",
     "updatedOn": "2026-11-30",
-    "description": "Two-bedroom bungalow on a 300 square metre plot, a short drive from the expressway.",
-    "photos": [],
+    "description": "Two-bedroom bungalow on a 300 square metre plot, a short drive from the expressway. It has a living room, kitchen and store. The compound is walled and takes two cars.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-106-1.svg",
+        "alt": "Illustration of the outside of a 2-bedroom bungalow"
+      },
+      {
+        "src": "/images/dev/hm-106-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Ogunleye Estates",
     "sellerCategory": "Estate agent",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-107",
@@ -237,13 +265,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-10-27",
     "updatedOn": "2026-10-27",
-    "description": "Compact two-bedroom bungalow with room to extend.",
-    "photos": [],
+    "description": "Compact two-bedroom bungalow with room to extend. The plot leaves space at the back for another bedroom, subject to planning approval.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-107-1.svg",
+        "alt": "Illustration of the outside of a 2-bedroom bungalow"
+      },
+      {
+        "src": "/images/dev/hm-107-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Ifeoma Nwosu",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "pending",
-    "propertyCheck": "documents-submitted",
-    "publication": "approved"
+    "propertyCheck": "documents-submitted"
   },
   {
     "id": "hm-108",
@@ -270,13 +305,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-06",
     "updatedOn": "2026-11-06",
-    "description": "Four-bedroom detached house with a front garden and covered parking.",
-    "photos": [],
+    "description": "Four-bedroom detached house with a front garden and covered parking. There is a family lounge upstairs, a fitted kitchen with a store and a borehole in the compound.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-108-1.svg",
+        "alt": "Illustration of the outside of a 4-bedroom detached house"
+      },
+      {
+        "src": "/images/dev/hm-108-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Hillcrest Realty",
     "sellerCategory": "Estate agent",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-109",
@@ -301,13 +343,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-17",
     "updatedOn": "2026-11-17",
-    "description": "Ground-floor flat in a block of four.",
-    "photos": [],
+    "description": "Ground-floor flat in a block of four. The flat has a front veranda, a fitted kitchen and shared compound parking with space for a generator.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-109-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom flat"
+      },
+      {
+        "src": "/images/dev/hm-109-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Boma George",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "under-review",
-    "publication": "approved"
+    "propertyCheck": "under-review"
   },
   {
     "id": "hm-110",
@@ -333,13 +382,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-11-02",
     "updatedOn": "2026-11-02",
-    "description": "Three-bedroom bungalow with an enclosed courtyard.",
-    "photos": [],
+    "description": "Three-bedroom bungalow with an enclosed courtyard. Rooms open on to the courtyard. The house is on a graded road with a borehole in the compound.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-110-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom bungalow"
+      },
+      {
+        "src": "/images/dev/hm-110-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Dala Housing Cooperative",
     "sellerCategory": "Property developer",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-111",
@@ -365,13 +421,20 @@ export const devListings: Listing[] = [
     "completion": "Under construction",
     "listedOn": "2026-12-06",
     "updatedOn": "2026-12-06",
-    "description": "Terrace in a new close of eight houses, due for handover in early 2027.",
-    "photos": [],
+    "description": "Terrace in a new close of eight houses, due for handover in early 2027. Each house has its own parking bay and a small back yard. The close has a gatehouse.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-111-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom terraced house"
+      },
+      {
+        "src": "/images/dev/hm-111-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Ibadan Crest Homes",
     "sellerCategory": "Property developer",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-112",
@@ -397,13 +460,20 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-10-19",
     "updatedOn": "2026-10-19",
-    "description": "Three-bedroom semi-detached house on a tarred street.",
-    "photos": [],
+    "description": "Three-bedroom semi-detached house on a tarred street. The living room is downstairs with a guest toilet, and the bedrooms are upstairs, all with bathrooms.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-112-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom semi-detached house"
+      },
+      {
+        "src": "/images/dev/hm-112-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Musa Ibrahim",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-113",
@@ -427,13 +497,21 @@ export const devListings: Listing[] = [
     "completion": "Completed",
     "listedOn": "2026-12-07",
     "updatedOn": "2026-12-07",
-    "description": "Third-floor flat awaiting review.",
-    "photos": [],
+    "description": "Third-floor flat with three bedrooms, each with its own bathroom. The block has a gatehouse and shared parking.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-113-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom flat"
+      },
+      {
+        "src": "/images/dev/hm-113-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Bayo Ojo",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "pending",
     "propertyCheck": "documents-submitted",
-    "publication": "submitted"
+    "awaitingReview": true
   },
   {
     "id": "hm-114",
@@ -457,13 +535,20 @@ export const devListings: Listing[] = [
     "availability": "Available",
     "listedOn": "2026-12-05",
     "updatedOn": "2026-12-05",
-    "description": "Two-bedroom flat let by the year.",
-    "photos": [],
+    "description": "Two-bedroom flat let by the year. Rent is paid yearly. The flat has a fitted kitchen, a prepaid meter and a guard at the gate.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-114-1.svg",
+        "alt": "Illustration of the outside of a 2-bedroom flat"
+      },
+      {
+        "src": "/images/dev/hm-114-2.svg",
+        "alt": "Illustration of a living room"
+      }
+    ],
     "sellerName": "Mainland Lettings",
     "sellerCategory": "Estate agent",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   },
   {
     "id": "hm-115",
@@ -489,18 +574,20 @@ export const devListings: Listing[] = [
     "availability": "Available",
     "listedOn": "2026-11-25",
     "updatedOn": "2026-11-25",
-    "description": "Three-bedroom terrace let by the year.",
+    "description": "Three-bedroom terrace let by the year. Rent is paid yearly. The house has a fitted kitchen, a borehole and parking for two cars.",
     "photos": [
       {
-        "src": "/images/properties/abuja-block.jpg",
-        "alt": "Pink and white residential blocks"
+        "src": "/images/dev/hm-115-1.svg",
+        "alt": "Illustration of the outside of a 3-bedroom terraced house"
+      },
+      {
+        "src": "/images/dev/hm-115-2.svg",
+        "alt": "Illustration of a living room"
       }
     ],
     "sellerName": "Amina Bello",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "under-review",
-    "publication": "approved"
+    "propertyCheck": "under-review"
   },
   {
     "id": "hm-116",
@@ -518,13 +605,16 @@ export const devListings: Listing[] = [
     "availability": "Available",
     "listedOn": "2026-11-22",
     "updatedOn": "2026-11-22",
-    "description": "Level 600 square metre plot on an untarred access road.",
-    "photos": [],
+    "description": "Level 600 square metre plot on an untarred access road. The plot is a rectangle of about 20 by 30 metres, with houses already built on neighbouring plots.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-116-1.svg",
+        "alt": "Illustration of an open plot marked by boundary beacons"
+      }
+    ],
     "sellerName": "Ogunleye Estates",
     "sellerCategory": "Estate agent",
-    "sellerCheck": "verified",
-    "propertyCheck": "documents-submitted",
-    "publication": "approved"
+    "propertyCheck": "documents-submitted"
   },
   {
     "id": "hm-117",
@@ -546,12 +636,19 @@ export const devListings: Listing[] = [
     "availability": "Available",
     "listedOn": "2026-11-09",
     "updatedOn": "2026-11-09",
-    "description": "Ground-floor shop and office space on a main road.",
-    "photos": [],
+    "description": "Ground-floor shop and office space on a main road. The front opens to the road for customers, with an office, two toilets and space for a generator behind.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-117-1.svg",
+        "alt": "Illustration of a two-storey commercial building with a glazed shopfront"
+      },
+      {
+        "src": "/images/dev/hm-117-2.svg",
+        "alt": "Illustration of an open commercial floor"
+      }
+    ],
     "sellerName": "Boma George",
     "sellerCategory": "Individual property owner",
-    "sellerCheck": "verified",
-    "propertyCheck": "review-completed",
-    "publication": "approved"
+    "propertyCheck": "review-completed"
   }
 ];

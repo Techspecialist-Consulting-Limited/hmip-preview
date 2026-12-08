@@ -1,8 +1,9 @@
 import { Button, Link, Radio, RadioGroup, TextInput } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
-import { isBusiness, SELLER_CATEGORIES, validateRegistration, type FieldErrors, type Registration } from '../domain/account';
+import { SELLER_CATEGORIES, validateRegistration, type Errors, type Registration } from '../domain/account';
 import { accountService } from '../services/accountService';
+import { focusFirst, PasswordInput, Problem, useAction } from '../ui/form';
 import { useAccount, usePageTitle } from '../ui/hooks';
 import { nextPath } from './SignIn';
 
@@ -17,36 +18,23 @@ function RegisterForm({ role, next }: { role: Registration['role']; next: string
   const navigate = useNavigate();
   const account = useAccount();
   const [values, setValues] = useState<Registration>({ role, name: '', email: '', phone: '', password: '' });
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [problem, setProblem] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
+  const { problem, busy, run } = useAction();
+  // New sellers go straight to the next thing they have to do.
+  const destination = role === 'seller' && next === '/account' ? '/account/verification' : next;
 
-  if (account) return <Navigate to={next} replace />;
+  if (account) return <Navigate to={destination} replace />;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     const found = validateRegistration(values);
     setErrors(found);
-    const first = Object.keys(found)[0];
-    if (first) {
-      document.getElementById(first === 'category' ? 'category-0' : first)?.focus();
-      return;
-    }
-    const { error } = await accountService.register(values);
-    if (error) setProblem(error);
-    else navigate(next);
+    if (!focusFirst(found, { category: 'category-0' })) return;
+    if (await run(() => accountService.register(values))) navigate(destination);
   }
 
-  const field = (key: 'name' | 'email' | 'phone' | 'password' | 'businessName' | 'registrationNumber', label: string, type: 'text' | 'email' | 'tel' | 'password' = 'text', autoComplete?: string) => (
-    <TextInput
-      id={key}
-      name={key}
-      type={type}
-      label={label}
-      autoComplete={autoComplete}
-      value={values[key] ?? ''}
-      errorMessage={errors[key]}
-      onChange={(e) => setValues({ ...values, [key]: e.target.value })}
-    />
+  const field = (key: 'name' | 'email' | 'phone', label: string, type: 'text' | 'email' | 'tel', autoComplete: string) => (
+    <TextInput id={key} name={key} type={type} label={label} autoComplete={autoComplete} value={values[key]} errorMessage={errors[key]} onChange={(e) => setValues({ ...values, [key]: e.target.value })} />
   );
 
   return (
@@ -54,26 +42,23 @@ function RegisterForm({ role, next }: { role: Registration['role']; next: string
       <h1>Register as a {role}</h1>
       <form onSubmit={submit} noValidate>
         {role === 'seller' && (
-          <RadioGroup legend="I am an" errorMessage={errors.category}>
+          <RadioGroup legend="What kind of seller are you?" errorMessage={errors.category}>
             {SELLER_CATEGORIES.map((c, i) => (
               <Radio key={c} id={`category-${i}`} name="category" label={c} checked={values.category === c} onChange={() => setValues({ ...values, category: c })} />
             ))}
           </RadioGroup>
         )}
-        {field('name', 'Full name', 'text', 'name')}
+        {field('name', role === 'seller' ? 'Your full name' : 'Full name', 'text', 'name')}
         {field('email', 'Email address', 'email', 'email')}
         {field('phone', 'Phone number', 'tel', 'tel')}
-        {isBusiness(values.category) && (
-          <>
-            {field('businessName', 'Registered business name', 'text', 'organization')}
-            {field('registrationNumber', 'Business registration number')}
-          </>
-        )}
-        {field('password', 'Password', 'password', 'new-password')}
-        {problem && <p role="alert" className="h-error">{problem}</p>}
-        <Button type="submit">Create account</Button>
+        <PasswordInput id="password" label="Password" hint="At least 8 characters." autoComplete="new-password" value={values.password} error={errors.password} onChange={(password) => setValues({ ...values, password })} />
+        <Problem message={problem} />
+        <Button type="submit" disabled={busy}>Create account</Button>
       </form>
-      <Link href="/sign-in" standalone>Sign in instead</Link>
+      <Link href={`/sign-in?next=${encodeURIComponent(next)}`} standalone>I already have an account</Link>
+      <Link href={`/register?role=${role === 'seller' ? 'buyer' : 'seller'}`} standalone>
+        {role === 'seller' ? 'Register as a buyer instead' : 'Register as a seller instead'}
+      </Link>
     </div>
   );
 }

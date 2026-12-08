@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { accountService } from '../services/accountService';
+import { db } from '../services/db';
 
 export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
@@ -12,8 +13,12 @@ export function useMediaQuery(query: string): boolean {
   );
 }
 
+/** Re-renders when stored records change, here or in another tab. */
+export const useData = () => useSyncExternalStore(db.subscribe, () => `${db.revision()}:${db.sessionId()}`);
+
 /** `undefined` while loading. `key` must change whenever the request does. */
 export function useAsync<T>(load: () => Promise<T>, key: string): { data: T } | undefined {
+  const version = useData();
   const [result, setResult] = useState<{ key: string; data: T }>();
   useEffect(() => {
     let live = true;
@@ -21,14 +26,14 @@ export function useAsync<T>(load: () => Promise<T>, key: string): { data: T } | 
     return () => {
       live = false;
     };
-    // `load` is recreated each render; `key` identifies the request.
-  }, [key]);
+    // `load` is recreated each render; `key` and the data version identify the request.
+  }, [key, version]);
   return result?.key === key ? result : undefined;
 }
 
 /** The signed-in account, kept current across the app. */
 export function useAccount() {
-  useSyncExternalStore(accountService.subscribe, accountService.sessionEmail);
+  useData();
   return accountService.current();
 }
 

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router';
 import { parseAmount } from '../domain/format';
 import { HOMES, PROPERTY_TYPES, TRANSACTIONS, type SortOrder } from '../domain/listing';
 import { listingService, unique } from '../services/listingService';
-import { useAsync, usePageTitle } from '../ui/hooks';
+import { useAsync, useMediaQuery, usePageTitle } from '../ui/hooks';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { MoneyInput } from '../ui/MoneyInput';
 
@@ -16,6 +16,9 @@ export function Homes() {
   const [params, setParams] = useSearchParams();
   const get = (key: string) => params.get(key) ?? '';
   const [showMore, setShowMore] = useState(() => MORE.some((k) => params.has(k)));
+  // On small screens the filters fold away so results are not pushed off the page.
+  const compact = useMediaQuery('(max-width: 767px)');
+  const [showFilters, setShowFilters] = useState(false);
 
   const facets = useAsync(() => listingService.facets(), 'facets');
   const results = useAsync(
@@ -72,12 +75,28 @@ export function Homes() {
       onChange={(v) => set(key, parseAmount(v) ? String(parseAmount(v)) : '')}
     />
   );
-  const filtered = [...params.keys()].some((k) => k !== 'sort');
+  const chosen = [...params.keys()].filter((k) => k !== 'sort' && k !== 'q');
+  const filtered = chosen.length > 0 || params.has('q');
+  const clear = () => setParams({}, { replace: true });
+  const count = results?.data.length ?? 0;
+  const summary = [
+    `${count} ${count === 1 ? 'property' : 'properties'}`,
+    get('transaction') && get('transaction').toLowerCase(),
+    (get('neighbourhood') || get('city') || get('state')) && `in ${get('neighbourhood') || get('city') || get('state')}`,
+  ].filter(Boolean).join(' ');
 
   return (
     <div className="h-page nds-container">
       <h1>Find a property</h1>
-      <form className="h-filters" role="search" onSubmit={(e) => e.preventDefault()}>
+      <form className="h-keyword" role="search" aria-label="Search by words" onSubmit={(e) => e.preventDefault()}>
+        <TextInput id="q" name="q" type="search" label="Search by place, property or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
+        {compact && (
+          <Button type="button" variant="outline" aria-expanded={showFilters} aria-controls="filters" onClick={() => setShowFilters(!showFilters)}>
+            {showFilters ? 'Hide filters' : `Filters${chosen.length ? ` (${chosen.length})` : ''}`}
+          </Button>
+        )}
+      </form>
+      <form id="filters" className="h-filters" aria-label="Filters" hidden={compact && !showFilters} onSubmit={(e) => e.preventDefault()}>
         <Select id="transaction" name="transaction" label="Buy or rent" value={get('transaction')} onChange={(e) => set('transaction', e.target.value)}>
           <option value="">Both</option>
           {TRANSACTIONS.map((t) => <option key={t}>{t}</option>)}
@@ -95,7 +114,6 @@ export function Homes() {
         {money('maxPrice', 'Highest price')}
         {showMore && (
           <>
-            <TextInput id="q" name="q" label="Keyword or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
             {placeSelect('city', 'City')}
             {placeSelect('lga', 'Local government area')}
             {placeSelect('neighbourhood', 'Neighbourhood')}
@@ -124,11 +142,13 @@ export function Homes() {
       </form>
 
       <div className="h-results-bar">
-        <p role="status">{results && `${results.data.length} ${results.data.length === 1 ? 'property' : 'properties'}`}</p>
-        <Button variant="tertiary" size="sm" aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
-          {showMore ? 'Fewer filters' : 'More filters'}
-        </Button>
-        {filtered && <Button variant="tertiary" size="sm" onClick={() => setParams({}, { replace: true })}>Clear filters</Button>}
+        <p role="status">{results && summary}</p>
+        {(!compact || showFilters) && (
+          <Button variant="tertiary" size="sm" aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
+            {showMore ? 'Fewer filters' : 'More filters'}
+          </Button>
+        )}
+        {filtered && <Button variant="tertiary" size="sm" onClick={clear}>Clear filters</Button>}
         <Select id="sort" name="sort" label="Sort by" value={get('sort') || 'newest'} onChange={(e) => set('sort', e.target.value)}>
           <option value="newest">Newest</option>
           <option value="price-low">Lowest price</option>
@@ -140,7 +160,11 @@ export function Homes() {
       {results && (results.data.length ? (
         <PropertyGrid listings={results.data} />
       ) : (
-        <p className="h-lead">No properties match these filters. Try a wider price range or another state.</p>
+        <div className="h-empty">
+          <h3>No properties match</h3>
+          <p>Try a wider price range, another location or fewer features.</p>
+          {filtered && <Button variant="outline" onClick={clear}>Show all properties</Button>}
+        </div>
       ))}
     </div>
   );

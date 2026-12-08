@@ -58,8 +58,9 @@ describe('affordability', () => {
 describe('registration', () => {
   const buyer = { role: 'buyer', name: 'Ada Obi', email: 'ada@example.com', phone: '0803 123 4567', password: 'long-enough' } as const;
   it('accepts a complete buyer', () => expect(validateRegistration({ ...buyer })).toEqual({}));
-  it('requires business details from agents', () => {
-    expect(Object.keys(validateRegistration({ ...buyer, role: 'seller', category: 'Estate agent' }))).toEqual(['businessName', 'registrationNumber']);
+  it('asks sellers only for their category at registration', () => {
+    expect(Object.keys(validateRegistration({ ...buyer, role: 'seller' }))).toEqual(['category']);
+    expect(validateRegistration({ ...buyer, role: 'seller', category: 'Estate agent' })).toEqual({});
   });
   it('rejects bad contact details', () => {
     expect(Object.keys(validateRegistration({ ...buyer, email: 'x', phone: '123', password: 'short' }))).toEqual(['email', 'phone', 'password']);
@@ -67,9 +68,9 @@ describe('registration', () => {
 });
 
 describe('listings', () => {
-  it('shows only approved listings', async () => {
+  it('shows only published listings', async () => {
     const all = await listingService.search();
-    expect(all.every((l) => l.publication === 'approved')).toBe(true);
+    expect(all).toHaveLength(16);
     expect(await listingService.get('hm-113')).toBeUndefined();
   });
   it('combines filters and sorts', async () => {

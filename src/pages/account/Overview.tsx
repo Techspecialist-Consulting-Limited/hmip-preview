@@ -1,0 +1,62 @@
+import { Button } from '@nigerian-design-system/react';
+import { Navigate } from 'react-router';
+import { enquiryService } from '../../services/enquiryService';
+import { listingStatus } from '../../domain/property';
+import { propertyService } from '../../services/propertyService';
+import { usePageTitle } from '../../ui/hooks';
+import { PropertyRows } from './Properties';
+import { useWorkspace } from './Workspace';
+
+const NEXT_STEP = {
+  'not-submitted': ['Verify your account', 'HMIP checks who you are before you can list a property. Have a supporting document ready.', 'Start verification'],
+  submitted: ['HMIP is checking your details', 'You can list properties once your account is verified. There is nothing more to do for now.', 'See what you sent'],
+  'info-requested': ['HMIP needs more information', '', 'Reply to HMIP'],
+  rejected: ['Your account was not verified', '', 'Correct your details'],
+};
+
+export function Overview() {
+  usePageTitle('Overview');
+  const account = useWorkspace();
+  if (account.role !== 'seller') return <Navigate to="/account/enquiries" replace />;
+
+  if (account.verification !== 'verified') {
+    const [title, text, action] = NEXT_STEP[account.verification];
+    return (
+      <>
+        <h1>{title}</h1>
+        <p className="h-lead">{text || account.reviewMessage}</p>
+        <p><Button href="/account/verification" variant={account.verification === 'submitted' ? 'outline' : 'primary'}>{action}</Button></p>
+      </>
+    );
+  }
+
+  const properties = propertyService.mine();
+  const attention = properties.filter((p) => listingStatus(p).tone === 'action');
+  const unanswered = enquiryService.mine().filter((e) => e.messages.at(-1)?.from === 'buyer');
+
+  if (!properties.length) {
+    return (
+      <>
+        <h1>Add your first property</h1>
+        <p className="h-lead">Your account is verified. Have photographs and the title documents ready. You can save and finish later.</p>
+        <p><Button href="/account/properties/new">Add a property</Button></p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="h-section__head">
+        <h1>Overview</h1>
+        <Button href="/account/properties/new">Add a property</Button>
+      </div>
+      {unanswered.length > 0 && (
+        <p className="h-callout">
+          <a className="nds-link" href="/account/enquiries">{unanswered.length === 1 ? '1 enquiry is waiting' : `${unanswered.length} enquiries are waiting`} for your reply</a>
+        </p>
+      )}
+      <h2 className="h-subheading">{attention.length ? 'Waiting for you' : 'Recently updated'}</h2>
+      <PropertyRows properties={attention.length ? attention : properties.slice(0, 3)} />
+    </>
+  );
+}

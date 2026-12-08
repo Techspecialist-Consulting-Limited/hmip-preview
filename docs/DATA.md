@@ -45,19 +45,20 @@ growth and shortfall figures, not a quotation. NMRC should approve it.
 
 ## Invented development data
 
-`src/data/dev/listings.ts`: every property, price, seller name and check result is made up. District names are real; their city and local government assignments are not checked against an official gazetteer.
-Nothing there comes from NMRC, a registry or government. The interface carries no demo label by design, so do not
-publish this build.
+`src/data/dev/listings.ts`: every property, price, seller name and check result is made up. District names are real;
+their city and local government assignments are not checked against an official gazetteer. `data/dev/seed.ts` turns
+them into verified seller accounts (no password, `example.invalid` addresses, `SAMPLE-` registration numbers) and
+property records. Sixteen are published; one waits for review. Nothing there comes from NMRC, a registry or
+government. The interface carries no demo label by design, so do not publish this build.
 
 ## Images
 
 | File | Source | Licence |
 | --- | --- | --- |
 | `abuja-katampe-view.jpg` (homepage) | [Kritzolina, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Abuja_from_Katampe_hill_01.jpg) | CC BY-SA 4.0 |
-| `properties/*.jpg`, four crops | [Paulo SP, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stately_home_from_Katampe_Hill,_Abuja,_Nigeria_-_2019-11-08_-_IMG_9764.jpg) | CC BY-SA 4.0 |
 | `abakaliki-rooftops.jpg` | [Johnnybam, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elevated_View_of_Abakaliki_Cityscape_and_Residential_Neighborhoods_in_Akwa_Anambra_state.jpg) | CC BY-SA 4.0 |
 | `coat-of-arms.png` | [design.gov.ng](https://www.design.gov.ng/) | National emblem. NMRC must confirm it may use it |
+| `dev/*.svg` (sample listings) | Drawn by `scripts/make-illustrations.mjs` for this project | Original synthetic work |
 
-The property crops show real buildings that are **not** for sale. They illustrate four invented Abuja listings, are
-captioned "Illustrative photo" on the detail page (not on cards), and must be replaced by sellers' own photographs
-before any public release. The other listings show "Photo not supplied". No NMRC logo is used.
+Sample listings use illustrations, which cannot be mistaken for photographs of real property. Sellers' uploads are
+shown as uploaded. No NMRC logo is used.

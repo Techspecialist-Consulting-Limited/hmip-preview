@@ -1,5 +1,6 @@
-import { devListings } from '../data/dev/listings';
-import { isPublic, searchListings, type Listing, type ListingQuery } from '../domain/listing';
+import { searchListings, type Listing, type ListingQuery } from '../domain/listing';
+import { isGone, publicListing } from '../domain/property';
+import { db } from './db';
 
 type Place = Pick<Listing, 'state' | 'city' | 'lga' | 'neighbourhood'>;
 export interface Facets {
@@ -7,23 +8,30 @@ export interface Facets {
   amenities: string[];
 }
 
+function published(): Listing[] {
+  const { properties, accounts } = db.read();
+  const sellers = new Map(accounts.map((a) => [a.id, a]));
+  return properties.flatMap((p) => publicListing(p, sellers.get(p.sellerId)) ?? []);
+}
+
 /**
- * The only way pages read listings. Async so a real API can replace the
+ * The only way public pages read listings. Async so a real API can replace the
  * local data without changing callers. Unpublished listings never leave here.
  */
 export const listingService = {
   async search(query: ListingQuery = {}): Promise<Listing[]> {
-    return searchListings(devListings, query);
+    return searchListings(published(), query);
   },
+  /** Includes sold and let properties, so an old link can say what happened. */
   async get(id: string): Promise<Listing | undefined> {
-    return devListings.find((l) => l.id === id && isPublic(l));
+    return published().find((l) => l.id === id);
   },
-  /** Filter choices that actually occur in published listings. */
+  /** Filter choices that actually occur in listings a search can return. */
   async facets(): Promise<Facets> {
-    const published = devListings.filter(isPublic);
+    const listed = published().filter((l) => !isGone(l.availability));
     return {
-      places: published.map(({ state, city, lga, neighbourhood }) => ({ state, city, lga, neighbourhood })),
-      amenities: [...new Set(published.flatMap((l) => l.amenities))].sort(),
+      places: listed.map(({ state, city, lga, neighbourhood }) => ({ state, city, lga, neighbourhood })),
+      amenities: [...new Set(listed.flatMap((l) => l.amenities))].sort(),
     };
   },
 };

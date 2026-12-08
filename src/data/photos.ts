@@ -1,10 +1,4 @@
 /** Openly licensed photographs. Keep credit and licence with every use. */
-const stately = {
-  author: 'Paulo SP',
-  licence: 'CC BY-SA 4.0',
-  page: 'https://commons.wikimedia.org/wiki/File:Stately_home_from_Katampe_Hill,_Abuja,_Nigeria_-_2019-11-08_-_IMG_9764.jpg',
-};
-
 export const photos = {
   abuja: {
     src: '/images/abuja-katampe-view.jpg',
@@ -23,6 +17,3 @@ export const photos = {
     page: 'https://commons.wikimedia.org/wiki/File:Elevated_View_of_Abakaliki_Cityscape_and_Residential_Neighborhoods_in_Akwa_Anambra_state.jpg',
   },
 };
-
-/** Property pictures are cropped from one photograph and illustrate sample listings only. */
-export const propertyPhotoCredit = { ...stately, note: 'cropped' };

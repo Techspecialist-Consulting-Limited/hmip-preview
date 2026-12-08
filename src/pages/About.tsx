@@ -1,5 +1,5 @@
 import { loanProgrammes } from '../data/loanProgrammes';
-import { photos, propertyPhotoCredit } from '../data/photos';
+import { photos } from '../data/photos';
 import { indicators } from '../data/statistics';
 import { usePageTitle } from '../ui/hooks';
 
@@ -7,7 +7,7 @@ export function About() {
   usePageTitle('About HMIP');
   const all = [...indicators.map((i) => i.source), ...loanProgrammes.map((p) => p.source)];
   const sources = [...new Map(all.map((s) => [s.label, s])).values()];
-  const credits = [...Object.values(photos), { ...propertyPhotoCredit, place: 'Property pictures (cropped)' }];
+  const credits = Object.values(photos);
   return (
     <div className="h-page nds-container h-prose">
       <h1>About HMIP</h1>
