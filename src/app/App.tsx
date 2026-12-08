@@ -15,7 +15,11 @@ import { Guide } from '../pages/Guide';
 import { Home } from '../pages/Home';
 import { HomeDetail } from '../pages/HomeDetail';
 import { Homes } from '../pages/Homes';
-import { Market } from '../pages/Market';
+import { DataBank, DatasetDetail } from '../pages/market/DataBank';
+import { ExploreData } from '../pages/market/Explore';
+import { MarketLayout } from '../pages/market/MarketLayout';
+import { MarketOverview } from '../pages/market/Overview';
+import { PropertyPrices } from '../pages/market/Prices';
 import { NotFound } from '../pages/NotFound';
 import { Recover } from '../pages/Recover';
 import { Register } from '../pages/Register';
@@ -40,7 +44,13 @@ export function App() {
         <Route index element={<Home />} />
         <Route path="homes" element={<Homes />} />
         <Route path="homes/:id" element={<HomeDetail />} />
-        <Route path="market" element={<Market />} />
+        <Route path="market" element={<MarketLayout />}>
+          <Route index element={<MarketOverview />} />
+          <Route path="data" element={<ExploreData />} />
+          <Route path="prices" element={<PropertyPrices />} />
+          <Route path="data-bank" element={<DataBank />} />
+          <Route path="data-bank/:id" element={<DatasetDetail />} />
+        </Route>
         <Route path="finance" element={<Finance />} />
         <Route path="calculators" element={<OldCalculators />} />
         <Route path="directory" element={<Directory />} />

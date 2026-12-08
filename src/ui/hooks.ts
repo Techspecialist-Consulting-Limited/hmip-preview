@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { accountService } from '../services/accountService';
 import { db } from '../services/db';
 
@@ -11,6 +11,18 @@ export function useMediaQuery(query: string): boolean {
     },
     () => window.matchMedia(query).matches,
   );
+}
+
+/** The width of an element, for drawings that must fit their column. */
+export function useElementWidth(fallback: number) {
+  const [width, setWidth] = useState(fallback);
+  const ref = useCallback((node: HTMLElement | null) => {
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => entry?.contentRect.width && setWidth(entry.contentRect.width));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, width] as const;
 }
 
 /** Re-renders when stored records change, here or in another tab. */

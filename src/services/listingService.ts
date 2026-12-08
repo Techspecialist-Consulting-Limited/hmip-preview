@@ -19,6 +19,8 @@ function published(): Listing[] {
  * local data without changing callers. Unpublished listings never leave here.
  */
 export const listingService = {
+  /** True when the build carries the invented listings (see services/db.ts). */
+  includesSamples: import.meta.env.DEV || import.meta.env.MODE === 'sample',
   async search(query: ListingQuery = {}): Promise<Listing[]> {
     return searchListings(published(), query);
   },

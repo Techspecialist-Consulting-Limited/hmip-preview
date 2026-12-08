@@ -13,23 +13,25 @@ Checked 8 December 2026.
 The calculators assume a third of monthly income goes to repayments. The TVC report describes this as the general
 NHF affordability limit; the app applies it to MREIF too.
 
-### World Bank indicators
+## Housing market figures
 
-Read from api.worldbank.org for Nigeria on 8 December 2026. Values and periods are in `src/data/statistics.ts`.
+All published figures are in `src/data/market/indicators.ts`; every page reads them from there. Retrieved 8 December
+2026. Nothing is fetched while the app runs.
 
-| Indicator | Code | Year |
-| --- | --- | --- |
-| Population, 237.5 million | `SP.POP.TOTL` | 2025 |
-| Urban share, 63.8% | `SP.URB.TOTL.IN.ZS` | 2025 |
-| Urban growth, 3.3% | `SP.URB.GROW` | 2025 |
-| Urban residents in slums, 48.5% | `EN.POP.SLUM.UR.ZS` | 2022 |
-| Electricity access, 62.5% | `EG.ELC.ACCS.ZS` | 2024 |
-| Basic drinking water, 82.2% | `SH.H2O.BASW.ZS` | 2024 |
-| Basic sanitation, 47.9% | `SH.STA.BASS.ZS` | 2024 |
+| Figures | Source | Type | Licence | What HMIP does to them |
+| --- | --- | --- | --- | --- |
+| Housing deficit, 14.925 million, 2025 | [FMINO release](https://fmino.gov.ng/fgs-technical-committee-releases-new-housing-data-pegs-deficit-at-15-million-units/) | Government estimate | None stated | Shown as 14.9 million |
+| Ownership, renting (Table 3.1), cement walls (3.5), electricity (3.9), 2023/24 | NBS GHS-Panel Wave 5 report, from the [World Bank Microdata Library](https://microdata.worldbank.org/index.php/catalog/6410) | Household survey | None stated | Households with electricity = 100 less the "without" column; matches the report text |
+| Population, urbanisation, services, slums, lending rate, 2000 onwards | World Bank API, `src/data/market/worldbank.json` | International estimate | CC BY 4.0 | Years from 2000; four decimals kept; missing years left missing |
 
-Definitions on the Housing market page are plain-English versions of the World Bank's indicator notes, read the same
-day. The shortfall figure carries no definition beyond who released it: confirm its method with the ministry. The app
-states no link between urban growth and the shortfall.
+- Refresh the World Bank snapshot with `node scripts/fetch-worldbank.mjs`, then review the changes.
+- The NBS website did not respond, so the report was read from the Microdata Library. Zone and urban/rural figures
+  were checked against its text. No standard errors are printed for these tables.
+- The deficit release names people per room as the standard but gives no threshold and no state figures.
+- Survey electricity counts households (53.6%); the World Bank counts people (62.5%). Both are labelled.
+- No state-level dataset is held. `domain/places.ts` has ISO 3166-2:NG codes and zones ready for one.
+- Not included for want of a reliable current source: mortgage lending as a share of GDP, number of mortgages, house
+  price indices and completions.
 
 ## Directory, publications and guides
 
@@ -42,15 +44,14 @@ states no link between urban growth and the shortfall.
 
 - NMRC address, phone and email (nmrc.com.ng refused automated access).
 - Anything from the existing HMIP site (it also refused access).
-- Mortgage-to-GDP, home ownership and urbanisation figures (secondary or dated).
 
 ## Invented development data
 
 `src/data/dev/listings.ts`: every property, price, seller name and check result is made up. District names are real;
 their city and local government assignments are not checked against an official gazetteer. `data/dev/seed.ts` turns
 them into verified seller accounts (no password, `example.invalid` addresses, `SAMPLE-` registration numbers) and
-property records. Sixteen are published; one waits for review. Nothing there comes from NMRC, a registry or
-government. The interface carries no demo label by design, so do not host a build made with `build:sample`, or the
+property records. Twenty-three are published; one waits for review. Nothing there comes from NMRC, a registry or
+government. Only Property prices says the listings are examples, so do not host a build made with `build:sample`, or the
 development server, where the public can reach it.
 
 ## Images

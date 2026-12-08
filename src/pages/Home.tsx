@@ -2,7 +2,6 @@ import { Button, Link } from '@nigerian-design-system/react';
 import { guides } from '../data/guides';
 import { organisations, ORGANISATION_GROUPS } from '../data/organisations';
 import { publications } from '../data/publications';
-import { indicators } from '../data/statistics';
 import { HOMES } from '../domain/listing';
 import { listingService } from '../services/listingService';
 import { AffordabilityFinder } from '../ui/AffordabilityFinder';
@@ -12,7 +11,7 @@ import { Photo } from '../ui/Photo';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { PropertySearch } from '../ui/PropertySearch';
 
-const HEADLINE_INDICATORS = ['deficit', 'urban', 'urban-growth', 'slums'];
+const HEADLINE_INDICATORS = ['deficit', 'own', 'urban-share', 'electricity'];
 
 export function Home() {
   usePageTitle();
@@ -35,7 +34,7 @@ export function Home() {
         <ul className="h-services">
           <li>
             <a href="/market">Housing market data</a>
-            <p>Housing need, population growth and living conditions.</p>
+            <p>Housing figures, asking prices and data to download.</p>
           </li>
           <li>
             <a href="/finance">Home loans</a>
@@ -58,10 +57,10 @@ export function Home() {
         <div className="nds-container h-split">
           <div>
             <h2 id="market-title">Nigeria’s housing market</h2>
-            <p className="h-lead">Explore data on housing needs, population growth and living conditions across Nigeria.</p>
-            <Link href="/market" standalone>All housing indicators</Link>
+            <p className="h-lead">Figures on housing need, home ownership, urban growth and services in Nigerian homes.</p>
+            <Link href="/market" standalone>Explore the housing market</Link>
           </div>
-          <IndicatorTable caption="Key indicators" rows={indicators.filter((i) => HEADLINE_INDICATORS.includes(i.id))} />
+          <IndicatorTable caption="Key indicators" ids={HEADLINE_INDICATORS} />
         </div>
       </section>
 

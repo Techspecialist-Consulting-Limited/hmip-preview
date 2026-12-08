@@ -23,7 +23,7 @@ export interface Db {
   recovery: { email: string; code: string; expires: number; attempts: number }[];
 }
 
-const VERSION = 3;
+const VERSION = 4;
 const KEY = 'hmip.db';
 const SESSION = 'hmip.session';
 

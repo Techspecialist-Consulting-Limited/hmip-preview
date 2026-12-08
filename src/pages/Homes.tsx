@@ -1,6 +1,6 @@
 import { Button, Checkbox, CheckboxGroup, Select, TextInput } from '@nigerian-design-system/react';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { parseAmount } from '../domain/format';
 import { HOMES, PROPERTY_TYPES, TRANSACTIONS, type SortOrder } from '../domain/listing';
 import { listingService, unique } from '../services/listingService';
@@ -75,6 +75,11 @@ export function Homes() {
       onChange={(v) => set(key, parseAmount(v) ? String(parseAmount(v)) : '')}
     />
   );
+  // Carry the choices that the price page also understands.
+  const priceChoice = () => {
+    const kept = new URLSearchParams([...params].filter(([k, v]) => ['transaction', 'type', 'state', 'beds'].includes(k) && v !== HOMES));
+    return kept.size ? `?${kept}` : '';
+  };
   const chosen = [...params.keys()].filter((k) => k !== 'sort' && k !== 'q');
   const filtered = chosen.length > 0 || params.has('q');
   const clear = () => setParams({}, { replace: true });
@@ -155,6 +160,8 @@ export function Homes() {
           <option value="price-high">Highest price</option>
         </Select>
       </div>
+
+      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>See typical asking prices</Link></p>
 
       <h2 className="nds-sr-only">Results</h2>
       {results && (results.data.length ? (

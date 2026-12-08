@@ -650,5 +650,251 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "sellerName": "Boma George",
     "sellerCategory": "Individual property owner",
     "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-118",
+    "reference": "HMIP-000118",
+    "title": "3-bedroom semi-detached house",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Semi-detached",
+    "state": "Lagos",
+    "city": "Lagos",
+    "lga": "Eti-Osa",
+    "neighbourhood": "Ajah",
+    "price": 58000000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "toilets": 3,
+    "sizeSqm": 150,
+    "amenities": [
+      "Parking",
+      "Security"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-22",
+    "updatedOn": "2026-11-22",
+    "description": "Three-bedroom semi-detached house in Ajah with parking and a gatehouse. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-118-1.jpg",
+        "alt": "Computer-generated view of a 3-bedroom semi-detached house"
+      }
+    ],
+    "sellerName": "Northgate Homes",
+    "sellerCategory": "Property developer",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-119",
+    "reference": "HMIP-000119",
+    "title": "3-bedroom bungalow",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Bungalow",
+    "state": "Lagos",
+    "city": "Lagos",
+    "lga": "Ikorodu",
+    "neighbourhood": "Ikorodu",
+    "price": 27000000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "toilets": 2,
+    "sizeSqm": 130,
+    "amenities": [
+      "Parking",
+      "Borehole water"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-18",
+    "updatedOn": "2026-11-18",
+    "description": "Three-bedroom bungalow in Ikorodu with parking and its own borehole. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-119-1.jpg",
+        "alt": "Computer-generated view of a 3-bedroom bungalow"
+      }
+    ],
+    "sellerName": "Amina Bello",
+    "sellerCategory": "Individual property owner",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-120",
+    "reference": "HMIP-000120",
+    "title": "3-bedroom terraced house",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Terraced",
+    "state": "Lagos",
+    "city": "Lagos",
+    "lga": "Alimosho",
+    "neighbourhood": "Egbeda",
+    "price": 46000000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "toilets": 3,
+    "sizeSqm": 140,
+    "amenities": [
+      "Parking",
+      "Prepaid meter"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-14",
+    "updatedOn": "2026-11-14",
+    "description": "Three-bedroom terraced house in Egbeda with parking and a prepaid meter. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-120-1.jpg",
+        "alt": "Computer-generated view of a 3-bedroom terraced house"
+      }
+    ],
+    "sellerName": "Crestfield Properties",
+    "sellerCategory": "Estate agent",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-121",
+    "reference": "HMIP-000121",
+    "title": "4-bedroom detached house",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Detached",
+    "state": "Lagos",
+    "city": "Lagos",
+    "lga": "Eti-Osa",
+    "neighbourhood": "Sangotedo",
+    "price": 98000000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "toilets": 4,
+    "sizeSqm": 230,
+    "amenities": [
+      "Parking",
+      "Security",
+      "Staff quarters"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-12",
+    "updatedOn": "2026-11-12",
+    "description": "Four-bedroom detached house in Sangotedo with parking and a gatehouse and staff quarters. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-121-1.jpg",
+        "alt": "Computer-generated view of a 4-bedroom detached house"
+      }
+    ],
+    "sellerName": "Tunde Adeyemi",
+    "sellerCategory": "Individual property owner",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-122",
+    "reference": "HMIP-000122",
+    "title": "3-bedroom bungalow",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Bungalow",
+    "state": "FCT (Abuja)",
+    "city": "Abuja",
+    "lga": "Bwari",
+    "neighbourhood": "Kubwa",
+    "price": 36000000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "toilets": 2,
+    "sizeSqm": 140,
+    "amenities": [
+      "Parking",
+      "Borehole water"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-20",
+    "updatedOn": "2026-11-20",
+    "description": "Three-bedroom bungalow in Kubwa with parking and its own borehole. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-122-1.jpg",
+        "alt": "Computer-generated view of a 3-bedroom bungalow"
+      }
+    ],
+    "sellerName": "Lagoonside Developments",
+    "sellerCategory": "Property developer",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-123",
+    "reference": "HMIP-000123",
+    "title": "3-bedroom semi-detached house",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Semi-detached",
+    "state": "FCT (Abuja)",
+    "city": "Abuja",
+    "lga": "Abuja Municipal",
+    "neighbourhood": "Lokogoma",
+    "price": 54000000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "toilets": 3,
+    "sizeSqm": 155,
+    "amenities": [
+      "Parking",
+      "Security"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-16",
+    "updatedOn": "2026-11-16",
+    "description": "Three-bedroom semi-detached house in Lokogoma with parking and a gatehouse. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-123-1.jpg",
+        "alt": "Computer-generated view of a 3-bedroom semi-detached house"
+      }
+    ],
+    "sellerName": "Ogunleye Estates",
+    "sellerCategory": "Estate agent",
+    "propertyCheck": "review-completed"
+  },
+  {
+    "id": "hm-124",
+    "reference": "HMIP-000124",
+    "title": "4-bedroom detached house",
+    "transaction": "For sale",
+    "type": "House",
+    "buildingType": "Detached",
+    "state": "FCT (Abuja)",
+    "city": "Abuja",
+    "lga": "Abuja Municipal",
+    "neighbourhood": "Karsana",
+    "price": 82000000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "toilets": 4,
+    "sizeSqm": 210,
+    "amenities": [
+      "Parking",
+      "Prepaid meter"
+    ],
+    "availability": "Available",
+    "completion": "Completed",
+    "listedOn": "2026-11-10",
+    "updatedOn": "2026-11-10",
+    "description": "Four-bedroom detached house in Karsana with parking and a prepaid meter. The compound is walled and gated.",
+    "photos": [
+      {
+        "src": "/images/dev/hm-124-1.jpg",
+        "alt": "Computer-generated view of a 4-bedroom detached house"
+      }
+    ],
+    "sellerName": "Ifeoma Nwosu",
+    "sellerCategory": "Individual property owner",
+    "propertyCheck": "review-completed"
   }
 ];

@@ -7,6 +7,9 @@ export function Resources() {
   return (
     <div className="h-page nds-container">
       <h1>Resources</h1>
+      <p>
+        Looking for figures? <a className="nds-link" href="/market/data-bank">Open the data bank</a>
+      </p>
       <div className="h-split h-split--top">
         <section aria-labelledby="guides-title">
           <h2 id="guides-title">Guides</h2>

@@ -70,12 +70,12 @@ describe('registration', () => {
 describe('listings', () => {
   it('shows only published listings', async () => {
     const all = await listingService.search();
-    expect(all).toHaveLength(16);
+    expect(all).toHaveLength(23);
     expect(await listingService.get('hm-113')).toBeUndefined();
   });
   it('combines filters and sorts', async () => {
     const found = await listingService.search({ state: 'Lagos', transaction: 'For sale', maxPrice: 80e6, sort: 'price-low' });
-    expect(found.map((l) => l.id)).toEqual(['hm-104', 'hm-105']);
+    expect(found.map((l) => l.id)).toEqual(['hm-119', 'hm-104', 'hm-120', 'hm-118', 'hm-105']);
   });
   it('keeps rentals, land and commercial space out of homes to buy', async () => {
     const homes = await listingService.search({ transaction: 'For sale', type: HOMES });

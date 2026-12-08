@@ -9,7 +9,7 @@ src/
   ui/         reusable components and hooks
   services/   data access and rule enforcement (the seam for a future API)
   domain/     pure types and rules: accounts, properties, listings, enquiries, loans
-  data/       sourced reference data; data/dev/ holds invented data
+  data/       sourced reference data; data/market/ the published figures; data/dev/ invented data
 ```
 
 ## Routes
@@ -18,7 +18,11 @@ src/
 | --- | --- |
 | `/` | Homepage |
 | `/homes`, `/homes/:id` | Catalogue and property details, enquiry and issue report |
-| `/market`, `/finance`, `/directory`, `/resources`, `/about` | Information pages (`/calculators` redirects to `/finance`) |
+| `/market` | Housing market overview |
+| `/market/data` | Data explorer; `indicator`, `area`, `from`, `to` and `view` are kept in the address |
+| `/market/prices` | Asking prices worked out from published listings |
+| `/market/data-bank`, `…/:id` | Datasets, metadata and CSV downloads |
+| `/finance`, `/directory`, `/resources`, `/about` | Information pages (`/calculators` redirects to `/finance`) |
 | `/sell` | Seller entry point |
 | `/register`, `/sign-in`, `/recover` | Accounts and password reset |
 | `/account` | Seller overview; buyers go to their enquiries |
@@ -33,6 +37,17 @@ src/
 `services/db.ts` is one versioned record set in `localStorage` (accounts, properties, enquiries, reports, audit,
 outbox). Uploaded files are in IndexedDB (`services/fileStore.ts`). Every workflow reads the same records, and tabs
 stay in step. Services check the signed-in account and ownership themselves; pages never pass a user id.
+
+## Two kinds of numbers
+
+- **Published figures** (`domain/indicators.ts`, `data/market/`): an indicator has a definition, notes, a source with
+  its type and licence, and observations by area and period. Datasets group indicators; CSV files are built from them.
+- **Asking prices** (`domain/prices.ts`): worked out from published listings each time. They share no types or files
+  with published figures and are never attributed to an institution.
+
+Asking price rules: one choice of sale or rent and one property type at a time; rent is per year, as sellers enter it;
+properties under offer or under construction count, sold and rented ones do not (the same search as the catalogue, so
+counts and links agree); a median or state comparison needs **5 listings**; below that only the count and the range show.
 
 ## States kept separately
 
@@ -75,6 +90,11 @@ email) and resets the sample data. It is not linked from the platform and produc
 - **Review approach**: administrator-led (FRS 6.3, approach one) until a registry route is agreed.
 - **Affordability assumption**: repayments of up to one third of monthly income, applied to every loan. The source
   describes it as a general NHF limit.
+
+- **Minimum sample for prices**: HMIP uses 5 listings. NMRC may want a higher figure before real publication, and
+  rules for duplicate and stale listings.
+- **Data publishing**: confirm reuse terms with NBS and the information ministry; agree who updates figures and how
+  often; confirm the deficit method with the National Housing Data Technical Committee, which NMRC coordinates.
 
 ## Before production
 

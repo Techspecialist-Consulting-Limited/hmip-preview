@@ -86,6 +86,9 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
 - Never invent official statistics or attribute synthetic data to an institution.
 - Sourced facts carry their source on screen and are logged in `docs/DATA.md`.
 - A statistic shows its year, source and definition. State no cause or trend the source does not state.
+- Published figures live in `src/data/market/`. Asking prices from listings stay separate from them, name HMIP listings
+  as their basis, and give no typical price below the minimum sample in `domain/prices.ts`.
+- The one allowed notice about sample data is the line on Property prices, shown only in builds that contain it.
 - Invented data stays in `src/data/dev/`, with its pictures in `public/images/dev/`. `npm run build` leaves both out.
 - Never show a photograph of a real property as a picture of an invented listing.
 - Record an unresolved NMRC policy in `docs/ARCHITECTURE.md`; do not settle it silently in code.
