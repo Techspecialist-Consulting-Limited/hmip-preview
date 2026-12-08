@@ -38,7 +38,7 @@ function Manage({ record }: { record: PropertyRecord }) {
       <Breadcrumb items={[{ label: 'My properties', href: '/account/properties' }]} current={record.reference} />
       <h1>{record.details.title || 'Untitled property'}</h1>
       {justSent && (
-        <div role="status"><Alert status="success" title="Sent for review" message={`Your reference is ${record.reference}. HMIP will approve it or ask for more.`} /></div>
+        <div role="status"><Alert status="success" title="Sent for review" message={`Your reference is ${record.reference}. HMIP will review it and tell you the result.`} /></div>
       )}
       <p className={`h-status h-status--${status.tone} h-lead`}>{status.label}</p>
       <p>{status.next}</p>
@@ -72,7 +72,7 @@ function Manage({ record }: { record: PropertyRecord }) {
         <ConfirmButton question="Discard your changes and keep the published version?" confirm="Discard changes" onConfirm={() => run(() => propertyService.discardChanges(record.id))}>Discard changes</ConfirmButton>
       )}
 
-      <h2>Where it stands</h2>
+      <h2>Status</h2>
       <dl className="h-facts">
         <div><dt>Submission</dt><dd>{REVIEW[record.review.status]}</dd></div>
         <div><dt>Property checks</dt><dd>{check ? PROPERTY_CHECKS[check].label : 'None yet'}</dd></div>

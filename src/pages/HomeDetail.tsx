@@ -33,8 +33,7 @@ export function HomeDetail() {
   const facts: [string, string | undefined][] = [
     ['Reference', listing.reference],
     ['Property type', listing.buildingType ? `${listing.type}, ${listing.buildingType.toLowerCase()}` : listing.type],
-    ['Transaction', listing.transaction],
-    ['Stage', listing.completion],
+    ['Building stage', listing.completion],
     ['Availability', listing.availability],
     ['Neighbourhood', listing.neighbourhood],
     ['City', listing.city],
@@ -52,7 +51,10 @@ export function HomeDetail() {
           <p className="h-lead">{shortLocation(listing)}</p>
         </div>
         <div className="h-title__price">
-          <p className="h-price">{formatNaira(listing.price)}</p>
+          <p className="h-price">
+            {formatNaira(listing.price)}
+            {listing.transaction === 'For rent' && <span className="h-card__period"> a year</span>}
+          </p>
           <p className="h-muted">{offer(listing)}{listing.availability === 'Under offer' && '. Under offer'}</p>
         </div>
       </header>
@@ -93,18 +95,18 @@ export function HomeDetail() {
           <section>
             <h2>Seller</h2>
             <p><strong>{listing.sellerName}</strong><br />{listing.sellerCategory}</p>
-            <p>{sellerCheckLabel(listing)}. HMIP checked who is selling, not the property.</p>
+            <p>{sellerCheckLabel(listing)}. HMIP has checked who is selling. This is not a check on the property.</p>
           </section>
           <section>
             <h2>Property checks</h2>
             <p><strong>{check.label}</strong></p>
             <p>{check.meaning}</p>
-            <p className="h-note">Have a lawyer verify the title and inspect the property before you pay. <a className="nds-link" href="/resources/check-before-you-pay">What to check</a></p>
+            <p className="h-note">Before you pay, ask a lawyer to check the title documents and have the property inspected. <a className="nds-link" href="/resources/check-before-you-pay">What to check</a></p>
           </section>
           {listing.transaction === 'For sale' && isHome(listing.type) && (
             <section>
-              <h2>Paying for it</h2>
-              <Button href={`/finance?price=${listing.price}`} variant="outline" fullWidth>Work out repayments</Button>
+              <h2>Home loan</h2>
+              <Button href={`/finance?price=${listing.price}`} variant="outline" fullWidth>Estimate monthly repayments</Button>
             </section>
           )}
         </aside>
@@ -118,7 +120,7 @@ function Gone({ listing }: { listing: Listing }) {
     <div className="h-page nds-container h-prose">
       <h1>This property has been {listing.availability.toLowerCase()}</h1>
       <p className="h-lead">{listing.title}, {shortLocation(listing)} ({listing.reference}) is no longer available.</p>
-      <p><Button href={`/homes?transaction=${encodeURIComponent(listing.transaction)}&state=${encodeURIComponent(listing.state)}`}>See others in {listing.state}</Button></p>
+      <p><Button href={`/homes?transaction=${encodeURIComponent(listing.transaction)}&state=${encodeURIComponent(listing.state)}`}>See other properties in {listing.state}</Button></p>
       <Link href="/account/enquiries" standalone>My enquiries</Link>
     </div>
   );

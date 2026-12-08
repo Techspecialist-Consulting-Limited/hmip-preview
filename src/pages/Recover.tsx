@@ -29,7 +29,7 @@ export function Recover() {
     <div className="h-page nds-container h-form">
       <h1>Reset your password</h1>
       <p role="status">
-        {asked ? `If ${email} has an account, we have sent it a six-digit code. It works for 15 minutes.` : 'Enter the email address on your account.'}
+        {asked ? `If ${email} has an account, HMIP has sent it a six-digit code. It works for 15 minutes.` : 'Enter the email address on your account.'}
       </p>
       <form onSubmit={submit} noValidate>
         {asked ? (

@@ -66,14 +66,14 @@ export function PhotoUploader({ photos, onAdd, onRemove, onCover, error }: {
   return (
     <fieldset className="h-upload">
       <legend>Photographs</legend>
-      <p id="photos-hint" className="h-note">{UPLOAD_RULES.photo.hint} The first one is the cover.</p>
+      <p id="photos-hint" className="h-note">{UPLOAD_RULES.photo.hint} The first photograph is the main picture.</p>
       {photos.length > 0 && (
         <ul className="h-thumbs">
           {photos.map((p, i) => (
             <li key={p.src}>
-              <StoredImage src={p.src} alt={`Photograph ${i + 1}${i === 0 ? ', cover' : ''}`} />
+              <StoredImage src={p.src} alt={`Photograph ${i + 1}${i === 0 ? ', main picture' : ''}`} />
               <div>
-                {i === 0 ? <span className="h-muted">Cover</span> : <button type="button" className="h-linkbutton" onClick={() => run(() => onCover(p.src))}>Make cover<span className="nds-sr-only"> photograph {i + 1}</span></button>}
+                {i === 0 ? <span className="h-muted">Main picture</span> : <button type="button" className="h-linkbutton" onClick={() => run(() => onCover(p.src))}>Make main<span className="nds-sr-only"> photograph {i + 1}</span></button>}
                 <button type="button" className="h-linkbutton" onClick={() => run(() => onRemove(p.src))}>Remove<span className="nds-sr-only"> photograph {i + 1}</span></button>
               </div>
             </li>

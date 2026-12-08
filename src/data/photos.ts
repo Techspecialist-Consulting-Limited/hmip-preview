@@ -8,12 +8,4 @@ export const photos = {
     licence: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:View_of_Abuja_from_Katampe_hill_01.jpg',
   },
-  abakaliki: {
-    src: '/images/abakaliki-rooftops.jpg',
-    alt: 'Rooftops of homes stretching to the horizon under a cloudy sky in Abakaliki',
-    place: 'Abakaliki',
-    author: 'Johnnybam',
-    licence: 'CC BY-SA 4.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Elevated_View_of_Abakaliki_Cityscape_and_Residential_Neighborhoods_in_Akwa_Anambra_state.jpg',
-  },
 };

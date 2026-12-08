@@ -8,7 +8,7 @@ import { PropertyRows } from './Properties';
 import { useWorkspace } from './Workspace';
 
 const NEXT_STEP = {
-  'not-submitted': ['Verify your account', 'HMIP checks who you are before you can list a property. Have a supporting document ready.', 'Start verification'],
+  'not-submitted': ['Verify your account', 'HMIP checks who you are before you can list a property. You will need a document that supports your details.', 'Start verification'],
   submitted: ['HMIP is checking your details', 'You can list properties once your account is verified. There is nothing more to do for now.', 'See what you sent'],
   'info-requested': ['HMIP needs more information', '', 'Reply to HMIP'],
   rejected: ['Your account was not verified', '', 'Correct your details'],
@@ -38,7 +38,7 @@ export function Overview() {
     return (
       <>
         <h1>Add your first property</h1>
-        <p className="h-lead">Your account is verified. Have photographs and the title documents ready. You can save and finish later.</p>
+        <p className="h-lead">Your account is verified. You will need photographs and title documents. You can save and finish later.</p>
         <p><Button href="/account/properties/new">Add a property</Button></p>
       </>
     );
@@ -55,7 +55,7 @@ export function Overview() {
           <a className="nds-link" href="/account/enquiries">{unanswered.length === 1 ? '1 enquiry is waiting' : `${unanswered.length} enquiries are waiting`} for your reply</a>
         </p>
       )}
-      <h2 className="h-subheading">{attention.length ? 'Waiting for you' : 'Recently updated'}</h2>
+      <h2 className="h-subheading">{attention.length ? 'Needs your action' : 'Recently updated'}</h2>
       <PropertyRows properties={attention.length ? attention : properties.slice(0, 3)} />
     </>
   );

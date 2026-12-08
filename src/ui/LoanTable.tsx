@@ -9,9 +9,9 @@ export function LoanTable() {
           <thead>
             <tr>
               <th scope="col">Home loan</th>
-              <th scope="col">Interest a year</th>
+              <th scope="col">Yearly interest</th>
               <th scope="col">You can borrow</th>
-              <th scope="col">Repay over</th>
+              <th scope="col">Repayment period</th>
               <th scope="col">Smallest deposit</th>
             </tr>
           </thead>
@@ -22,11 +22,11 @@ export function LoanTable() {
                   {p.name}
                   <span className="h-muted">{p.whoCanApply}</span>
                 </th>
-                <td data-label="Interest a year">{+(p.annualRate * 100).toFixed(2)}%</td>
+                <td data-label="Yearly interest">{+(p.annualRate * 100).toFixed(2)}%</td>
                 <td data-label="You can borrow">
                   {p.minLoan ? `${formatNairaShort(p.minLoan)} to ${formatNairaShort(p.maxLoan)}` : `Up to ${formatNairaShort(p.maxLoan)}`}
                 </td>
-                <td data-label="Repay over">Up to {p.maxYears} years</td>
+                <td data-label="Repayment period">Up to {p.maxYears} years</td>
                 <td data-label="Smallest deposit">{p.minDepositShare * 100}%</td>
               </tr>
             ))}
@@ -41,7 +41,7 @@ export function LoanTable() {
             <a className="nds-link" href={p.source.url} target="_blank" rel="noreferrer">{p.source.label}</a>
           </span>
         ))}
-        . Checked December 2026. Confirm terms with your lender.
+        . Checked December 2026. Confirm the terms with your lender.
       </p>
     </>
   );

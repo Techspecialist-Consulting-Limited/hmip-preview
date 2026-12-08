@@ -225,7 +225,7 @@ describe('published listings', () => {
     propertyService.setAvailability(id, 'Sold');
     expect(await found()).toEqual([]);
     expect((await listingService.get(id))!.availability).toBe('Sold');
-    expect(() => propertyService.setAvailability(id, 'Let')).toThrow();
+    expect(() => propertyService.setAvailability(id, 'Rented')).toThrow();
     await register('buyer', 'buyer@example.com');
     expect(() => enquiryService.send(id, 'Is it still for sale?')).toThrow(/no longer available/);
   });

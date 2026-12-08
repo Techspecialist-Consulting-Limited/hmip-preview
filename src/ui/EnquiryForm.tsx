@@ -15,18 +15,18 @@ export function EnquiryForm({ listingId }: { listingId: string }) {
     const next = encodeURIComponent(`/homes/${listingId}#enquire`);
     return (
       <>
-        <Button href={`/sign-in?next=${next}`} fullWidth>Sign in to enquire</Button>
+        <Button href={`/sign-in?next=${next}`} fullWidth>Sign in to ask the seller</Button>
         <p className="h-note"><a className="nds-link" href={`/register?role=buyer&next=${next}`}>Create a buyer account</a></p>
       </>
     );
   }
-  if (account.role !== 'buyer') return <p className="h-note">Enquiries are sent from a buyer account.</p>;
+  if (account.role !== 'buyer') return <p className="h-note">Only buyer accounts can send messages to sellers.</p>;
   const existing = enquiryService.mine().find((e) => e.listingId === listingId);
   if (sentId || existing) {
     return (
       <div role="status">
-        <p><strong>{sentId ? 'Enquiry sent.' : 'You have enquired about this property.'}</strong></p>
-        <Link href={`/account/enquiries/${sentId || existing!.id}`} standalone>View the conversation</Link>
+        <p><strong>{sentId ? 'Enquiry sent.' : 'You have already sent an enquiry about this property.'}</strong></p>
+        <Link href={`/account/enquiries/${sentId || existing!.id}`} standalone>View your messages</Link>
       </div>
     );
   }

@@ -7,7 +7,7 @@ import { useAccount } from '../../ui/hooks';
 
 export const VERIFICATION_LABEL: Record<VerificationStatus, string> = {
   'not-submitted': 'Not yet verified',
-  submitted: 'Verification under way',
+  submitted: 'Verification in progress',
   'info-requested': 'More information needed',
   verified: 'Verified',
   rejected: 'Not verified',

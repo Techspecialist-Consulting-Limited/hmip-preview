@@ -11,9 +11,9 @@ import { useWorkspace } from './Workspace';
 
 const STATUS = {
   'not-submitted': ['Verify your account', 'HMIP checks these details before you can list a property. Buyers see only your name or business name.'],
-  submitted: ['Verification under way', 'HMIP is checking your details. You cannot change them while it does.'],
-  'info-requested': ['HMIP needs more information', 'Make the changes, reply and send again.'],
-  verified: ['Your account is verified', 'HMIP has checked who you are. Each property is still checked on its own.'],
+  submitted: ['Verification in progress', 'HMIP is checking your details. You cannot change them during this check.'],
+  'info-requested': ['HMIP needs more information', 'Update your details, reply to HMIP and send them again.'],
+  verified: ['Your account is verified', 'HMIP has checked who you are. HMIP still checks each property separately.'],
   rejected: ['Your account was not verified', 'You can correct your details and send them again.'],
 };
 

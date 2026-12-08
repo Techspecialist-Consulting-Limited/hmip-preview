@@ -89,7 +89,7 @@ export function Homes() {
     <div className="h-page nds-container">
       <h1>Find a property</h1>
       <form className="h-keyword" role="search" aria-label="Search by words" onSubmit={(e) => e.preventDefault()}>
-        <TextInput id="q" name="q" type="search" label="Search by place, property or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
+        <TextInput id="q" name="q" type="search" label="Search by place, property name or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
         {compact && (
           <Button type="button" variant="outline" aria-expanded={showFilters} aria-controls="filters" onClick={() => setShowFilters(!showFilters)}>
             {showFilters ? 'Hide filters' : `Filters${chosen.length ? ` (${chosen.length})` : ''}`}
@@ -99,7 +99,7 @@ export function Homes() {
       <form id="filters" className="h-filters" aria-label="Filters" hidden={compact && !showFilters} onSubmit={(e) => e.preventDefault()}>
         <Select id="transaction" name="transaction" label="Buy or rent" value={get('transaction')} onChange={(e) => set('transaction', e.target.value)}>
           <option value="">Both</option>
-          {TRANSACTIONS.map((t) => <option key={t}>{t}</option>)}
+          {TRANSACTIONS.map((t) => <option key={t} value={t}>{t === 'For sale' ? 'Buy' : 'Rent'}</option>)}
         </Select>
         <Select id="type" name="type" label="Property type" value={get('type')} onChange={(e) => set('type', e.target.value)}>
           <option value="">All types</option>
@@ -110,8 +110,8 @@ export function Homes() {
           <option value="">All states</option>
           {unique(facets?.data.places.map((p) => p.state) ?? []).map((s) => <option key={s}>{s}</option>)}
         </Select>
-        {money('minPrice', 'Lowest price')}
-        {money('maxPrice', 'Highest price')}
+        {money('minPrice', get('transaction') === 'For rent' ? 'Lowest yearly rent' : 'Lowest price')}
+        {money('maxPrice', get('transaction') === 'For rent' ? 'Highest yearly rent' : 'Highest price')}
         {showMore && (
           <>
             {placeSelect('city', 'City')}
@@ -161,8 +161,8 @@ export function Homes() {
         <PropertyGrid listings={results.data} />
       ) : (
         <div className="h-empty">
-          <h3>No properties match</h3>
-          <p>Try a wider price range, another location or fewer features.</p>
+          <h3>{filtered ? 'No properties match' : 'No properties are listed yet'}</h3>
+          {filtered && <p>Try a wider price range, another location or fewer features.</p>}
           {filtered && <Button variant="outline" onClick={clear}>Show all properties</Button>}
         </div>
       ))}

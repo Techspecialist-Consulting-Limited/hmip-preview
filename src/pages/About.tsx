@@ -12,11 +12,11 @@ export function About() {
     <div className="h-page nds-container h-prose">
       <h1>About HMIP</h1>
       <p className="h-lead">
-        The Housing Market Information Platform brings together property listings, housing data, home finance and guidance,
-        so you can make a housing decision with the facts in front of you.
+        The Housing Market Information Platform (HMIP) brings property listings, housing data, home loan information and
+        guides together in one place.
       </p>
       <p>
-        HMIP is a Nigeria Mortgage Refinance Company platform. For enquiries, visit{' '}
+        HMIP is a Nigeria Mortgage Refinance Company (NMRC) platform. To contact NMRC, visit{' '}
         <a className="nds-link" href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">nmrc.com.ng</a>.
       </p>
       <h2 id="sources">Data sources</h2>

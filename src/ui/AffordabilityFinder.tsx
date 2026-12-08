@@ -86,9 +86,9 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
           )}
         </div>
         <p className="h-note">
-          An estimate: up to a third of income on repayments, over {programme.maxYears} years, with at least{' '}
-          {programme.minDepositShare * 100}% deposit. Fees are extra. Your lender decides the amount, and your age can
-          shorten the term.
+          This is an estimate. It assumes repayments of up to one third of your income over {programme.maxYears} years,
+          and a deposit of at least {programme.minDepositShare * 100}%. Fees are not included. Your lender decides how much
+          you can borrow. Your age may shorten the repayment period.
         </p>
       </div>
     </div>

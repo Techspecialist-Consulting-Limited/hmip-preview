@@ -95,7 +95,7 @@ export const reportService = {
   /** Anyone may report a published listing. No account or name is asked for. */
   send(listingId: string, reason: string, details: string, contact = '') {
     if (!REPORT_REASONS.includes(reason)) throw new ServiceError('Choose what is wrong.');
-    if (details.trim().length < 10) throw new ServiceError('Tell us a little more, at least 10 characters.');
+    if (details.trim().length < 10) throw new ServiceError('Describe the problem in at least 10 characters.');
     const reach = contact.trim();
     if (reach && !isEmail(reach) && !isPhone(reach)) throw new ServiceError('Enter an email address or Nigerian mobile number, or leave it empty.');
     db.update((data) => {

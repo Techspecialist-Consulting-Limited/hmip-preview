@@ -21,7 +21,7 @@ function property(id: string, change: (record: PropertyRecord, data: Db, seller:
   db.update((data) => {
     const record = data.properties.find((p) => p.id === id);
     const seller = data.accounts.find((a) => a.id === record?.sellerId);
-    if (!record || !seller) throw new ServiceError('No such property.');
+    if (!record || !seller) throw new ServiceError('Property not found.');
     change(record, data, seller);
     record.updatedOn = now();
   });
@@ -113,7 +113,7 @@ export const reviewService = {
         updatedOn: now(),
       };
       r.publication = 'published';
-      // "Sold" means nothing for a rental, and "Let" nothing for a sale.
+      // "Sold" means nothing for a rental, and "Rented" nothing for a sale.
       if (!availabilityOptions(r.details.transaction).includes(r.availability)) r.availability = 'Available';
       log(data, id, 'Approved for publication and published');
     }),

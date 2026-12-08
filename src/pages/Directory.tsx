@@ -22,7 +22,7 @@ export function Directory() {
     <div className="h-page nds-container">
       <h1>Housing market directory</h1>
       <form className="h-filters" role="search" onSubmit={(e) => e.preventDefault()}>
-        <TextInput id="q" name="q" label="Name or role" value={q} onChange={(e) => set('q', e.target.value)} />
+        <TextInput id="q" name="q" label="Name or work done" value={q} onChange={(e) => set('q', e.target.value)} />
         <Select id="group" name="group" label="Category" value={group} onChange={(e) => set('group', e.target.value)}>
           <option value="">All categories</option>
           {ORGANISATION_GROUPS.map((g) => <option key={g}>{g}</option>)}

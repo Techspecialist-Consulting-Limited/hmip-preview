@@ -11,11 +11,11 @@ export function Sell() {
       <h2>How it works</h2>
       <ol>
         <li>Register as a seller.</li>
-        <li>Send your details and supporting documents. HMIP verifies your account.</li>
-        <li>Submit each property with its details, photographs and title documents.</li>
-        <li>HMIP reviews the submission, and publishes it if approved.</li>
+        <li>Send your details and documents. HMIP checks them and verifies your account.</li>
+        <li>Add each property with its details, photographs and title documents, such as a Certificate of Occupancy.</li>
+        <li>HMIP reviews the property and publishes it if approved.</li>
       </ol>
-      <p>Title documents are never shown to the public.</p>
+      <p>The public never sees your documents.</p>
       {account?.role === 'seller' ? (
         <p><Button href="/account">Go to my seller account</Button></p>
       ) : account ? (

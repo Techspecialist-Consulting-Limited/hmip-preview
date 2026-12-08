@@ -40,7 +40,7 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
         <MoneyInput id="rp-price" label="Home price" value={price} onChange={setPrice} />
         <MoneyInput id="rp-deposit" label="Deposit" value={deposit} onChange={setDeposit} />
         <ProgrammeChoice name="rp-programme" value={programme} onChange={setProgramme} />
-        <Select id="rp-years" name="years" label="Repay over" value={term} onChange={(e) => setYears(Number(e.target.value))}>
+        <Select id="rp-years" name="years" label="Repayment period" value={term} onChange={(e) => setYears(Number(e.target.value))}>
           {[5, 10, 15, 20, 25, 30].filter((y) => y <= programme.maxYears).map((y) => (
             <option key={y} value={y}>{y} years</option>
           ))}
@@ -51,16 +51,16 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
           <p>{problem}</p>
         ) : (
           <>
-            <p>{assumed ? `With the smallest deposit, ${formatNaira(minDeposit)}, you would repay each month` : 'Your monthly repayment'}</p>
+            <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
             <p className="h-answer__figure">{formatNaira(monthly)}</p>
             <p>
-              You borrow {formatNaira(loan)} and repay {formatNaira(monthly * term * 12)} in total, of which{' '}
-              {formatNaira(monthly * term * 12 - loan)} is interest.
+              You borrow {formatNaira(loan)} and repay {formatNaira(monthly * term * 12)} in total.{' '}
+              {formatNaira(monthly * term * 12 - loan)} of that is interest.
             </p>
           </>
         )}
       </div>
-      <p className="h-note">Excludes legal, valuation and insurance fees.</p>
+      <p className="h-note">Legal, valuation and insurance fees are not included.</p>
     </div>
   );
 }

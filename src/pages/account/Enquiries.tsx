@@ -33,10 +33,10 @@ export function Enquiries() {
           })}
         </ul>
       ) : seller ? (
-        <p>When a buyer asks about one of your published properties, it appears here.</p>
+        <p>Messages from buyers about your published properties will appear here.</p>
       ) : (
         <>
-          <p>Ask a seller about a property and the conversation appears here.</p>
+          <p>Your messages to sellers will appear here.</p>
           <p><Button href="/homes">Find a property</Button></p>
         </>
       )}

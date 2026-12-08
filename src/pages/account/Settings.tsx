@@ -35,7 +35,7 @@ export function Settings() {
     <>
       <h1>{title}</h1>
       <form className="h-fields" onSubmit={saveContact} noValidate aria-label="Your details">
-        <TextInput id="name" name="name" label="Full name" autoComplete="name" value={contact.name} readOnly={nameLocked} hint={nameLocked ? 'HMIP verified this name, so it cannot be changed here.' : undefined} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+        <TextInput id="name" name="name" label="Full name" autoComplete="name" value={contact.name} readOnly={nameLocked} hint={nameLocked ? 'HMIP has verified this name, so you cannot change it.' : undefined} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
         <TextInput id="phone" name="phone" type="tel" label="Phone number" autoComplete="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
         <TextInput id="email" name="email" type="email" label="Email address" value={account.email} readOnly />
         {!seller && account.verification === 'verified' && <p>Account verified by HMIP.</p>}

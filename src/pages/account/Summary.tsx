@@ -7,15 +7,15 @@ import { offer } from '../../ui/PropertyCard';
 export function Summary({ record, hideAvailability }: { record: PropertyRecord; hideAvailability?: boolean }) {
   const d = record.details;
   const facts: [string, string | number | undefined][] = [
-    ['Title', d.title],
-    ['Offer', offer(d)],
-    ['Price', d.price ? formatNaira(d.price) : undefined],
-    ['Building', d.buildingType],
-    ['Stage', d.completion],
+    ['Property name', d.title],
+    ['Listing type', offer(d)],
+    [d.transaction === 'For rent' ? 'Rent for one year' : 'Asking price', d.price ? formatNaira(d.price) : undefined],
+    ['Kind of house', d.buildingType],
+    ['Building stage', d.completion],
     ['Bedrooms', d.bedrooms],
     ['Bathrooms', d.bathrooms],
     ['Toilets', d.toilets],
-    ['Size', d.sizeSqm ? `${d.sizeSqm.toLocaleString('en-NG')} m²` : undefined],
+    [d.type === 'Land' ? 'Land size' : 'Floor area', d.sizeSqm ? `${d.sizeSqm.toLocaleString('en-NG')} m²` : undefined],
     ['Features', d.amenities.join(', ')],
     ['Location', [d.neighbourhood, d.city, d.lga && `${d.lga} LGA`, d.state].filter(Boolean).join(', ')],
     ['Availability', hideAvailability ? undefined : record.availability],

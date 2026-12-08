@@ -6,7 +6,7 @@ import { indicators } from '../data/statistics';
 import { HOMES } from '../domain/listing';
 import { listingService } from '../services/listingService';
 import { AffordabilityFinder } from '../ui/AffordabilityFinder';
-import { useAsync, usePageTitle } from '../ui/hooks';
+import { useAsync, useMediaQuery, usePageTitle } from '../ui/hooks';
 import { IndicatorTable } from '../ui/IndicatorTable';
 import { Photo } from '../ui/Photo';
 import { PropertyGrid } from '../ui/PropertyCard';
@@ -18,38 +18,47 @@ export function Home() {
   usePageTitle();
   const forSale = useAsync(() => listingService.search({ transaction: 'For sale', type: HOMES }), 'featured');
   const featured = forSale?.data.slice(0, 3);
+  // The photograph balances the wide layout. Small screens go straight to the search.
+  const wide = useMediaQuery('(min-width: 1024px)');
 
   return (
     <>
-      <section className="h-hero" aria-labelledby="hero-title">
-        <div className="nds-container">
-          <div className="h-hero__intro">
-            <h1 id="hero-title">Make informed housing decisions.</h1>
-            <div>
-              <p className="h-lead">
-                Find properties, explore Nigeria’s housing market and understand your home financing options.
-              </p>
-              <Link href="/market" standalone>Explore the housing market</Link>
-            </div>
+      <section className="h-hero nds-container" aria-labelledby="hero-title">
+        <div className="h-hero__top">
+          <div>
+            <h1 id="hero-title">Your guide to housing in Nigeria.</h1>
+            <p className="h-lead">Find properties, explore housing data and understand your home financing options.</p>
+            <PropertySearch />
           </div>
-          <PropertySearch />
+          {wide && <Photo name="abuja" className="h-hero__photo" eager />}
         </div>
-        <Photo name="abuja" className="h-hero__photo" eager />
+        <ul className="h-services">
+          <li>
+            <a href="/market">Housing market data</a>
+            <p>Housing need, population growth and living conditions.</p>
+          </li>
+          <li>
+            <a href="/finance">Home loans</a>
+            <p>See what you can afford and compare loans.</p>
+          </li>
+        </ul>
       </section>
 
-      <section className="h-section nds-container" aria-labelledby="latest-title">
-        <div className="h-section__head">
-          <h2 id="latest-title">Homes for sale</h2>
-          <Link href="/homes" standalone>All property listings</Link>
-        </div>
-        {featured && <PropertyGrid listings={featured} featured />}
-      </section>
+      {featured && featured.length > 0 && (
+        <section className="h-section nds-container" aria-labelledby="latest-title">
+          <div className="h-section__head">
+            <h2 id="latest-title">Homes for sale</h2>
+            <Link href="/homes" standalone>All properties</Link>
+          </div>
+          <PropertyGrid listings={featured} featured />
+        </section>
+      )}
 
       <section className="h-band" aria-labelledby="market-title">
         <div className="nds-container h-split">
           <div>
             <h2 id="market-title">Nigeria’s housing market</h2>
-            <p className="h-lead">More people are moving to cities, and homes have not kept pace.</p>
+            <p className="h-lead">Explore data on housing needs, population growth and living conditions across Nigeria.</p>
             <Link href="/market" standalone>All housing indicators</Link>
           </div>
           <IndicatorTable caption="Key indicators" rows={indicators.filter((i) => HEADLINE_INDICATORS.includes(i.id))} />
@@ -102,12 +111,12 @@ export function Home() {
 
       <section className="h-section nds-container" aria-labelledby="safe-title">
         <h2 id="safe-title">Before you pay for a property</h2>
-        <p className="h-lead">A listing tells you four separate things. None of them guarantees who owns the property.</p>
+        <p className="h-lead">HMIP records four separate checks. HMIP does not guarantee who owns any property.</p>
         <dl className="h-checks-grid">
-          <div><dt>Seller verified</dt><dd>HMIP has checked who is selling. Not the property.</dd></div>
-          <div><dt>Property reviewed</dt><dd>HMIP has examined the documents, or is still doing so.</dd></div>
-          <div><dt>Registry confirmed</dt><dd>Shown only when a land registry check has been recorded.</dd></div>
-          <div><dt>Listing published</dt><dd>The advert meets HMIP’s publishing rules.</dd></div>
+          <div><dt>Seller verification</dt><dd>HMIP has checked who is selling. This is not a check on the property.</dd></div>
+          <div><dt>Property review</dt><dd>The listing says whether HMIP is still examining the documents or has finished.</dd></div>
+          <div><dt>Registry confirmation</dt><dd>Shown only when a check with the land registry has been recorded.</dd></div>
+          <div><dt>Publication approval</dt><dd>HMIP has approved the advert. This does not confirm ownership.</dd></div>
         </dl>
         <Link href="/resources/check-before-you-pay" standalone>How to check a property yourself</Link>
       </section>
@@ -115,8 +124,8 @@ export function Home() {
       <section className="h-section nds-container" aria-labelledby="sell-title">
         <div className="h-sell">
           <div>
-            <h2 id="sell-title">Selling or letting a property?</h2>
-            <p>Owners, estate agents and developers can list through HMIP once their account is verified.</p>
+            <h2 id="sell-title">Selling or renting out a property?</h2>
+            <p>Property owners, estate agents and developers can list once HMIP has verified their account.</p>
           </div>
           <Button href="/sell">List a property</Button>
         </div>

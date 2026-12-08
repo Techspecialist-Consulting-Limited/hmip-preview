@@ -55,7 +55,7 @@ export function Properties() {
         </>
       ) : verified && (
         <>
-          <p>Nothing here yet. Your drafts, submissions and published listings will appear on this page.</p>
+          <p>You have not added a property yet.</p>
           <p><Button href="/account/properties/new">Add a property</Button></p>
         </>
       )}

@@ -10,7 +10,7 @@ import { isHome, type Listing, type PropertyCheck, type PropertyType, type Trans
 
 export type ReviewStatus = 'draft' | 'submitted' | 'in-review' | 'info-requested' | 'approved' | 'rejected';
 export type Publication = 'unpublished' | 'published' | 'withdrawn' | 'suspended' | 'removed';
-export type Availability = 'Available' | 'Under offer' | 'Sold' | 'Let';
+export type Availability = 'Available' | 'Under offer' | 'Sold' | 'Rented';
 
 export interface FileRef {
   id: string;
@@ -63,7 +63,7 @@ export interface PropertyRecord {
 }
 
 export const BUILDING_TYPES = ['Detached', 'Semi-detached', 'Terraced', 'Bungalow'];
-export const DOCUMENT_KINDS = ['Certificate of Occupancy', 'Deed of assignment', 'Survey plan', 'Authority to sell or let', 'Other document'];
+export const DOCUMENT_KINDS = ['Certificate of Occupancy', 'Deed of assignment', 'Survey plan', 'Authority to sell or rent out', 'Other document'];
 export const MAX_PHOTOS = 10;
 export const MAX_DOCUMENTS = 10;
 
@@ -114,8 +114,8 @@ export const STEPS = ['Property', 'Location', 'Specifications and price', 'Photo
 export function validateStep(step: number, d: PropertyDetails, documents: SupportingDocument[]): Errors {
   const e: Errors = {};
   if (step === 1) {
-    if (d.title.trim().length < 5) e.title = 'Enter a short title.';
-    else if (d.title.length > 70) e.title = 'Keep the title under 70 characters.';
+    if (d.title.trim().length < 5) e.title = 'Enter a short name for the property.';
+    else if (d.title.length > 70) e.title = 'Keep the name under 70 characters.';
     if (d.description.trim().length < 30) e.description = 'Describe the property in at least 30 characters.';
   }
   if (step === 2) {
@@ -146,8 +146,8 @@ export function firstIncompleteStep(d: PropertyDetails, documents: SupportingDoc
   return [1, 2, 3, 4].find((step) => Object.keys(validateStep(step, cleanDetails(d), documents)).length) ?? 0;
 }
 
-export const availabilityOptions = (transaction: Transaction): Availability[] => ['Available', 'Under offer', transaction === 'For rent' ? 'Let' : 'Sold'];
-export const isGone = (a: Availability) => a === 'Sold' || a === 'Let';
+export const availabilityOptions = (transaction: Transaction): Availability[] => ['Available', 'Under offer', transaction === 'For rent' ? 'Rented' : 'Sold'];
+export const isGone = (a: Availability) => a === 'Sold' || a === 'Rented';
 
 const awaiting = (r: PropertyRecord) => r.review.status === 'submitted' || r.review.status === 'in-review';
 export const canEdit = (r: PropertyRecord) => !awaiting(r) && r.publication !== 'removed';
@@ -200,12 +200,12 @@ export function listingStatus(r: PropertyRecord): StatusSummary {
   const published = r.publication === 'published';
   const stays = published ? ' The published version stays online.' : '';
   if (r.publication === 'removed') return { label: 'Removed', next: r.review.message ?? 'HMIP has removed this listing.', tone: 'off' };
-  if (r.review.status === 'info-requested') return { label: 'More information needed', next: `Answer HMIP’s request and send it again.${stays}`, tone: 'action' };
+  if (r.review.status === 'info-requested') return { label: 'More information needed', next: `Reply to HMIP’s request and send it again.${stays}`, tone: 'action' };
   if (r.review.status === 'rejected') return { label: published ? 'Changes not approved' : 'Not approved', next: `Correct it and send it again.${stays}`, tone: 'action' };
   if (awaiting(r)) {
     return {
       label: published ? 'Changes awaiting review' : r.review.status === 'submitted' ? 'Awaiting review' : 'Under review',
-      next: `HMIP will approve it or ask for more.${stays}`,
+      next: `HMIP will review it and tell you the result.${stays}`,
       tone: 'waiting',
     };
   }
@@ -218,7 +218,7 @@ export function listingStatus(r: PropertyRecord): StatusSummary {
   }
   if (!published) return { label: 'Approved', next: 'Waiting for HMIP to publish it.', tone: 'waiting' };
   return isGone(r.availability)
-    ? { label: r.availability, next: 'No longer shown in search.', tone: 'off' }
+    ? { label: r.availability, next: 'No longer shown in search results.', tone: 'off' }
     : { label: 'Published', next: 'Buyers can see it.', tone: 'live' };
 }
 

@@ -7,7 +7,7 @@ export const shortLocation = (l: { neighbourhood: string; state: string }) => (l
 
 /** Property type and transaction in one phrase, such as "House for sale". */
 export const offer = (l: Pick<Listing, 'type' | 'transaction'>) =>
-  `${l.type === 'Commercial property' ? 'Commercial' : l.type} ${l.transaction === 'For rent' ? 'to rent, a year' : 'for sale'}`;
+  `${l.type === 'Commercial property' ? 'Commercial' : l.type} ${l.transaction === 'For rent' ? 'for rent' : 'for sale'}`;
 
 /** The one property card used across the app (FRS 2.1). */
 export function PropertyCard({ listing: l }: { listing: Listing }) {
@@ -26,7 +26,10 @@ export function PropertyCard({ listing: l }: { listing: Listing }) {
         {l.availability !== 'Available' && <p className="h-card__flag">{l.availability}</p>}
       </div>
       <div className="h-card__body">
-        <p className="h-card__price">{formatNairaShort(l.price)}</p>
+        <p className="h-card__price">
+          {formatNairaShort(l.price)}
+          {l.transaction === 'For rent' && <span className="h-card__period"> a year</span>}
+        </p>
         <p className="h-card__offer">{offer(l)}</p>
         <h3 className="h-card__title">
           <a href={`/homes/${l.id}`}>{l.title}</a>

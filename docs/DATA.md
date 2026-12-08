@@ -27,8 +27,9 @@ Read from api.worldbank.org for Nigeria on 8 December 2026. Values and periods a
 | Basic drinking water, 82.2% | `SH.H2O.BASW.ZS` | 2024 |
 | Basic sanitation, 47.9% | `SH.STA.BASS.ZS` | 2024 |
 
-The homepage line "More people are moving to cities, and homes have not kept pace" is our reading of the urban
-growth and shortfall figures, not a quotation. NMRC should approve it.
+Definitions on the Housing market page are plain-English versions of the World Bank's indicator notes, read the same
+day. The shortfall figure carries no definition beyond who released it: confirm its method with the ministry. The app
+states no link between urban growth and the shortfall.
 
 ## Directory, publications and guides
 
@@ -49,16 +50,19 @@ growth and shortfall figures, not a quotation. NMRC should approve it.
 their city and local government assignments are not checked against an official gazetteer. `data/dev/seed.ts` turns
 them into verified seller accounts (no password, `example.invalid` addresses, `SAMPLE-` registration numbers) and
 property records. Sixteen are published; one waits for review. Nothing there comes from NMRC, a registry or
-government. The interface carries no demo label by design, so do not publish this build.
+government. The interface carries no demo label by design, so do not host a build made with `build:sample`, or the
+development server, where the public can reach it.
 
 ## Images
 
 | File | Source | Licence |
 | --- | --- | --- |
 | `abuja-katampe-view.jpg` (homepage) | [Kritzolina, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Abuja_from_Katampe_hill_01.jpg) | CC BY-SA 4.0 |
-| `abakaliki-rooftops.jpg` | [Johnnybam, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elevated_View_of_Abakaliki_Cityscape_and_Residential_Neighborhoods_in_Akwa_Anambra_state.jpg) | CC BY-SA 4.0 |
 | `coat-of-arms.png` | [design.gov.ng](https://www.design.gov.ng/) | National emblem. NMRC must confirm it may use it |
-| `dev/*.svg` (sample listings) | Drawn by `scripts/make-illustrations.mjs` for this project | Original synthetic work |
+| `dev/*.jpg` (sample listings) | Rendered by `scripts/render-listings.mjs` from each listing's details | Original synthetic work |
 
-Sample listings use illustrations, which cannot be mistaken for photographs of real property. Sellers' uploads are
-shown as uploaded. No NMRC logo is used.
+Sample listing pictures are computer-generated 3D views. They are not photographs, and their alternative text says
+they are computer-generated. Each follows its listing: kind of building, bedrooms (width), features such as parking,
+staff quarters, security and borehole (water tank), and whether it is under construction. To change one, edit the
+listing or `scripts/render/` and run `node scripts/render-listings.mjs <id>`. `npm run build` leaves them out.
+Sellers' uploads are shown as uploaded. No NMRC logo is used.

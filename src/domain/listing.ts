@@ -16,12 +16,12 @@ export type SellerCategory = 'Individual property owner' | 'Estate agent' | 'Pro
 export const PROPERTY_CHECKS: Record<PropertyCheck, { label: string; meaning: string }> = {
   'documents-submitted': {
     label: 'Documents submitted',
-    meaning: 'The seller has uploaded documents. Their authenticity has not been established.',
+    meaning: 'The seller has uploaded documents. HMIP has not confirmed that they are genuine.',
   },
-  'under-review': { label: 'Under review', meaning: 'HMIP is examining the property information and evidence.' },
+  'under-review': { label: 'Under review', meaning: 'HMIP is examining the property information and documents.' },
   'review-completed': {
     label: 'Administrative review completed',
-    meaning: 'HMIP’s checks are complete. This is not registry confirmation.',
+    meaning: 'HMIP has finished its checks. This is not confirmation from a land registry.',
   },
   'registry-confirmed': {
     label: 'Registry confirmation obtained',
@@ -51,7 +51,7 @@ export interface Listing {
   toilets?: number;
   sizeSqm: number;
   amenities: string[];
-  availability: 'Available' | 'Under offer' | 'Sold' | 'Let';
+  availability: 'Available' | 'Under offer' | 'Sold' | 'Rented';
   completion?: 'Completed' | 'Under construction';
   listedOn: string;
   updatedOn: string;
@@ -91,7 +91,7 @@ export function searchListings(listings: readonly Listing[], q: ListingQuery): L
     const haystack = `${l.reference} ${l.title} ${l.neighbourhood} ${l.city} ${l.lga} ${l.state}`.toLowerCase();
     return (
       l.availability !== 'Sold' &&
-      l.availability !== 'Let' &&
+      l.availability !== 'Rented' &&
       same(q.transaction, l.transaction) &&
       (q.type === HOMES ? isHome(l.type) : same(q.type, l.type)) &&
       same(q.state, l.state) &&

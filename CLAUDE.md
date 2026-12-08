@@ -24,9 +24,45 @@ puts the admin portal out of scope. The brief is followed until the stakeholders
 
 - Question requirements. Flag needless complexity, duplication, weak journeys and misleading data.
 - Every element serves a user need. Say each thing once. Reveal detail at the step where it is needed.
-- Plain, concise, citizen-friendly language. No filler or marketing copy, no technical terms.
 - Never show demo banners, mock-up labels, developer notes, "coming soon" or implementation commentary.
 - A section appears in navigation only once it works. No dead buttons or links.
+
+## Content standards
+
+Every word, sentence, heading, label, description and instruction in HMIP must be intentional, meaningful and easy to
+understand. Write for ordinary Nigerians with different levels of literacy and of familiarity with technology, housing
+and finance. Use simple, professional English. Do not write childishly.
+
+Never write vague expressions, idioms or metaphors, needless technical or bureaucratic terms, promotional statements,
+unsupported claims, repeated information, filler, long sentences, stock AI phrasing, or text that only fills a layout.
+
+Before adding text, ask: What does it mean? Who needs to read it? Will an ordinary person understand it at once? Does
+it help them understand or act? Does available information support it? Can it be simpler? Is it needed at all?
+Remove text that has no purpose.
+
+Use one term for one thing:
+
+| Use | Not |
+| --- | --- |
+| for rent, rent out, Rented | to let, letting, Let |
+| title documents (give the example "Certificate of Occupancy") | ownership papers, evidence |
+| property name (the seller's short name for a listing) | title |
+| enquiry (the message a buyer sends) | lead, request |
+| home loan; "mortgage" only in a programme's name | facility, product |
+| HMIP (not "we") | the platform, the system |
+
+Do not change the meaning of an approved business rule or verification status to make it shorter. Add a brief
+explanation instead. The wording of the property checks in `src/domain/listing.ts` is the single source.
+
+## Visual design rules
+
+- Every visual element serves a purpose. No image, chart, card, icon, badge or background section just because pages
+  usually have one. A photograph must show something the words cannot.
+- Strong hierarchy, refined type, balanced layouts, appropriate density, consistent components, purposeful colour,
+  deliberate spacing and one clear primary action.
+- No oversized decorative images, excessive white space or pages that read like documentation. Simple must not look
+  unfinished.
+- Follow the Nigerian Design System and keep HMIP distinct within it.
 
 ## Design rules
 
@@ -49,7 +85,10 @@ puts the admin portal out of scope. The brief is followed until the stakeholders
 
 - Never invent official statistics or attribute synthetic data to an institution.
 - Sourced facts carry their source on screen and are logged in `docs/DATA.md`.
-- Invented data stays in `src/data/dev/`.
+- A statistic shows its year, source and definition. State no cause or trend the source does not state.
+- Invented data stays in `src/data/dev/`, with its pictures in `public/images/dev/`. `npm run build` leaves both out.
+- Never show a photograph of a real property as a picture of an invented listing.
+- Record an unresolved NMRC policy in `docs/ARCHITECTURE.md`; do not settle it silently in code.
 - Seller verification, submission review, property checks, publication and availability are separate states.
 - A simulated check must never read as registry confirmation or government certification.
 - Calculations, filters and counts must agree with each other everywhere.

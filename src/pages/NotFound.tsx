@@ -6,8 +6,8 @@ export function NotFound() {
   return (
     <div className="h-page nds-container h-prose">
       <h1>Page not found</h1>
-      <p>The address may be wrong, or the home is no longer listed.</p>
-      <p><Button href="/homes">See homes for sale</Button></p>
+      <p>Check the web address. If you were looking for a property, it may have been removed.</p>
+      <p><Button href="/homes">Find a property</Button></p>
     </div>
   );
 }

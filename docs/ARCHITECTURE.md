@@ -73,6 +73,8 @@ email) and resets the sample data. It is not linked from the platform and produc
 - **Publication requirements**: currently verified seller plus approved submission. A listing can be published
   while its checks read "Under review". Decide whether completed checks should be required.
 - **Review approach**: administrator-led (FRS 6.3, approach one) until a registry route is agreed.
+- **Affordability assumption**: repayments of up to one third of monthly income, applied to every loan. The source
+  describes it as a general NHF limit.
 
 ## Before production
 
@@ -80,11 +82,12 @@ email) and resets the sample data. It is not linked from the platform and produc
   publication rules, document storage and access, malware scanning, rate limiting and the audit trail.
 - Password reset needs a real email service. Passwords must be hashed server-side.
 - The Admin Portal must replace the review desk.
-- Sample data (`data/dev/`) is loaded into any browser that opens this build. Remove the seed before release.
+- Invented listings load only in `npm run dev` and in `npm run build:sample`. `npm run build` leaves out their data
+  and pictures; keep it that way, and delete `data/dev/` once real listings arrive from a server.
 - No real documents or personal data should be put into this local build.
 - The host must serve `index.html` for unknown paths.
 
 ## Not built
 
 Email or SMS notifications, changing a registered email address, deleting an account, reordering photographs beyond
-choosing the cover, clearing files left behind by replaced versions, and pagination of the catalogue.
+choosing the main picture, clearing files left behind by replaced versions, and pagination of the catalogue.

@@ -139,7 +139,7 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
             <Select id="type" name="type" label="Property type" value={details.type} onChange={(e) => set('type', e.target.value as PropertyType)}>
               {PROPERTY_TYPES.map((t) => <option key={t}>{t}</option>)}
             </Select>
-            {text('title', 'Title', 'For example, 3-bedroom terraced house. Leave out the location.')}
+            {text('title', 'Property name', 'For example, 3-bedroom terraced house. Leave out the location.')}
             <Textarea id="description" name="description" label="Description" rows={6} maxLength={2000} value={details.description} errorMessage={errors.description} onChange={(e) => set('description', e.target.value)} />
             {!record?.live && (
               <Select id="availability" name="availability" label="Availability" value={availability} onChange={(e) => setAvailability(e.target.value as Availability)}>
@@ -186,7 +186,7 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
             />
             <DocumentUploader
               documents={record.documents}
-              hint="Add the title document, such as a Certificate of Occupancy, and anything else that supports it."
+              hint="Add the title document, such as a Certificate of Occupancy, and any other document that supports it."
               onAdd={(f, kind) => propertyService.addDocument(record.id, f, kind)}
               onRemove={(docId) => propertyService.removeDocument(record.id, docId)}
               open={propertyService.openDocument}
@@ -203,10 +203,10 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
             )}
             {incomplete > 0 ? (
               <p className="h-callout">
-                Something is missing in <button type="button" className="h-linkbutton" onClick={() => move(incomplete)}>{STEPS[incomplete - 1]}</button>.
+                Some information is missing. Go to <button type="button" className="h-linkbutton" onClick={() => move(incomplete)}>{STEPS[incomplete - 1]}</button>.
               </p>
             ) : canSubmit(record) ? (
-              <p>By sending this, you confirm that the information is accurate and that you may sell or let this property.</p>
+              <p>By sending this, you confirm that the information is accurate and that you have the right to sell or rent out this property.</p>
             ) : (
               <p className="h-callout">You have not changed anything since this was approved.</p>
             )}
