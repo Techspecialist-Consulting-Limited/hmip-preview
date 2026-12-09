@@ -48,7 +48,7 @@ export function PropertySearch() {
         {PROPERTY_TYPES.map((t) => <option key={t}>{t}</option>)}
       </Select>
       <MoneyInput id="s-budget" label={transaction === 'For rent' ? 'Highest yearly rent' : 'Highest price'} value={budget} onChange={setBudget} />
-      <Button type="submit">Search</Button>
+      <Button type="submit">Find properties</Button>
     </form>
   );
 }

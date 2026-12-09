@@ -1,4 +1,4 @@
-import { Banner, Button, Footer, Header } from '@nigerian-design-system/react';
+import { Banner, Button, Header } from '@nigerian-design-system/react';
 import { useEffect, type MouseEvent } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useAccount, useMediaQuery } from '../ui/hooks';
@@ -43,7 +43,7 @@ export function Layout() {
         lockup={
           <a className="h-lockup" href="/" aria-label={`${identity.platformName}, by ${identity.operator}. Home`}>
             {identity.coatOfArms && <img className="h-lockup__arms" src={identity.coatOfArms} width={44} height={37} alt="" />}
-            <img className="h-lockup__logo" src={identity.logo} width={Math.round(56 * identity.logoRatio)} height={56} alt="" />
+            <img className="h-lockup__logo" src={identity.logo} width={Math.round(64 * identity.logoRatio)} height={64} alt="" />
             <span className="h-lockup__name">{identity.platformName}</span>
           </a>
         }
@@ -51,7 +51,7 @@ export function Layout() {
           compact ? undefined : (
             <div className="h-actions">
               <a className="nds-link" href={accountLink.href}>{accountLink.label}</a>
-              <Button href="/sell" variant="outline">List a property</Button>
+              <Button href="/sell">List a property</Button>
             </div>
           )
         }
@@ -60,18 +60,59 @@ export function Layout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer
-        data={{
-          organisation: { href: '/', logoSrc: identity.coatOfArms || identity.operatorLogo, name: identity.operator },
-          groups: [
-            { heading: 'Property', links: [primaryNav[1]!, { label: 'List a property', href: '/sell' }, accountLink] },
-            { heading: 'Information', links: [primaryNav[2]!, primaryNav[3]!, primaryNav[4]!, primaryNav[5]!] },
-            { heading: 'HMIP', links: [primaryNav[6]!, { label: 'Data sources', href: '/about#sources' }] },
-          ],
-          legal: [],
-          copyright: `© ${new Date().getFullYear()} ${identity.operator}`,
-        }}
-      />
+      <footer className="h-footer">
+        <div className="nds-container">
+          <div className="h-footer__top">
+            <div className="h-footer__brand">
+              <div className="h-footer__logos">
+                <img src={identity.logo} width={Math.round(48 * identity.logoRatio)} height={48} alt={identity.logoAlt} />
+                <img src={identity.operatorLogo} width={Math.round(36 * identity.operatorLogoRatio)} height={36} alt={identity.operator} />
+              </div>
+              <strong>{identity.platformName}</strong>
+              <p>A platform of the {identity.operator} (NMRC).</p>
+            </div>
+            <div className="h-footer__cols">
+              <nav aria-labelledby="f-property">
+                <h2 id="f-property">Property</h2>
+                <ul>
+                  <li><a href="/homes">Find a property</a></li>
+                  <li><a href="/sell">List a property</a></li>
+                  <li><a href={accountLink.href}>{accountLink.label}</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="f-market">
+                <h2 id="f-market">Housing market</h2>
+                <ul>
+                  <li><a href="/market">Overview</a></li>
+                  <li><a href="/market/data">Explore data</a></li>
+                  <li><a href="/market/prices">Property prices</a></li>
+                  <li><a href="/market/data-bank">Data bank</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="f-help">
+                <h2 id="f-help">Finance and guidance</h2>
+                <ul>
+                  <li><a href="/finance">Housing finance</a></li>
+                  <li><a href="/directory">Directory</a></li>
+                  <li><a href="/resources">Resources</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="f-hmip">
+                <h2 id="f-hmip">About</h2>
+                <ul>
+                  <li><a href="/about">About HMIP</a></li>
+                  <li><a href="/about#sources">Data sources</a></li>
+                  <li><a href="/about#credits">Photograph credits</a></li>
+                  <li><a href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">Contact NMRC</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div className="h-footer__bottom">
+            <p>© {new Date().getFullYear()} {identity.operator}</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

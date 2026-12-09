@@ -96,10 +96,17 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
 ## Design rules
 
 - Nigerian Design System (https://www.design.gov.ng/) is the foundation: `@nigerian-design-system/react` and
-  `/styles`. It overrides general design guidance, including on typeface (Inter) and colour.
+  `/styles`. It governs accessibility, typography (Inter), colour, components, responsive behaviour, spacing and
+  usability. Keep NDS component behaviour and tokens. Record any deviation in `docs/ARCHITECTURE.md`.
+- The application is a product, not the design system's documentation site. Simple does not mean plain. Use creative
+  page composition: full-width photographic and colour sections, strong type, layered composition and restrained depth.
+  Keep the shared content grid (`nds-container`) inside full-width sections.
+- HMIP identity: deep forest green and the primary green, white and warm neutral surfaces, subtle sage backgrounds, real
+  housing photography with credit and licence. Classic, contemporary, institutional, trustworthy.
 - Use NDS tokens for colour, type, spacing and radius. App styles live in `src/app/app.css`, prefixed `h-`.
-- Premium and institutional: strong type, deliberate spacing, authentic Nigerian imagery with credit and licence.
-- Avoid template layouts, piles of cards, badges, decorative icons, notifications, gradients, glass and animation.
+- Avoid template layouts, piles of identical cards, decorative badges and icons, glass, heavy gradients and decorative
+  animation. Photography, a dark scrim on a photograph, restrained shadows and layered panels are welcome where they
+  improve the design.
 - Government identity is configured in `src/app/identity.ts`.
 
 ## Engineering standards

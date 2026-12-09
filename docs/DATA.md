@@ -93,6 +93,8 @@ development server, where the public can reach it.
 | File | Source | Licence |
 | --- | --- | --- |
 | `abuja-katampe-view.jpg` (homepage) | [Kritzolina, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Abuja_from_Katampe_hill_01.jpg) | CC BY-SA 4.0 |
+| `lagos-ikoyi-1920.jpg`, `lagos-ikoyi-1100.jpg` (homepage hero) | Holyreg, [Wikimedia Commons](https://commons.wikimedia.org/) (Ikoyi, Lagos). Resized and compressed | CC BY-SA 4.0 |
+| `abuja-homes.jpg` (homepage, buying a home) | Paulo SP, Wikimedia Commons (houses below Katampe Hill, Abuja). Resized and compressed | CC BY-SA 4.0 |
 | `coat-of-arms.png` | [design.gov.ng](https://www.design.gov.ng/) | National emblem. NMRC must confirm it may use it |
 | `dev/*.jpg` (sample listings) | Rendered by `scripts/render-listings.mjs` from each listing's details | Original synthetic work |
 
@@ -100,4 +102,4 @@ Sample listing pictures are computer-generated 3D views. They are not photograph
 they are computer-generated. Each follows its listing: kind of building, bedrooms (width), features such as parking,
 staff quarters, security and borehole (water tank), and whether it is under construction. To change one, edit the
 listing or `scripts/render/` and run `node scripts/render-listings.mjs <id>`. `npm run build` leaves them out.
-Sellers' uploads are shown as uploaded. No NMRC logo is used.
+Sellers' uploads are shown as uploaded. The footer shows the NMRC logo from `public/images/brand/`; HMIP's logo is the file NMRC supplied (225 × 224 px, low resolution). Both need NMRC's approval, and a vector HMIP logo.

@@ -93,6 +93,14 @@ email) and resets the sample data. It is not linked from the platform and produc
 - Not built from the legacy platform: its 46 datasets, Power BI reports and Housing Pulse. They need NMRC to supply or
   authorise the data. The data bank search, filters, sorting, comparison and downloads exist for them to use.
 
+## Design deviations from the Nigerian Design System
+
+- **Colour**: `--h-warm` (#f6f3ec, a warm neutral for report and card surfaces) is not an NDS token. All other colours use NDS tokens (`--h-forest` is brand-900, `--h-sage` mixes brand-50 with the canvas).
+- **Buttons**: `.h-btn` (solid, ghost, light) is used for links styled as buttons on photographs and green bands, where the NDS button lacks the contrast. Forms use the NDS button.
+- **Footer**: a custom forest-green footer replaces the NDS `Footer` so it can carry the HMIP and NMRC logos and service links. Colours are NDS brand tokens.
+- **Hero**: a dark green gradient over the hero photograph keeps white text at AA contrast. The photograph is a real photograph with credit.
+- **Page heading band**: inner pages show their title and introduction on a full-width sage band (`.h-page > h1:first-child`).
+
 ## Decisions for NMRC
 
 - **Buyer verification** (FRS 3.3, 7.1): no policy is agreed, so it blocks nothing. The desk can record it.
