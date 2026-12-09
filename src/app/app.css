@@ -981,3 +981,23 @@ html.h-menu-open { overflow: hidden; }
 .h-fold summary { cursor: pointer; color: var(--nds-color-text-link, var(--h-forest)); text-decoration: underline; }
 .h-fold p { margin: var(--nds-spacing-050) 0 0; max-width: 22rem; font-size: var(--nds-typography-body-small-size); }
 @media (prefers-reduced-motion: reduce) { .h-rsplit__interest { transition: none; } }
+
+/* Account workspaces: a compact introduction */
+.h-workhead { padding-block: var(--nds-spacing-300); background: linear-gradient(135deg, var(--h-forest) 0%, var(--nds-color-brand-800, #00432a) 100%); color: var(--nds-color-text-white); }
+.h-workhead p { margin: 0; }
+.h-workhead__name { font-size: var(--nds-typography-title-large-size); line-height: 1.2; font-weight: var(--nds-typography-weight-semibold); }
+.h-workhead__status { color: var(--nds-color-brand-100); }
+.h-body.h-work { padding-top: var(--nds-spacing-400); }
+
+/* Dropdown panels: an icon, a title and one line of help for each link */
+.h-nav__menu { min-width: 23rem; padding: var(--nds-spacing-100); border-color: var(--nds-color-border-default); box-shadow: 0 18px 40px -12px rgb(0 40 22 / 0.28), 0 2px 6px rgb(0 40 22 / 0.08); }
+.h-nav__menu::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; background: var(--nds-color-surface-canvas); border-left: 1px solid var(--nds-color-border-default); border-top: 1px solid var(--nds-color-border-default); transform: translateX(-50%) rotate(45deg); }
+.h-nav__menu a { position: relative; display: flex; align-items: center; gap: var(--nds-spacing-150); padding: var(--nds-spacing-125, 0.625rem) var(--nds-spacing-150); }
+.h-nav__icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--nds-radius-100); background: var(--h-sage); color: var(--h-forest); transition: background-color var(--h-dur-hover) var(--h-ease), color var(--h-dur-hover) var(--h-ease); }
+.h-nav__text { display: grid; gap: 0.125rem; min-width: 0; }
+.h-nav__title { font-weight: var(--nds-typography-weight-semibold); }
+.h-nav__note { font-size: var(--nds-typography-body-small-size); line-height: 1.35; color: var(--nds-color-text-secondary); }
+.h-nav__menu a:hover .h-nav__icon, .h-nav__menu a:focus-visible .h-nav__icon, .h-nav__menu a[aria-current='page'] .h-nav__icon { background: var(--h-forest); color: var(--nds-color-text-white); }
+.h-nav__menu a:hover .h-nav__note { color: var(--nds-color-text-primary); }
+.h-nav__menu[data-open='true'] li { animation: h-rise-sm var(--h-dur-ui) var(--h-ease) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+@media (prefers-reduced-motion: reduce) { .h-nav__menu[data-open='true'] li { animation: none; } }

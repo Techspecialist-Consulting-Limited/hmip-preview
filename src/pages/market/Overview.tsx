@@ -18,6 +18,19 @@ function figure(id: string, area = 'NG') {
 
 const explore = (id: string, areas: string[] = []) => `/market/data?indicator=${id}${areas.map((a) => `&area=${a}`).join('')}`;
 
+/** Headline figures for the page introduction. The sections below cover other figures. */
+export function overviewStats() {
+  const people = figure('population');
+  const urban = figure('urban-share');
+  const rows = rowsFor(ahcn, resolve(ahcn, { measure: 'completed' }));
+  const built = summarise(rows).total;
+  return [
+    { id: 'population', text: people.text, meaning: 'People living in Nigeria', source: `${people.period}, ${people.indicator.source.organisation}`, href: explore('population') },
+    { id: 'urban', text: urban.text, meaning: 'People living in towns and cities', source: `${urban.period}, ${urban.indicator.source.organisation}`, href: explore('urban-share') },
+    { id: 'built', text: `${built.toLocaleString('en-NG')} homes`, meaning: 'Completed by state housing corporations in 2024', source: '2024, Association of Housing Corporations of Nigeria', href: '/market/data-bank/housing-construction-by-state-2024' },
+  ];
+}
+
 export function MarketOverview() {
   usePageTitle('Housing market');
   const deficit = figure('deficit');
@@ -25,7 +38,6 @@ export function MarketOverview() {
   const rent = figure('rent');
   const [ownUrban, ownRural] = [figure('own', 'urban'), figure('own', 'rural')];
   const urbanShare = get('urban-share');
-  const population = figure('population');
   const growth = figure('urban-growth');
   const services = [
     ['electricity', 'Electricity'],
@@ -46,8 +58,6 @@ export function MarketOverview() {
 
   return (
     <>
-      <h1>Housing market overview</h1>
-      <p className="h-lead">Key figures on housing in Nigeria, with their year and source.</p>
 
       <div className="h-overview">
         <section aria-labelledby="need" className="h-overview__need">
@@ -105,7 +115,7 @@ export function MarketOverview() {
       <section aria-labelledby="people">
         <h2 id="people">People living in towns and cities</h2>
         <p>
-          {population.text} people live in Nigeria. The town and city population grew by {growth.text} in {growth.period}.
+          The town and city population grew by {growth.text} in {growth.period}.
         </p>
         <LineChart rows={urbanShare.observations} unit="percent" label="Share of people living in towns and cities" height={220} />
         <SourceLine indicator={urbanShare} period={`${urbanShare.observations[0]!.period} to ${latest(urbanShare).period}`} />

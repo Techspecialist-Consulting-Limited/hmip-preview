@@ -8,6 +8,7 @@ import { dataService, type CatalogueEntry } from '../../services/dataService';
 import { downloadCsv } from '../../ui/data';
 import { useAsync, usePageTitle } from '../../ui/hooks';
 import { REPORTS } from '../../data/reports';
+import { PageHero } from '../../ui/PageHero';
 import { TableExplorer } from '../../ui/TableExplorer';
 import { NotFound } from '../NotFound';
 
@@ -73,8 +74,6 @@ export function DataBank() {
 
   return (
     <>
-      <h1>Data Bank</h1>
-      <p className="h-lead">Search, compare and download housing datasets.</p>
       <form className="h-controls" role="search" aria-label="Find a dataset" onSubmit={(e) => e.preventDefault()}>
         <TextInput id="q" name="q" type="search" label="Search datasets" value={get('q')} onChange={(e) => set('q', e.target.value)} />
         <Select id="category" name="category" label="Subject" value={get('category')} onChange={(e) => set('category', e.target.value)}>
@@ -156,10 +155,10 @@ function TableDatasetDetail({ id }: { id: string }) {
   const reports = d.related.reports.flatMap((rid) => REPORTS.filter((r) => r.id === rid));
 
   return (
-    <article className="h-dataset">
+    <>
+    <PageHero title={d.title} lead={d.description} />
+    <article className="h-body nds-container h-dataset">
       <p><Link className="nds-link" to="/market/data-bank">All datasets</Link></p>
-      <h1>{d.title}</h1>
-      <p className="h-lead">{d.description}</p>
       {d.illustrative && <p className="h-note">Illustrative figures for demonstration. They are not official statistics.</p>}
       <dl className="h-facts h-facts--meta">
         <div><dt>Publisher</dt><dd>{source.organisation}</dd></div>
@@ -190,6 +189,7 @@ function TableDatasetDetail({ id }: { id: string }) {
         </section>
       )}
     </article>
+    </>
   );
 }
 
@@ -206,10 +206,10 @@ function IndicatorDetail({ dataset }: { dataset: Dataset }) {
   const { source } = dataset;
 
   return (
-    <article>
+    <>
+    <PageHero title={dataset.title} lead={dataset.summary} />
+    <article className="h-body nds-container">
       <p><Link className="nds-link" to="/market/data-bank">All datasets</Link></p>
-      <h1>{dataset.title}</h1>
-      <p className="h-lead">{dataset.summary}</p>
       {dataset.access ? (
         <>
           <p>{dataset.access.terms}</p>
@@ -271,6 +271,7 @@ function IndicatorDetail({ dataset }: { dataset: Dataset }) {
         </>
       )}
     </article>
+    </>
   );
 }
 

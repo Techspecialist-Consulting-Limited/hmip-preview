@@ -2,6 +2,7 @@ import { Select, TextInput } from '@nigerian-design-system/react';
 import { useSearchParams } from 'react-router';
 import { organisations, ORGANISATION_GROUPS } from '../data/organisations';
 import { usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 
 export function Directory() {
   usePageTitle('Directory');
@@ -19,8 +20,10 @@ export function Directory() {
   );
 
   return (
-    <div className="h-page nds-container">
-      <h1>Housing market directory</h1>
+    <>
+      <PageHero overlap title="Housing market directory" lead="Find the lenders, regulators, developers and agencies that work in Nigeria’s housing market." />
+      <div className="nds-container h-searchwrap">
+        <div className="h-searchpanel">
       <form className="h-filters" role="search" onSubmit={(e) => e.preventDefault()}>
         <TextInput id="q" name="q" label="Search organisations" value={q} onChange={(e) => set('q', e.target.value)} />
         <Select id="category" name="category" label="Category" value={group} onChange={(e) => set('category', e.target.value)}>
@@ -28,6 +31,9 @@ export function Directory() {
           {ORGANISATION_GROUPS.map((g) => <option key={g}>{g}</option>)}
         </Select>
       </form>
+        </div>
+      </div>
+      <div className="h-body nds-container">
       <p className="h-count" role="status">{found.length} {found.length === 1 ? 'organisation' : 'organisations'}</p>
       {found.length ? (
         ORGANISATION_GROUPS.filter((g) => found.some((o) => o.group === g)).map((g) => (
@@ -53,6 +59,7 @@ export function Directory() {
       ) : (
         <p className="h-lead">No organisation matches. Try a shorter search or another category.</p>
       )}
-    </div>
+      </div>
+    </>
   );
 }

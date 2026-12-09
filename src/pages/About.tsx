@@ -2,6 +2,7 @@ import { loanProgrammes } from '../data/loanProgrammes';
 import { photos } from '../data/photos';
 import { datasets } from '../data/market/datasets';
 import { usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 
 export function About() {
   usePageTitle('About HMIP');
@@ -10,12 +11,9 @@ export function About() {
   const sources = [...new Map(all.map((s) => [s.label, s])).values()];
   const credits = Object.values(photos);
   return (
-    <div className="h-page nds-container h-prose">
-      <h1>About HMIP</h1>
-      <p className="h-lead">
-        The Housing Market Information Platform (HMIP) brings property listings, housing data, home loan information and
-        guides together in one place.
-      </p>
+    <>
+    <PageHero title="About HMIP" lead="The Housing Market Information Platform (HMIP) brings property listings, housing data, home loan information and guides together in one place." />
+    <div className="h-body nds-container h-prose">
       <h2>Why HMIP exists</h2>
       <p>
         Finding a home, understanding the housing market and getting a home loan involve information that is spread across
@@ -63,5 +61,6 @@ export function About() {
         ))}
       </ul>
     </div>
+    </>
   );
 }

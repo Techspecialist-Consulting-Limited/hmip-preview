@@ -16,6 +16,8 @@ export function HomeDetail() {
   const { id = '' } = useParams();
   const found = useAsync(() => listingService.get(id), id);
   const listing = found?.data;
+  const similar = useAsync(() => (listing ? listingService.search({ state: listing.state, transaction: listing.transaction }) : Promise.resolve(undefined)), `related-${id}-${listing?.id ?? ''}`);
+  const related = similar?.data?.filter((l) => l.id !== listing?.id).slice(0, 3);
   usePageTitle(listing && `${listing.title}, ${listing.neighbourhood}`);
 
   if (!found) return <div className="h-page nds-container" aria-busy="true" />;
@@ -23,7 +25,6 @@ export function HomeDetail() {
   if (isGone(listing.availability)) return <Gone listing={listing} />;
 
   const check = PROPERTY_CHECKS[listing.propertyCheck];
-  const related = useAsync(() => listingService.search({ state: listing.state, transaction: listing.transaction }), `related-${listing.id}`)?.data.filter((l) => l.id !== listing.id).slice(0, 3);
   const size = `${listing.sizeSqm.toLocaleString('en-NG')} m²`;
   const headline: [string, string | number | undefined][] = [
     ['Bedrooms', listing.bedrooms],

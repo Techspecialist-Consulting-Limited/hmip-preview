@@ -6,6 +6,7 @@ import { dataService } from '../services/dataService';
 import { useAsync, usePageTitle } from '../ui/hooks';
 import { TableExplorer } from '../ui/TableExplorer';
 import { NotFound } from './NotFound';
+import { PageHero } from '../ui/PageHero';
 
 /** A research report built from a dataset: findings and the interactive chart read the same records. */
 export function ResearchReport() {
@@ -31,10 +32,10 @@ export function ResearchReport() {
   const note = (place: string) => d.records.find((r) => r.place === place);
 
   return (
-    <article className="h-prose h-report">
+    <>
+    <PageHero title={report.title} lead={report.summary} />
+    <article className="h-body nds-container h-prose h-report">
       <p><Link className="nds-link" to="/resources">Resources</Link></p>
-      <h1>{report.title}</h1>
-      <p className="h-lead">{report.summary}</p>
 
       <section aria-labelledby="context">
         <h2 id="context">Research context</h2>
@@ -114,5 +115,6 @@ export function ResearchReport() {
         </ul>
       </section>
     </article>
+    </>
   );
 }

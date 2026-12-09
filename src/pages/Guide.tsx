@@ -2,6 +2,7 @@ import { Breadcrumb } from '@nigerian-design-system/react';
 import { useParams } from 'react-router';
 import { guides } from '../data/guides';
 import { usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 import { NotFound } from './NotFound';
 
 export function Guide() {
@@ -10,9 +11,10 @@ export function Guide() {
   usePageTitle(guide?.title);
   if (!guide) return <NotFound />;
   return (
-    <article className="h-page nds-container h-prose">
+    <>
+    <PageHero title={guide.title} lead={guide.summary} />
+    <article className="h-body nds-container h-prose">
       <Breadcrumb items={[{ label: 'Resources', href: '/resources' }]} current={guide.title} />
-      <h1>{guide.title}</h1>
       {guide.sections.map((s) => (
         <section key={s.heading}>
           <h2>{s.heading}</h2>
@@ -25,5 +27,6 @@ export function Guide() {
         </p>
       )}
     </article>
+    </>
   );
 }

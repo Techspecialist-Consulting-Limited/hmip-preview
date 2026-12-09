@@ -41,12 +41,15 @@ export function Workspace() {
       ];
 
   return (
-    <div className="h-page nds-container h-work">
+    <>
+    <section className="h-workhead" aria-label="Your account">
+      <div className="nds-container">
+        <p className="h-workhead__name">{account.name}</p>
+        <p className="h-workhead__status">{seller ? `${account.category}. ${VERIFICATION_LABEL[account.verification]}` : 'Buyer account'}</p>
+      </div>
+    </section>
+    <div className="h-body nds-container h-work">
       <div className="h-work__side">
-        <p className="h-work__who">
-          <strong>{account.name}</strong>
-          <span>{seller ? `${account.category}. ${VERIFICATION_LABEL[account.verification]}` : 'Buyer account'}</span>
-        </p>
         <nav aria-label="Account">
           <ul>
             {links.map(([to, label]) => (
@@ -65,6 +68,7 @@ export function Workspace() {
         <Outlet context={account} />
       </div>
     </div>
+    </>
   );
 }
 

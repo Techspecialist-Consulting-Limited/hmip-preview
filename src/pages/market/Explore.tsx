@@ -36,8 +36,6 @@ export function ExploreData() {
 
   return (
     <>
-      <h1>Explore housing data</h1>
-      <p className="h-lead">Choose a figure, compare areas and years, and download the data.</p>
       <div className="h-controls">
         <Select
           id="indicator"

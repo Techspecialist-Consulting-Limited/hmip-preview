@@ -53,8 +53,6 @@ export function PropertyPrices() {
 
   return (
     <>
-      <h1>Compare property prices</h1>
-      <p className="h-lead">Asking prices of properties listed on HMIP. They are not prices actually paid, and do not cover the whole market.</p>
       {listingService.includesSamples && <p className="h-source">The listings used here are made-up examples.</p>}
 
       <form className="h-controls" aria-label="Choose properties" onSubmit={(e) => e.preventDefault()}>

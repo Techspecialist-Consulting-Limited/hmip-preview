@@ -2,13 +2,14 @@ import { guides } from '../data/guides';
 import { REPORTS } from '../data/reports';
 import { publications } from '../data/publications';
 import { usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 
 export function Resources() {
   usePageTitle('Resources');
   return (
-    <div className="h-page nds-container">
-      <h1>Resources</h1>
-      <p className="h-lead">Guides for buyers and publications on housing in Nigeria.</p>
+    <>
+      <PageHero image="lagos" position="50% 40%" title="Resources" lead="Guides for buyers and publications on housing in Nigeria." />
+      <div className="h-body nds-container">
       <section id="reports" aria-labelledby="reports-title">
         <h2 id="reports-title">HMIP research</h2>
         <ul className="h-links">
@@ -45,6 +46,7 @@ export function Resources() {
         </section>
       </div>
       <p className="h-note">For housing figures to view or download, use the <a className="nds-link" href="/market/data-bank">data bank</a>.</p>
-    </div>
+      </div>
+    </>
   );
 }

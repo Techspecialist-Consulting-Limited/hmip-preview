@@ -108,7 +108,7 @@ Wording is part of the design. Review every word before it ships, not only gramm
 
 ## Navigation
 
-- A sticky header (`src/app/SiteHeader.tsx`, items in `src/app/routes.ts`): logo left, primary navigation centre, Sign in and List a property right. Find a property; Housing data, Home loans and Resources are dropdowns of existing routes. No mega menus, images or descriptions.
+- A sticky header (`src/app/SiteHeader.tsx`, items in `src/app/routes.ts`): logo left, primary navigation centre, Sign in and List a property right. Find a property; Housing data, Home loans and Resources are dropdowns of existing routes. Dropdown links carry an icon and one plain line of help (desktop only). No mega menus or images.
 - The header is fixed and its page space is reserved, so it can become compact on scroll without moving content. Anchor targets clear it (`scroll-padding-top`).
 - Dropdowns open by hover (mouse only, with a short delay), click, touch and keyboard (Enter, arrows, Home, End, Escape), and close on outside click and Escape. Mobile: a menu button, grouped expandable sections, account actions always at the bottom.
 - Add a page to the navigation only when it works. Keep labels the same as the page headings they lead to.

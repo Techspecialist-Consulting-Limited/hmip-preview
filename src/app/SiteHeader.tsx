@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { identity } from './identity';
+import { Icon } from '../ui/icons';
 import { isGroup, primaryNav, type NavItem } from './routes';
 
 interface Props {
@@ -166,9 +167,15 @@ export function SiteHeader({ account }: Props) {
                       <Chevron />
                     </button>
                     <ul className="h-nav__menu" id={`menu-${slug(item.label)}`} data-open={open === item.label}>
-                      {item.items.map((link) => (
-                        <li key={link.href}>
-                          <a href={link.href} aria-current={here === link.href ? 'page' : undefined} tabIndex={open === item.label ? 0 : -1}>{link.label}</a>
+                      {item.items.map((link, i) => (
+                        <li key={link.href} style={{ '--i': i } as React.CSSProperties}>
+                          <a href={link.href} aria-current={here === link.href ? 'page' : undefined} tabIndex={open === item.label ? 0 : -1}>
+                            {link.icon && <span className="h-nav__icon" aria-hidden="true"><Icon name={link.icon} size={20} /></span>}
+                            <span className="h-nav__text">
+                              <span className="h-nav__title">{link.label}</span>
+                              {link.note && <span className="h-nav__note">{link.note}</span>}
+                            </span>
+                          </a>
                         </li>
                       ))}
                     </ul>
