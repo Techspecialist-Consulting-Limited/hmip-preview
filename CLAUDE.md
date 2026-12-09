@@ -93,6 +93,20 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
   unfinished.
 - Follow the Nigerian Design System and keep HMIP distinct within it.
 
+## Motion design
+
+Motion makes HMIP feel responsive and finished. It is purposeful, restrained and never required to read or act.
+
+- Every animation must show hierarchy, answer an action, give feedback or reveal data. Do not animate an element just because animation is available.
+- Tokens live in `src/app/app.css` (`--h-ease`, `--h-dur-micro` 160ms, `--h-dur-hover` 240ms, `--h-dur-ui` 320ms, `--h-dur-section` 560ms, `--h-dur-hero` 800ms). Use them; do not add new timings.
+- Reusable pieces are in `src/ui/motion.tsx`: `Reveal` (section and staggered entrances, image settle), `CountUp`, `useInView`, `startMotion`. Prefer CSS to a library; add no animation dependency.
+- Animate `transform` and `opacity` only (plus SVG path draw). Never move layout. No layout shift, no delay to navigation or form submission.
+- Content is always in the page. Hiding applies only under `html.h-motion`, which is set only when the person has not asked for reduced motion and the browser supports `IntersectionObserver`. Under `prefers-reduced-motion: reduce` everything shows at once and nothing moves, including parallax and smooth scrolling.
+- Scrolling is never hijacked: native scrolling, smooth only for anchor and hash links, `scroll-padding-top` for anchors, Back restores the scroll position (`Layout.tsx`).
+- Charts draw once, when first seen, and never replay on scroll. They change smoothly when a filter changes. Animation must end exactly on the true values: count-ups stop on the real figure, bars scale to their real ratio, and a calculator result is never counted through false values.
+- Hover and focus feedback is small: lift of at most 3px, image zoom of at most 3%, colour and border changes. Focus outlines stay visible.
+- Check motion in a browser at normal and reduced settings before calling work done.
+
 ## Design rules
 
 - Nigerian Design System (https://www.design.gov.ng/) is the foundation: `@nigerian-design-system/react` and
@@ -105,7 +119,7 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
   housing photography with credit and licence. Classic, contemporary, institutional, trustworthy.
 - Use NDS tokens for colour, type, spacing and radius. App styles live in `src/app/app.css`, prefixed `h-`.
 - Avoid template layouts, piles of identical cards, decorative badges and icons, glass, heavy gradients and decorative
-  animation. Photography, a dark scrim on a photograph, restrained shadows and layered panels are welcome where they
+  animation (purposeful motion, above, is wanted). Photography, a dark scrim on a photograph, restrained shadows and layered panels are welcome where they
   improve the design.
 - Government identity is configured in `src/app/identity.ts`.
 

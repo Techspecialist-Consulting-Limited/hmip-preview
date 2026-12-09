@@ -1,7 +1,8 @@
 /** Small charts. Each is paired with a table or printed values, so nothing is told by colour or hover alone. */
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { areaById, formatValue, type Observation, type Unit } from '../domain/indicators';
 import { useElementWidth } from './hooks';
+import { useInView } from './motion';
 
 /** One colour for each area, whatever else is on the chart. Validated for colour-blind separation. */
 export const SERIES_COLOUR: Record<string, string> = { NG: '#008751', urban: '#2a78d6', rural: '#c2571a' };
@@ -44,6 +45,7 @@ export function LineChart({ rows, unit, label, height = 280 }: { rows: Observati
     if (i && end.at - ends[i - 1]!.at < 14) end.at = ends[i - 1]!.at + 14;
   });
   const hovered = year === undefined ? [] : rows.filter((r) => r.year === year);
+  const [seenRef, seen] = useInView<SVGSVGElement>();
 
   return (
     <figure className="h-chart" ref={ref}>
@@ -55,6 +57,8 @@ export function LineChart({ rows, unit, label, height = 280 }: { rows: Observati
         </ul>
       )}
       <svg
+        ref={seenRef}
+        className={seen ? 'is-in' : undefined}
         width={width}
         height={height}
         role="img"
@@ -74,7 +78,7 @@ export function LineChart({ rows, unit, label, height = 280 }: { rows: Observati
         {year !== undefined && <line className="h-chart__cursor" x1={x(year)} x2={x(year)} y1={pad.top} y2={height - pad.bottom} />}
         {ends.map(({ area, own, last: end, at }) => (
           <g key={area}>
-            <path d={own.map((r, i) => `${i ? 'L' : 'M'}${x(r.year)},${y(r.value)}`).join('')} fill="none" stroke={SERIES_COLOUR[area]} strokeWidth="2" />
+            <path className="h-chart__line" pathLength={1} {...pathProps(own.map((r, i) => `${i ? 'L' : 'M'}${x(r.year)},${y(r.value)}`).join(''))} fill="none" stroke={SERIES_COLOUR[area]} strokeWidth="2" />
             {(gaps(own) ? own : [end]).map((r) => (
               <circle key={r.year} cx={x(r.year)} cy={y(r.value)} r="4" fill={SERIES_COLOUR[area]} />
             ))}
@@ -104,13 +108,14 @@ export interface Bar {
 /** Comparison across places. The values are printed, so the list reads without the bars. */
 export function Bars({ bars, max, label }: { bars: Bar[]; max?: number; label: string }) {
   const top = max ?? Math.max(...bars.map((b) => b.value));
+  const [ref, seen] = useInView<HTMLUListElement>();
   return (
-    <ul className="h-bars" aria-label={label}>
+    <ul className={seen ? 'h-bars is-in' : 'h-bars'} aria-label={label} ref={ref}>
       {bars.map((b) => (
         <li key={b.label} className={b.strong ? 'h-bars__strong' : undefined}>
           <span className="h-bars__label">{b.label}{b.note && <small>{b.note}</small>}</span>
           <span className="h-bars__value">{b.text}</span>
-          <span className="h-bars__track" aria-hidden="true"><span style={{ width: `${(b.value / top) * 100}%` }} /></span>
+          <span className="h-bars__track" aria-hidden="true"><span style={{ transform: `scaleX(${b.value / top})` }} /></span>
         </li>
       ))}
     </ul>
@@ -133,6 +138,9 @@ export function Proportion({ parts, label }: { parts: { label: string; value: nu
   );
 }
 
+/** The path as an attribute, and as a style so browsers that can ease between two paths do so when a filter changes. */
+const pathProps = (d: string) => ({ d, style: { d: `path("${d}")` } as CSSProperties });
+
 const PALETTE = ['#008751', '#2a78d6', '#c2571a', '#7a4fb0', '#0b7a8a', '#9a6b00'];
 export const seriesColour = (i: number) => PALETTE[i % PALETTE.length]!;
 
@@ -152,6 +160,7 @@ export function SeriesChart({ series, periods, format, axis, label, height = 300
 }) {
   const [ref, width] = useElementWidth(640);
   const [at, setAt] = useState<string>();
+  const [seenRef, seen] = useInView<SVGSVGElement>();
   const all = series.flatMap((s) => s.points.map((p) => p.value));
   if (!all.length) return null;
   const top = ticks(Math.max(...all), 'homes').at(-1)!;
@@ -175,6 +184,8 @@ export function SeriesChart({ series, periods, format, axis, label, height = 300
         {series.map((s, i) => <li key={s.name}><span style={{ background: seriesColour(i) }} />{s.name}</li>)}
       </ul>
       <svg
+        ref={seenRef}
+        className={seen ? 'is-in' : undefined}
         width={width}
         height={height}
         role="img"
@@ -193,7 +204,7 @@ export function SeriesChart({ series, periods, format, axis, label, height = 300
         ))}
         {at && <line className="h-chart__cursor" x1={x(periods.indexOf(at))} x2={x(periods.indexOf(at))} y1={pad.top} y2={height - pad.bottom} />}
         {series.map((s, i) => (
-          <path key={s.name} fill="none" stroke={seriesColour(i)} strokeWidth="2" d={s.points.map((p, k) => `${k ? 'L' : 'M'}${x(periods.indexOf(p.period))},${y(p.value)}`).join('')} />
+          <path key={s.name} className="h-chart__line" pathLength={1} fill="none" stroke={seriesColour(i)} strokeWidth="2" {...pathProps(s.points.map((p, k) => `${k ? 'L' : 'M'}${x(periods.indexOf(p.period))},${y(p.value)}`).join(''))} />
         ))}
         {ends.map(({ s, i, last, y: ly }) => (
           <g key={s.name}>

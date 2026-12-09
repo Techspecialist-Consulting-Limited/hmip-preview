@@ -53,7 +53,7 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
         ) : (
           <>
             <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
-            <p className="h-answer__figure">{formatNaira(monthly)}</p>
+            <p className="h-answer__figure" key={monthly}>{formatNaira(monthly)}</p>
             <Lines lines={[['Home price', formatNaira(homePrice)], ['Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term)]} />
           </>
         )}

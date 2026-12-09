@@ -1,4 +1,5 @@
 import { formatNairaShort } from '../domain/format';
+import { Reveal } from './motion';
 import { PROPERTY_CHECKS, sellerCheckLabel, type Listing } from '../domain/listing';
 import { StoredImage } from './files';
 
@@ -55,8 +56,8 @@ export function PropertyCard({ listing: l }: { listing: Listing }) {
 
 export function PropertyGrid({ listings, featured }: { listings: Listing[]; featured?: boolean }) {
   return (
-    <ul className={featured ? 'h-cards h-cards--featured' : 'h-cards'}>
+    <Reveal as="ul" stagger className={featured ? 'h-cards h-cards--featured' : 'h-cards'}>
       {listings.map((l) => <PropertyCard key={l.id} listing={l} />)}
-    </ul>
+    </Reveal>
   );
 }

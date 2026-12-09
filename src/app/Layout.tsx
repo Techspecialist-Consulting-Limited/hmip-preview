@@ -1,12 +1,13 @@
 import { Banner, Button, Header } from '@nigerian-design-system/react';
 import { useEffect, type MouseEvent } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { useAccount, useMediaQuery } from '../ui/hooks';
 import { identity } from './identity';
 import { primaryNav } from './routes';
 
 export function Layout() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
   const navigate = useNavigate();
   const compact = useMediaQuery('(max-width: 1023px)');
   const account = useAccount();
@@ -15,11 +16,46 @@ export function Layout() {
   // On small screens the account and listing links join the menu.
   const items = compact ? [...primaryNav, accountLink, { label: 'List a property', href: '/sell' }] : primaryNav;
 
+  // Scroll position. A new page opens at its top, a link with a hash glides to its target, and Back or Forward
+  // returns to where the person was. Scrolling itself is never intercepted.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let frame = 0;
+    // Saved as the person scrolls: by the time this page unmounts, the next one has already replaced its height.
+    const save = () => {
+      cancelAnimationFrame(frame);
+      // The history entry at the time of the scroll, so a page change that shortens the document cannot overwrite it.
+      const entry = (history.state as { key?: string } | null)?.key ?? key;
+      frame = requestAnimationFrame(() => sessionStorage.setItem(`h-scroll:${entry}`, String(Math.round(window.scrollY))));
+    };
+    window.addEventListener('scroll', save, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', save);
+      cancelAnimationFrame(frame);
+    };
+  }, [key]);
+
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    if (target) {
+      target.scrollIntoView();
+      return;
+    }
+    const saved = navigationType === 'POP' ? Number(sessionStorage.getItem(`h-scroll:${key}`)) : 0;
+    if (!saved) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    // The page may still be loading its data, so wait briefly for it to be tall enough.
+    const until = performance.now() + 1000;
+    let frame = 0;
+    const restore = () => {
+      window.scrollTo({ top: saved, behavior: 'instant' });
+      if (Math.abs(window.scrollY - saved) > 2 && performance.now() < until) frame = requestAnimationFrame(restore);
+    };
+    restore();
+    return () => cancelAnimationFrame(frame);
+  }, [key]);
 
   // Design system components render plain anchors; route internal ones without a reload.
   function routeInternalLinks(event: MouseEvent) {

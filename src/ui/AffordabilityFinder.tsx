@@ -55,7 +55,7 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
           ) : !own ? (
             <>
               <p>You could borrow up to</p>
-              <p className="h-answer__figure">{formatNairaShort(r.borrow)}</p>
+              <p className="h-answer__figure" key={r.borrow}>{formatNairaShort(r.borrow)}</p>
               <Lines lines={[
                 ['Home price this reaches', formatNaira(r.reachPrice)],
                 ['Deposit this needs', formatNaira(r.reachDeposit)],
@@ -71,7 +71,7 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
           ) : (
             <>
               <p>With your savings, you can afford a home up to</p>
-              <p className="h-answer__figure">{formatNairaShort(own.price)}</p>
+              <p className="h-answer__figure" key={own.price}>{formatNairaShort(own.price)}</p>
               <Lines lines={[
                 ['Your deposit', formatNaira(own.price - own.loan)],
                 ['Deposit this price needs', formatNaira(Math.ceil(own.price * programme.minDepositShare))],

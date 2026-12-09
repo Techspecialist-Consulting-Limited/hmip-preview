@@ -14,6 +14,7 @@ import { listingService } from '../services/listingService';
 import { AffordabilityFinder } from '../ui/AffordabilityFinder';
 import { Bars, LineChart } from '../ui/charts';
 import { useAsync, usePageTitle } from '../ui/hooks';
+import { CountUp, Reveal } from '../ui/motion';
 import { Photo } from '../ui/Photo';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { PropertySearch } from '../ui/PropertySearch';
@@ -89,35 +90,35 @@ export function Home() {
       </div>
 
       <section className="nds-container h-services" aria-label="HMIP services">
-        <ul>
+        <Reveal as="ul" stagger>
           {SERVICES.map(([href, title, text]) => (
             <li key={href}>
               <h2><a href={href}>{title}</a></h2>
               <p>{text}</p>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       <section className="h-glance" aria-labelledby="market-title">
         <div className="nds-container">
-          <div className="h-glance__head">
+          <Reveal className="h-glance__head">
             <div>
               <h2 id="market-title">Nigeria’s housing market at a glance</h2>
               <p>Housing need, home ownership, population and services. Each figure shows its year and source.</p>
             </div>
             <a className="h-btn h-btn--ghost" href="/market">Explore the housing market</a>
-          </div>
-          <dl className="h-glance__figures">
+          </Reveal>
+          <Reveal as="dl" stagger className="h-glance__figures">
             {figures.map((f) => (
               <div key={f.id}>
                 <dt>{f.label}</dt>
-                <dd className="h-glance__value">{f.text.split(' ')[0]}{f.text.includes(' ') && <span className="h-glance__unit"> {f.text.split(' ').slice(1).join(' ')}</span>}</dd>
+                <dd className="h-glance__value"><CountUp text={f.text.split(' ')[0]!} />{f.text.includes(' ') && <span className="h-glance__unit"> {f.text.split(' ').slice(1).join(' ')}</span>}</dd>
                 <dd className="h-glance__source">{f.period}, <a href={f.indicator.source.url} target="_blank" rel="noreferrer">{f.indicator.source.organisation}</a></dd>
               </div>
             ))}
-          </dl>
-          <div className="h-glance__panel">
+          </Reveal>
+          <Reveal className="h-glance__panel">
             <div>
               <h3>Homes completed in 2024</h3>
               <p className="h-muted">Reported by state housing corporations. The five largest totals.</p>
@@ -130,7 +131,7 @@ export function Home() {
               <LineChart rows={urbanShare.observations} unit="percent" label="Share of people living in urban areas" height={220} />
               <RouterLink className="h-textlink" to="/market/data?indicator=urban-share">Explore population figures</RouterLink>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -163,9 +164,9 @@ export function Home() {
               ))}
             </ul>
           </div>
-          <div className="h-panel">
+          <Reveal className="h-panel">
             <AffordabilityFinder idPrefix="home" />
-          </div>
+          </Reveal>
           <p className="h-after-panel-link"><a className="h-textlink" href="/finance#loans">Compare home loans</a></p>
         </div>
       </section>
@@ -176,7 +177,7 @@ export function Home() {
             <h2 id="research-title">Research and housing insights</h2>
             <a className="h-textlink" href="/resources">All guides and research</a>
           </div>
-          <div className="h-research__grid">
+          <Reveal className="h-research__grid">
             <article className="h-report-card">
               <p className="h-report-card__kind">HMIP research</p>
               <h3><RouterLink to={`/resources/reports/${report.id}`}>{report.title}</RouterLink></h3>
@@ -200,14 +201,14 @@ export function Home() {
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="h-surface h-surface--sage" aria-labelledby="journey-title">
         <div className="nds-container h-journey">
-          <Photo name="abujaHomes" className="h-journey__photo" />
-          <div>
+          <Reveal image><Photo name="abujaHomes" className="h-journey__photo" /></Reveal>
+          <Reveal>
             <h2 id="journey-title">Buying a home, step by step</h2>
             <ol className="h-journey__steps">
               {STEPS.map(([href, title, text]) => (
@@ -225,18 +226,18 @@ export function Home() {
               ))}
             </dl>
             <a className="h-textlink" href="/resources/what-property-checks-mean">What the checks mean</a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="h-sell" aria-labelledby="sell-title">
-        <div className="nds-container h-sell__inner">
+        <Reveal className="nds-container h-sell__inner">
           <div>
             <h2 id="sell-title">Selling or renting out a property?</h2>
             <p>Property owners, estate agents and developers can list once HMIP has verified their account.</p>
           </div>
           <a className="h-btn h-btn--light" href="/sell">List a property</a>
-        </div>
+        </Reveal>
       </section>
     </>
   );

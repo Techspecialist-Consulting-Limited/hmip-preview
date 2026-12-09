@@ -609,3 +609,113 @@ dd { margin: 0; text-align: right; font-weight: var(--nds-typography-weight-medi
 .h-page > h1:first-child + .h-lead + *,
 .h-page > h1:first-child + :not(.h-lead) { margin-top: var(--nds-spacing-500); }
 .h-page:has(> h1:first-child) { padding-top: 0; }
+
+/* ==========================================================================
+   Motion
+   Timings: micro 150-200ms, hover 200-300ms, interface 250-400ms, section 400-700ms, hero 600-900ms.
+   Only transform and opacity move. Content is visible unless html.h-motion is set by src/ui/motion.tsx,
+   which happens only when the person has not asked for reduced motion.
+   ========================================================================== */
+:root {
+  --h-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --h-dur-micro: 160ms;
+  --h-dur-hover: 240ms;
+  --h-dur-ui: 320ms;
+  --h-dur-section: 560ms;
+  --h-dur-hero: 800ms;
+}
+html { scroll-padding-top: var(--nds-spacing-300); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+@keyframes h-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes h-rise-sm { from { opacity: 0; transform: translateY(6px); } }
+@keyframes h-fade { from { opacity: 0; } }
+@keyframes h-settle { from { opacity: 0; scale: 1.05; } }
+@keyframes h-parallax { to { transform: translateY(5%); } }
+
+/* Hero: headline, description, action, then the search panel. */
+.h-motion .h-hero__image { animation: h-settle 1200ms var(--h-ease) backwards; }
+.h-motion .h-hero__content > * { animation: h-rise var(--h-dur-hero) var(--h-ease) backwards; }
+.h-motion .h-hero__content > :nth-child(2) { animation-delay: 140ms; }
+.h-motion .h-hero__content > :nth-child(3) { animation-delay: 280ms; }
+.h-motion .h-hero__credit { animation: h-fade var(--h-dur-section) 900ms backwards; }
+.h-motion .h-searchpanel { animation: h-rise var(--h-dur-hero) 420ms var(--h-ease) backwards; }
+.h-motion .h-searchpanel .h-search > * { animation: h-rise-sm var(--h-dur-section) var(--h-ease) backwards; }
+.h-motion .h-searchpanel .h-search > :nth-child(1) { animation-delay: 560ms; }
+.h-motion .h-searchpanel .h-search > :nth-child(2) { animation-delay: 620ms; }
+.h-motion .h-searchpanel .h-search > :nth-child(3) { animation-delay: 680ms; }
+.h-motion .h-searchpanel .h-search > :nth-child(4) { animation-delay: 740ms; }
+.h-motion .h-searchpanel .h-search > :nth-child(5) { animation-delay: 800ms; }
+
+/* The photograph moves a little slower than the page, where the browser can tie motion to scrolling. */
+.h-hero__image { inset: -6% 0 auto 0; height: 112%; }
+@supports (animation-timeline: view()) {
+  .h-motion .h-hero__image { animation: h-settle 1200ms var(--h-ease) backwards, h-parallax linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+}
+
+/* Sections and groups arrive as they reach the screen. */
+.h-motion .h-reveal:not(.is-in) { opacity: 0; }
+.h-motion .h-reveal.is-in { animation: h-rise var(--h-dur-section) var(--h-ease) backwards; }
+.h-motion .h-reveal--stagger:not(.is-in) { opacity: 1; }
+.h-motion .h-reveal--stagger.is-in { animation: none; }
+.h-motion .h-reveal--stagger:not(.is-in) > * { opacity: 0; }
+.h-motion .h-reveal--stagger.is-in > * { animation: h-rise var(--h-dur-section) var(--h-ease) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+.h-reveal--stagger > :nth-child(1) { --i: 0; } .h-reveal--stagger > :nth-child(2) { --i: 1; }
+.h-reveal--stagger > :nth-child(3) { --i: 2; } .h-reveal--stagger > :nth-child(4) { --i: 3; }
+.h-reveal--stagger > :nth-child(5) { --i: 4; } .h-reveal--stagger > :nth-child(6) { --i: 5; }
+.h-reveal--stagger > :nth-child(n + 7) { --i: 6; }
+.h-motion .h-reveal--image.is-in img { animation: h-settle 900ms var(--h-ease) backwards; }
+
+/* Charts draw once, when first seen. The shapes always end on the real values. */
+.h-bars__track span { transform-origin: left center; border-radius: 0; transition: transform var(--h-dur-section) var(--h-ease); }
+.h-motion .h-bars:not(.is-in) .h-bars__track span { transform: scaleX(0) !important; }
+.h-chart__line { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms var(--h-ease), d var(--h-dur-ui) var(--h-ease); }
+.h-motion .h-chart svg:not(.is-in) .h-chart__line { stroke-dashoffset: 1; }
+.h-chart circle, .h-chart__value { transition: opacity var(--h-dur-ui) var(--h-ease) 700ms; }
+.h-motion .h-chart svg:not(.is-in) circle, .h-motion .h-chart svg:not(.is-in) .h-chart__value { opacity: 0; }
+.h-proportion__bar > span { transition: flex-grow var(--h-dur-section) var(--h-ease); }
+
+/* A new calculator result settles in; the number itself is never counted through false values. */
+@keyframes h-nudge { from { opacity: 0.6; transform: translateY(4px); } }
+.h-motion .h-answer__figure { animation: h-nudge var(--h-dur-hover) var(--h-ease); }
+
+/* Buttons and links */
+a, button, .h-btn { transition: color var(--h-dur-hover) var(--h-ease), background-color var(--h-dur-hover) var(--h-ease), border-color var(--h-dur-hover) var(--h-ease), box-shadow var(--h-dur-hover) var(--h-ease), transform var(--h-dur-micro) var(--h-ease), text-decoration-color var(--h-dur-hover) var(--h-ease); }
+.h-btn:hover { transform: translateY(-1px); box-shadow: var(--h-shadow-sm); }
+.h-btn:active { transform: translateY(0); box-shadow: none; }
+.h-textlink, .nds-link { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.h-textlink:hover, .nds-link:hover { text-decoration-thickness: 2px; }
+
+/* Property cards and service panels */
+.h-card { transition: box-shadow var(--h-dur-hover) var(--h-ease), border-color var(--h-dur-hover) var(--h-ease), transform var(--h-dur-hover) var(--h-ease); }
+.h-card:hover { transform: translateY(-3px); border-color: var(--nds-color-brand-300); }
+.h-card .h-card__photo { transition: transform var(--h-dur-section) var(--h-ease); }
+.h-card:focus-within { border-color: var(--nds-color-brand-500); box-shadow: var(--h-shadow); }
+.h-services li { transition: border-color var(--h-dur-hover) var(--h-ease); }
+.h-services li:hover { border-top-color: var(--nds-color-brand-800, var(--h-forest)); }
+.h-services h2 a { display: inline-block; transition: transform var(--h-dur-hover) var(--h-ease); }
+.h-services li:hover h2 a { transform: translateX(3px); }
+.h-databank { transition: background-color var(--h-dur-hover) var(--h-ease), transform var(--h-dur-hover) var(--h-ease), box-shadow var(--h-dur-hover) var(--h-ease); }
+.h-databank:hover { background: var(--nds-color-brand-800, var(--h-forest)); transform: translateY(-2px); box-shadow: var(--h-shadow-sm); }
+.h-report-card h3 a { text-decoration-color: transparent; }
+.h-report-card:hover h3 a { text-decoration-color: currentColor; }
+
+/* Form controls, tabs, menus and filters */
+input, select, textarea { transition: border-color var(--h-dur-micro) var(--h-ease), box-shadow var(--h-dur-micro) var(--h-ease), background-color var(--h-dur-micro) var(--h-ease); }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--nds-color-brand-600); }
+summary { transition: background-color var(--h-dur-micro) var(--h-ease); }
+details > summary:hover { background-color: var(--h-sage); }
+details[open] > :not(summary) { animation: h-rise-sm var(--h-dur-ui) var(--h-ease); }
+[role='tab'], .nds-tabs a, .nds-header a, nav a { transition: color var(--h-dur-micro) var(--h-ease), background-color var(--h-dur-micro) var(--h-ease), border-color var(--h-dur-hover) var(--h-ease); }
+[role='dialog'], dialog { animation: h-rise-sm var(--h-dur-ui) var(--h-ease); }
+dialog::backdrop { animation: h-fade var(--h-dur-ui) var(--h-ease); }
+.h-applied li, .h-toggles label { transition: background-color var(--h-dur-micro) var(--h-ease), border-color var(--h-dur-micro) var(--h-ease); }
+
+/* Reduced motion: everything is shown at once, nothing moves, and the page scrolls directly. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .h-btn:hover, .h-card:hover, .h-databank:hover, .h-services li:hover h2 a { transform: none; }
+  .h-card:hover .h-card__photo { transform: none; }
+  .h-hero__image { animation: none !important; inset: 0; height: 100%; }
+}
