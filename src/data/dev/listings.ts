@@ -9,7 +9,7 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
   {
     "id": "hm-101",
     "reference": "HMIP-000101",
-    "title": "2-bedroom flat",
+    "title": "2-bedroom apartment",
     "transaction": "For sale",
     "type": "Apartment",
     "state": "FCT (Abuja)",
@@ -30,11 +30,11 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "completion": "Completed",
     "listedOn": "2026-12-04",
     "updatedOn": "2026-12-04",
-    "description": "Second-floor flat in a gated block with a fitted kitchen and one parking space. The block has a shared borehole and a gatehouse. Shops and a bus stop are within a short walk.",
+    "description": "Second-floor apartment in a gated block with a fitted kitchen and one parking space. The block has a shared borehole and a gatehouse. Shops and a bus stop are within a short walk.",
     "photos": [
       {
         "src": "/images/dev/hm-101-1.jpg",
-        "alt": "Computer-generated view of a block containing a 2-bedroom flat"
+        "alt": "Computer-generated view of a block containing a 2-bedroom apartment"
       },
       {
         "src": "/images/dev/hm-101-2.jpg",
@@ -129,7 +129,7 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
   {
     "id": "hm-104",
     "reference": "HMIP-000104",
-    "title": "2-bedroom flat",
+    "title": "2-bedroom apartment",
     "transaction": "For sale",
     "type": "Apartment",
     "state": "Lagos",
@@ -149,11 +149,11 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "completion": "Completed",
     "listedOn": "2026-12-01",
     "updatedOn": "2026-12-01",
-    "description": "First-floor flat close to the rail station. The flat has a living and dining area, a fitted kitchen and a guest toilet. Water comes from a borehole.",
+    "description": "First-floor apartment close to the rail station. The apartment has a living and dining area, a fitted kitchen and a guest toilet. Water comes from a borehole.",
     "photos": [
       {
         "src": "/images/dev/hm-104-1.jpg",
-        "alt": "Computer-generated view of a block containing a 2-bedroom flat"
+        "alt": "Computer-generated view of a block containing a 2-bedroom apartment"
       },
       {
         "src": "/images/dev/hm-104-2.jpg",
@@ -323,7 +323,7 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
   {
     "id": "hm-109",
     "reference": "HMIP-000109",
-    "title": "3-bedroom flat",
+    "title": "3-bedroom apartment",
     "transaction": "For sale",
     "type": "Apartment",
     "state": "Rivers",
@@ -343,11 +343,11 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "completion": "Completed",
     "listedOn": "2026-11-17",
     "updatedOn": "2026-11-17",
-    "description": "Ground-floor flat in a block of four. The flat has a front veranda, a fitted kitchen and shared compound parking with space for a generator.",
+    "description": "Ground-floor apartment in a block of four. The apartment has a front veranda, a fitted kitchen and shared compound parking with space for a generator.",
     "photos": [
       {
         "src": "/images/dev/hm-109-1.jpg",
-        "alt": "Computer-generated view of a block containing a 3-bedroom flat"
+        "alt": "Computer-generated view of a block containing a 3-bedroom apartment"
       },
       {
         "src": "/images/dev/hm-109-2.jpg",
@@ -478,7 +478,7 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
   {
     "id": "hm-113",
     "reference": "HMIP-000113",
-    "title": "3-bedroom flat",
+    "title": "3-bedroom apartment",
     "transaction": "For sale",
     "type": "Apartment",
     "state": "Lagos",
@@ -497,11 +497,11 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "completion": "Completed",
     "listedOn": "2026-12-07",
     "updatedOn": "2026-12-07",
-    "description": "Third-floor flat with three bedrooms, each with its own bathroom. The block has a gatehouse and shared parking.",
+    "description": "Third-floor apartment with three bedrooms, each with its own bathroom. The block has a gatehouse and shared parking.",
     "photos": [
       {
         "src": "/images/dev/hm-113-1.jpg",
-        "alt": "Computer-generated view of a block containing a 3-bedroom flat"
+        "alt": "Computer-generated view of a block containing a 3-bedroom apartment"
       },
       {
         "src": "/images/dev/hm-113-2.jpg",
@@ -516,7 +516,7 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
   {
     "id": "hm-114",
     "reference": "HMIP-000114",
-    "title": "2-bedroom flat",
+    "title": "2-bedroom apartment",
     "transaction": "For rent",
     "type": "Apartment",
     "state": "Lagos",
@@ -535,11 +535,11 @@ export const devListings: (Omit<Listing, 'sellerCheck'> & { awaitingReview?: boo
     "availability": "Available",
     "listedOn": "2026-12-05",
     "updatedOn": "2026-12-05",
-    "description": "Two-bedroom flat with rent paid yearly. The flat has a fitted kitchen, a prepaid meter and a guard at the gate.",
+    "description": "Two-bedroom apartment with rent paid yearly. The apartment has a fitted kitchen, a prepaid meter and a guard at the gate.",
     "photos": [
       {
         "src": "/images/dev/hm-114-1.jpg",
-        "alt": "Computer-generated view of a block containing a 2-bedroom flat"
+        "alt": "Computer-generated view of a block containing a 2-bedroom apartment"
       },
       {
         "src": "/images/dev/hm-114-2.jpg",

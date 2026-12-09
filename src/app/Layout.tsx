@@ -7,7 +7,8 @@ import { identity } from './identity';
 import { SiteHeader } from './SiteHeader';
 
 export function Layout() {
-  const { hash, key } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const focused = ['/sign-in', '/register', '/recover'].includes(pathname);
   const navigationType = useNavigationType();
   const navigate = useNavigate();
   const account = useAccount();
@@ -72,6 +73,19 @@ export function Layout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
+      {focused ? (
+        <footer className="h-footer h-footer--compact">
+          <div className="nds-container">
+            <img src={identity.logo} width={Math.round(36 * identity.logoRatio)} height={36} alt="" />
+            <p>© {new Date().getFullYear()} {identity.operator}</p>
+            <ul>
+              <li><a href="/homes">Find a property</a></li>
+              <li><a href="/about">About HMIP</a></li>
+              <li><a href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">Contact NMRC</a></li>
+            </ul>
+          </div>
+        </footer>
+      ) : (
       <footer className="h-footer">
         <div className="nds-container">
           <div className="h-footer__top">
@@ -122,12 +136,15 @@ export function Layout() {
           </div>
           <div className="h-footer__bottom">
             <p>© {new Date().getFullYear()} {identity.operator}</p>
-            <p>
-              Homepage photograph: <a href={photos.lagos.page} target="_blank" rel="noreferrer">{photos.lagos.author}, {photos.lagos.licence}</a>
-            </p>
+            {pathname === '/' && (
+              <p>
+                Homepage photograph: <a href={photos.lagos.page} target="_blank" rel="noreferrer">{photos.lagos.author}, {photos.lagos.licence}</a>
+              </p>
+            )}
           </div>
         </div>
       </footer>
+      )}
     </div>
   );
 }

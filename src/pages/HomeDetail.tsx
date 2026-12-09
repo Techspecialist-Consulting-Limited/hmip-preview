@@ -8,7 +8,7 @@ import { EnquiryForm } from '../ui/EnquiryForm';
 import { Gallery } from '../ui/files';
 import { date } from '../ui/form';
 import { useAsync, usePageTitle } from '../ui/hooks';
-import { offer, shortLocation } from '../ui/PropertyCard';
+import { offer, PropertyGrid, shortLocation } from '../ui/PropertyCard';
 import { ReportListing } from '../ui/ReportListing';
 import { NotFound } from './NotFound';
 
@@ -23,6 +23,7 @@ export function HomeDetail() {
   if (isGone(listing.availability)) return <Gone listing={listing} />;
 
   const check = PROPERTY_CHECKS[listing.propertyCheck];
+  const related = useAsync(() => listingService.search({ state: listing.state, transaction: listing.transaction }), `related-${listing.id}`)?.data.filter((l) => l.id !== listing.id).slice(0, 3);
   const size = `${listing.sizeSqm.toLocaleString('en-NG')} m²`;
   const headline: [string, string | number | undefined][] = [
     ['Bedrooms', listing.bedrooms],
@@ -95,22 +96,40 @@ export function HomeDetail() {
           <section>
             <h2>Seller</h2>
             <p><strong>{listing.sellerName}</strong><br />{listing.sellerCategory}</p>
-            <p>{sellerCheckLabel(listing)}. HMIP has checked who is selling. This is not a check on the property.</p>
           </section>
           <section>
-            <h2>Property checks</h2>
-            <p><strong>{check.label}</strong></p>
-            <p>{check.meaning}</p>
-            <p className="h-note">Before you pay, ask a lawyer to check the title documents and have the property inspected. <a className="nds-link" href="/resources/check-before-you-pay">What to check</a></p>
+            <h2>What has been checked</h2>
+            <ul className="h-checkrows">
+              <li>
+                <details>
+                  <summary>{sellerCheckLabel(listing)}</summary>
+                  <p>HMIP has checked who is selling. This is not a check on the property.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>{check.label}</summary>
+                  <p>{check.meaning}</p>
+                </details>
+              </li>
+            </ul>
+            <p className="h-note">Listing approval does not guarantee property ownership. Always carry out independent ownership checks before paying. <a className="nds-link" href="/resources/check-before-you-pay">What to check</a></p>
           </section>
           {listing.transaction === 'For sale' && isHome(listing.type) && (
             <section>
-              <h2>Home loan</h2>
-              <Button href={`/finance?price=${listing.price}`} variant="outline" fullWidth>Estimate monthly repayments</Button>
+              <h2>Estimate your repayments</h2>
+              <p>See what a home loan for this price could cost each month.</p>
+              <Button href={`/finance?price=${listing.price}#repayment`} variant="outline" fullWidth>Estimate monthly repayments</Button>
             </section>
           )}
         </aside>
       </div>
+      {related && related.length > 0 && (
+        <section className="h-related" aria-labelledby="related-title">
+          <h2 id="related-title">More properties in {listing.state}</h2>
+          <PropertyGrid listings={related} featured />
+        </section>
+      )}
     </article>
   );
 }

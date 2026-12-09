@@ -22,7 +22,10 @@ export function LoanTable() {
                 <th scope="row">
                   {p.name}
                   <span className="h-muted">{p.provider}</span>
-                  <span className="h-muted">{p.whoCanApply}</span>
+                  <details className="h-fold">
+                    <summary>Who can apply</summary>
+                    <p>{p.whoCanApply}</p>
+                  </details>
                 </th>
                 <td data-label="Yearly interest">{+(p.annualRate * 100).toFixed(2)}%</td>
                 <td data-label="Loan amount">
@@ -34,7 +37,10 @@ export function LoanTable() {
                   {p.depositBasis === 'assumed' && <span className="h-muted">HMIP calculators use {p.minDepositShare * 100}%.</span>}
                 </td>
                 <td data-label="How to apply">
-                  {p.howToApply}
+                  <details className="h-fold">
+                    <summary>Application steps</summary>
+                    <p>{p.howToApply}</p>
+                  </details>
                   <span className="h-muted"><a className="nds-link" href={p.applyUrl} target="_blank" rel="noreferrer">Lender’s page</a></span>
                 </td>
               </tr>

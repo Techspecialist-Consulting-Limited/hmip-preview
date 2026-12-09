@@ -10,11 +10,12 @@ import { listingService } from '../services/listingService';
 import { AffordabilityFinder } from '../ui/AffordabilityFinder';
 import { Bars, LineChart } from '../ui/charts';
 import { useAsync, usePageTitle } from '../ui/hooks';
-import { CountUp, Reveal } from '../ui/motion';
+import { Reveal } from '../ui/motion';
 import { Icon } from '../ui/icons';
 import { Photo } from '../ui/Photo';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { PropertySearch } from '../ui/PropertySearch';
+import { StatStrip } from '../ui/StatStrip';
 
 const SERVICES = [
   ['/homes', 'home', 'Find a property', 'Search for homes, land and commercial properties.'],
@@ -112,18 +113,7 @@ export function Home() {
             </div>
             <a className="h-btn h-btn--ghost" href="/market">Explore housing data</a>
           </Reveal>
-          <Reveal as="ul" stagger className="h-glance__figures">
-            {figures.map((f) => {
-              const [number = '', ...unit] = f.text.split(' ');
-              return (
-                <li key={f.id} className="h-stat">
-                  <p className="h-stat__figure"><CountUp text={number} />{unit.length > 0 && <span className="h-stat__unit"> {unit.join(' ')}</span>}</p>
-                  <p className="h-stat__meaning"><a href={`/market/data?indicator=${f.id}`}>{f.label}</a></p>
-                  <p className="h-stat__source">{f.period} · {f.source}</p>
-                </li>
-              );
-            })}
-          </Reveal>
+          <StatStrip stats={figures.map((f) => ({ id: f.id, text: f.text, meaning: f.label, source: `${f.period} · ${f.source}`, href: `/market/data?indicator=${f.id}` }))} />
           <p className="h-glance__note">Homeownership counts households, not people. Access to electricity does not mean a constant supply.</p>
           <Reveal className="h-glance__panel">
             <div>

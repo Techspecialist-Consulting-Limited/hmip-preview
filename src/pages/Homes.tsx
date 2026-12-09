@@ -5,6 +5,7 @@ import { formatNairaShort, parseAmount } from '../domain/format';
 import { HOMES, PROPERTY_TYPES, TRANSACTIONS, type SortOrder } from '../domain/listing';
 import { listingService, unique } from '../services/listingService';
 import { useAsync, useMediaQuery, usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { MoneyInput } from '../ui/MoneyInput';
 
@@ -120,16 +121,24 @@ export function Homes() {
   ].filter(Boolean).join(' ');
 
   return (
-    <div className="h-page nds-container">
-      <h1>Find a property</h1>
-      <form className="h-keyword" role="search" aria-label="Search by words" onSubmit={(e) => e.preventDefault()}>
-        <TextInput id="q" name="q" type="search" label="Search by place, property name or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
-        {compact && (
-          <Button type="button" variant="outline" aria-expanded={showFilters} aria-controls="filters" onClick={() => setShowFilters(!showFilters)}>
-            {showFilters ? 'Hide filters' : `Filters${chosen.length ? ` (${chosen.length})` : ''}`}
-          </Button>
-        )}
-      </form>
+    <>
+      <PageHero
+        overlap
+        image="abujaHomes"
+        position="50% 45%"
+        title="Find a property"
+        lead="Explore homes, land and commercial properties for sale or rent across Nigeria."
+      />
+      <div className="nds-container h-searchwrap">
+        <div className="h-searchpanel">
+          <form className="h-keyword" role="search" aria-label="Search by words" onSubmit={(e) => e.preventDefault()}>
+            <TextInput id="q" name="q" type="search" label="Place, property name or reference" value={get('q')} onChange={(e) => set('q', e.target.value)} />
+            {compact && (
+              <Button type="button" variant="outline" aria-expanded={showFilters} aria-controls="filters" onClick={() => setShowFilters(!showFilters)}>
+                {showFilters ? 'Hide filters' : `Filters${chosen.length ? ` (${chosen.length})` : ''}`}
+              </Button>
+            )}
+          </form>
       <form id="filters" className="h-filters" aria-label="Filters" hidden={compact && !showFilters} onSubmit={(e) => e.preventDefault()}>
         <Select id="transaction" name="transaction" label="Buy or rent" value={get('transaction')} onChange={(e) => set('transaction', e.target.value)}>
           <option value="">Both</option>
@@ -174,7 +183,10 @@ export function Homes() {
           </>
         )}
       </form>
+        </div>
+      </div>
 
+      <div className="nds-container h-body">
       <div className="h-results-bar">
         <p role="status">{results && summary}</p>
         {(!compact || showFilters) && (
@@ -200,7 +212,7 @@ export function Homes() {
         </ul>
       )}
 
-      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>Compare advertised property prices</Link></p>
+      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>Compare property prices</Link></p>
 
       <h2 className="nds-sr-only">Results</h2>
       {results && (results.data.length ? (
@@ -220,6 +232,7 @@ export function Homes() {
           {filtered && <Button variant="outline" onClick={clear}>Show all properties</Button>}
         </div>
       ))}
-    </div>
+      </div>
+    </>
   );
 }

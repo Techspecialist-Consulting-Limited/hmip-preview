@@ -1,7 +1,8 @@
 /**
  * Shared motion. Content is always in the page: motion only changes how it arrives.
- * Nothing is hidden unless `html.h-motion` is set (see `startMotion`), which happens only for people who have not
- * asked for reduced motion and whose browser can report when an element is on screen.
+ * Everything is visible by default. Entrances are CSS animations that start when an element is first seen, and only when
+ * `html.h-motion` is set (see `startMotion`): people who have not asked for reduced motion, in browsers that can report
+ * when an element is on screen.
  */
 import { createElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
@@ -19,7 +20,7 @@ export function startMotion() {
 }
 
 /** True once the element has been on screen. It stays true, so nothing replays when the person scrolls back. */
-export function useInView<T extends Element>(margin = '0px 0px -12% 0px') {
+export function useInView<T extends Element>(margin = '0px') {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -69,15 +70,15 @@ export function Reveal({ as = 'div', stagger, image, className, children, ...res
  */
 export function CountUp({ text, duration = 900 }: { text: string; duration?: number }) {
   const parsed = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(text);
-  const [ref, seen] = useInView<HTMLSpanElement>('0px 0px -8% 0px');
+  const [ref, seen] = useInView<HTMLSpanElement>('0px');
   const motionOn = typeof document !== 'undefined' && document.documentElement.classList.contains('h-motion');
   const [prefix = '', digits = '0', suffix = ''] = parsed ? parsed.slice(1) : [];
   const end = Number(digits.replace(/,/g, ''));
   const decimals = digits.includes('.') ? digits.split('.')[1]!.length : 0;
   const format = (n: number) =>
     prefix + n.toLocaleString('en-NG', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: digits.includes(',') }) + suffix;
-  // Before the count starts the figure reads zero, so it never flashes its final value first.
-  const [shown, setShown] = useState<string | undefined>(parsed && motionOn ? format(0) : undefined);
+  // The real figure is in the page until the count starts, so it is never missing.
+  const [shown, setShown] = useState<string | undefined>();
   useEffect(() => {
     if (!parsed || !seen || !motionOn) return;
     let frame = 0;

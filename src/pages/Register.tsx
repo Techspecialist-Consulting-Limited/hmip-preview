@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { SELLER_CATEGORIES, validateRegistration, type Errors, type Registration } from '../domain/account';
 import { accountService } from '../services/accountService';
+import { AuthLayout } from '../ui/AuthLayout';
 import { focusFirst, PasswordInput, Problem, useAction } from '../ui/form';
 import { useAccount, usePageTitle } from '../ui/hooks';
 import { nextPath } from './SignIn';
@@ -38,8 +39,12 @@ function RegisterForm({ role, next }: { role: Registration['role']; next: string
   );
 
   return (
-    <div className="h-page nds-container h-form">
-      <h1>Register as a {role}</h1>
+    <AuthLayout
+      title={`Register as a ${role}`}
+      lead={role === 'seller' ? 'List properties for sale or rent once HMIP has verified your account.' : 'Ask sellers about properties and keep track of your enquiries.'}
+      panelText={role === 'seller' ? 'Reach people looking to buy or rent properties in Nigeria.' : 'Find a property, then ask the seller.'}
+      image={role === 'seller' ? 'lagos' : 'abujaHomes'}
+    >
       <form onSubmit={submit} noValidate>
         {role === 'seller' && (
           <RadioGroup legend="What kind of seller are you?" errorMessage={errors.category}>
@@ -53,12 +58,12 @@ function RegisterForm({ role, next }: { role: Registration['role']; next: string
         {field('phone', 'Phone number', 'tel', 'tel')}
         <PasswordInput id="password" label="Password" hint="At least 8 characters." autoComplete="new-password" value={values.password} error={errors.password} onChange={(password) => setValues({ ...values, password })} />
         <Problem message={problem} />
-        <Button type="submit" disabled={busy}>Create account</Button>
+        <Button type="submit" disabled={busy} fullWidth>Create account</Button>
       </form>
       <Link href={`/sign-in?next=${encodeURIComponent(next)}`} standalone>I already have an account</Link>
       <Link href={`/register?role=${role === 'seller' ? 'buyer' : 'seller'}`} standalone>
         {role === 'seller' ? 'Register as a buyer instead' : 'Register as a seller instead'}
       </Link>
-    </div>
+    </AuthLayout>
   );
 }

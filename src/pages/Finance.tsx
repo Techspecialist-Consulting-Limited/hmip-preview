@@ -1,11 +1,12 @@
 import { useSearchParams } from 'react-router';
 import { AffordabilityFinder } from '../ui/AffordabilityFinder';
 import { usePageTitle } from '../ui/hooks';
+import { PageHero } from '../ui/PageHero';
 import { LoanTable } from '../ui/LoanTable';
 import { RepaymentCalculator } from '../ui/RepaymentCalculator';
 
 export function Finance() {
-  usePageTitle('Home loans');
+  usePageTitle('Plan your home purchase');
   const [params] = useSearchParams();
   const price = Number(params.get('price')) || 0;
 
@@ -35,11 +36,22 @@ export function Finance() {
   );
 
   return (
-    <div className="h-page nds-container">
-      <h1>Home loans</h1>
-      <p className="h-lead">Work out what you can afford, what a loan costs each month, and where to get one.</p>
-      {/* Arriving from a property puts its repayment first. */}
-      {price ? [repayment, afford, loans] : [afford, repayment, loans]}
-    </div>
+    <>
+      <PageHero
+        title="Plan your home purchase"
+        lead="Find out how much you can afford, estimate your monthly repayments and explore home loans."
+        actions={
+          <>
+            <a className="h-btn h-btn--light" href="#afford">Check what you can afford</a>
+            <a href="#repayment">Estimate repayments</a>
+            <a href="#loans">Compare home loans</a>
+          </>
+        }
+      />
+      <div className="h-body nds-container h-finance">
+        {/* Arriving from a property puts its repayment first. */}
+        {price ? [repayment, afford, loans] : [afford, repayment, loans]}
+      </div>
+    </>
   );
 }

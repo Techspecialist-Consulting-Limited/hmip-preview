@@ -2,7 +2,8 @@ import { Select } from '@nigerian-design-system/react';
 import { useState } from 'react';
 import { loanProgrammes } from '../data/loanProgrammes';
 import { formatNaira, formatNairaShort, parseAmount } from '../domain/format';
-import { monthlyRepayment } from '../domain/loans';
+import { monthlyRepayment, repaymentTotals } from '../domain/loans';
+import { RepaymentSplit } from './RepaymentSplit';
 import { MoneyInput } from './MoneyInput';
 import { Lines, loanLines } from './Lines';
 import { ProgrammeChoice } from './ProgrammeChoice';
@@ -54,7 +55,8 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
           <>
             <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
             <p className="h-answer__figure" key={monthly}>{formatNaira(monthly)}</p>
-            <Lines lines={[['Home price', formatNaira(homePrice)], ['Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term)]} />
+            <RepaymentSplit loan={loan} interest={repaymentTotals(loan, programme.annualRate, term).interest} />
+            <Lines lines={[['Home price', formatNaira(homePrice)], [assumed ? 'Deposit (smallest allowed)' : 'Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term).filter(([l]) => l !== 'Monthly repayment')]} />
           </>
         )}
       </div>

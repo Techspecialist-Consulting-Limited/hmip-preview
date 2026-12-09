@@ -2,6 +2,7 @@ import { Button, Link, TextInput } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { accountService } from '../services/accountService';
+import { AuthLayout } from '../ui/AuthLayout';
 import { PasswordInput, Problem, useAction } from '../ui/form';
 import { usePageTitle } from '../ui/hooks';
 import { nextPath } from './SignIn';
@@ -26,11 +27,11 @@ export function Recover() {
   }
 
   return (
-    <div className="h-page nds-container h-form">
-      <h1>Reset your password</h1>
-      <p role="status">
-        {asked ? `If ${email} has an account, HMIP has sent it a six-digit code. It works for 15 minutes.` : 'Enter the email address on your account.'}
-      </p>
+    <AuthLayout
+      title="Reset your password"
+      lead={asked ? `If ${email} has an account, HMIP has sent it a six-digit code. It works for 15 minutes.` : 'Enter the email address on your account.'}
+      panelText="Get back into your account."
+    >
       <form onSubmit={submit} noValidate>
         {asked ? (
           <>
@@ -45,6 +46,6 @@ export function Recover() {
         {asked && <Button type="button" variant="tertiary" onClick={() => { setAsked(false); setCode(''); clear(); }}>Send a new code</Button>}
       </form>
       <Link href="/sign-in" standalone>Back to sign in</Link>
-    </div>
+    </AuthLayout>
   );
 }
