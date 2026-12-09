@@ -1,4 +1,5 @@
-import { Alert, Breadcrumb, Button, Select } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Alert, Breadcrumb, Button } from '@nigerian-design-system/react';
 import { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { PROPERTY_CHECKS } from '../../domain/listing';

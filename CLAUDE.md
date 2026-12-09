@@ -179,3 +179,7 @@ If Vitest fails with "reading 'config'" on Windows, run it from a path with an u
 
 See `docs/ARCHITECTURE.md` for structure, routes, states and rules. Review decisions are simulated at `/local-review`
 (development only); nothing in the public, buyer or seller screens may link to it or import `services/reviewService.ts`.
+
+## Select lists
+
+Use `src/ui/Select.tsx`, not the browser's select. It opens a list that floats over the page without changing the height of the form around it, shows no scrollbar, and keeps NDS keyboard and screen reader behaviour. Pass `qualify` where the group matters (neighbourhoods by state).

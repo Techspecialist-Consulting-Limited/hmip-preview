@@ -1001,3 +1001,18 @@ html.h-menu-open { overflow: hidden; }
 .h-nav__menu a:hover .h-nav__note { color: var(--nds-color-text-primary); }
 .h-nav__menu[data-open='true'] li { animation: h-rise-sm var(--h-dur-ui) var(--h-ease) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
 @media (prefers-reduced-motion: reduce) { .h-nav__menu[data-open='true'] li { animation: none; } }
+
+/* Select lists: HMIP's own list in place of the browser's */
+.nds-select__menu { margin-top: var(--nds-spacing-050); border-radius: var(--nds-radius-200, 8px); border-color: var(--nds-color-border-default); box-shadow: 0 18px 40px -12px rgb(0 40 22 / 0.28), 0 2px 6px rgb(0 40 22 / 0.08); overflow: hidden; z-index: 40; }
+.nds-select__menu-list { max-height: 18rem; overflow-y: auto; padding: var(--nds-spacing-050); }
+.nds-select__menu-option { border-radius: var(--nds-radius-100); }
+.nds-select__menu-option:hover, .nds-select__menu-option--focused { background: var(--h-sage); color: var(--h-forest); }
+.nds-select__menu-option--chosen { font-weight: var(--nds-typography-weight-semibold); }
+.nds-select--open .nds-select__menu { animation: h-rise-sm var(--h-dur-hover) var(--h-ease); }
+.nds-select__menu, .nds-select__menu-list { scrollbar-width: none; -ms-overflow-style: none; }
+.nds-select__menu::-webkit-scrollbar, .nds-select__menu-list::-webkit-scrollbar { display: none; }
+.nds-select__menu-list { overscroll-behavior: contain; }
+/* The list floats over the page; it never changes the height of the form around it */
+.nds-select { position: relative; }
+.nds-select__menu { position: absolute; top: 100%; left: 0; right: 0; min-width: min(100%, 12rem); }
+.nds-select__menu-list { max-height: min(18rem, 50vh); }

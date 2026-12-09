@@ -1,4 +1,5 @@
-import { Button, Select } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Button } from '@nigerian-design-system/react';
 import { Link, useSearchParams } from 'react-router';
 import { formatNaira, parseAmount } from '../../domain/format';
 import { isHome, PROPERTY_TYPES, TRANSACTIONS, type PropertyType, type Transaction } from '../../domain/listing';

@@ -1,4 +1,5 @@
-import { Button, Select, Textarea, TextInput } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Button, Textarea, TextInput } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
 import { canEditVerification, emptyProfile, isBusiness, validateProfile, type Errors } from '../../domain/account';
 import { STATES } from '../../domain/places';

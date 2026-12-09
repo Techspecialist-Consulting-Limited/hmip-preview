@@ -1,4 +1,5 @@
-import { Button, Checkbox, CheckboxGroup, Select } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Button, Checkbox, CheckboxGroup } from '@nigerian-design-system/react';
 import { Link, useSearchParams } from 'react-router';
 import { datasetOf } from '../../data/market/datasets';
 import { indicatorById, indicators } from '../../data/market/indicators';

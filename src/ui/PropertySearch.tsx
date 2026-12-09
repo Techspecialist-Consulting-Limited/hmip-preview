@@ -1,4 +1,5 @@
-import { Button, Select } from '@nigerian-design-system/react';
+import { Select } from './Select';
+import { Button } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { parseAmount } from '../domain/format';
@@ -31,7 +32,7 @@ export function PropertySearch() {
       <Select id="s-transaction" name="transaction" label="Buy or rent" value={transaction} onChange={(e) => setTransaction(e.target.value)}>
         {TRANSACTIONS.map((t) => <option key={t} value={t}>{t === 'For sale' ? 'Buy' : 'Rent'}</option>)}
       </Select>
-      <Select id="s-location" name="location" label="Location" value={location} onChange={(e) => setLocation(e.target.value)}>
+      <Select qualify id="s-location" name="location" label="Location" value={location} onChange={(e) => setLocation(e.target.value)}>
         <option value="">Anywhere in Nigeria</option>
         {unique(places.map((p) => p.state)).map((state) => (
           <optgroup key={state} label={state}>

@@ -1,4 +1,5 @@
-import { Breadcrumb, Button, Checkbox, CheckboxGroup, Radio, RadioGroup, Select, Textarea, TextInput } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Breadcrumb, Button, Checkbox, CheckboxGroup, Radio, RadioGroup, Textarea, TextInput } from '@nigerian-design-system/react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { Errors } from '../../domain/account';

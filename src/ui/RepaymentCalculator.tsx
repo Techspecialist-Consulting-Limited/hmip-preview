@@ -1,4 +1,4 @@
-import { Select } from '@nigerian-design-system/react';
+import { Select } from './Select';
 import { useState } from 'react';
 import { loanProgrammes } from '../data/loanProgrammes';
 import { formatNaira, formatNairaShort, parseAmount } from '../domain/format';

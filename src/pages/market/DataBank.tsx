@@ -1,4 +1,5 @@
-import { Button, Select, TextInput } from '@nigerian-design-system/react';
+import { Select } from '../../ui/Select';
+import { Button, TextInput } from '@nigerian-design-system/react';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { datasetById, type Dataset } from '../../data/market/datasets';

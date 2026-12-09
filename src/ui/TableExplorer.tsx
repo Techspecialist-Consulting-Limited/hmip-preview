@@ -1,4 +1,5 @@
-import { Button, Checkbox, CheckboxGroup, Select } from '@nigerian-design-system/react';
+import { Select } from './Select';
+import { Button, Checkbox, CheckboxGroup } from '@nigerian-design-system/react';
 import { useSearchParams } from 'react-router';
 import { toCsv } from '../domain/indicators';
 import {

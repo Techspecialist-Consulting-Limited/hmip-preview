@@ -1,5 +1,6 @@
 /** Showing and choosing uploaded files. */
-import { Button, Select } from '@nigerian-design-system/react';
+import { Select } from './Select';
+import { Button } from '@nigerian-design-system/react';
 import { useEffect, useState, type ImgHTMLAttributes } from 'react';
 import { DOCUMENT_KINDS, UPLOAD_RULES, type SupportingDocument } from '../domain/property';
 import { fileStore } from '../services/fileStore';

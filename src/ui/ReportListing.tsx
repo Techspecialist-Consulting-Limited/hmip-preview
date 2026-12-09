@@ -1,4 +1,5 @@
-import { Button, Select, Textarea, TextInput } from '@nigerian-design-system/react';
+import { Select } from './Select';
+import { Button, Textarea, TextInput } from '@nigerian-design-system/react';
 import { useState, type FormEvent } from 'react';
 import { REPORT_REASONS } from '../domain/enquiry';
 import { reportService } from '../services/enquiryService';

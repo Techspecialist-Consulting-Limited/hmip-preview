@@ -1,4 +1,5 @@
-import { Select, TextInput } from '@nigerian-design-system/react';
+import { Select } from '../ui/Select';
+import { TextInput } from '@nigerian-design-system/react';
 import { useSearchParams } from 'react-router';
 import { organisations, ORGANISATION_GROUPS } from '../data/organisations';
 import { usePageTitle } from '../ui/hooks';

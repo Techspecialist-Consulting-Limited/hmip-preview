@@ -1,4 +1,5 @@
-import { Button, Checkbox, CheckboxGroup, Select, TextInput } from '@nigerian-design-system/react';
+import { Select } from '../ui/Select';
+import { Button, Checkbox, CheckboxGroup, TextInput } from '@nigerian-design-system/react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { formatNairaShort, parseAmount } from '../domain/format';
