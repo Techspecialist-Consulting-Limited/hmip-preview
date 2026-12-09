@@ -38,7 +38,7 @@ export const ahcn: TableDataset = {
     kind: 'Association conference data',
     licence: 'No reuse licence is stated in the workbook. Cite the Association of Housing Corporations of Nigeria.',
     published: '2024',
-    publishedNote: 'The file name carries the date 5 November 2024.',
+    publishedNote: 'The file name carries the date 5 November 2024. HMIP has not confirmed this as the publication date.',
   },
   files: [
     {
@@ -47,6 +47,12 @@ export const ahcn: TableDataset = {
       format: 'Excel',
     },
   ],
+  scope: 'These figures cover state housing corporations only, not all housing construction in Nigeria.',
+  covers: [
+    'The homes each state housing corporation reported completing in 2024, and the homes it reported as under construction.',
+    'The 36 states. Each measure is reported separately, and not every state gave a figure for both.',
+  ],
+  outside: [{ place: 'Federal Capital Territory', text: 'The workbook gives no figure for the Federal Capital Territory, so it is outside this dataset.' }],
   methodology: [
     'The figures are as each state housing corporation reported them for 2024. HMIP has not checked them.',
     'A number is shown only where the workbook gives a number of homes.',

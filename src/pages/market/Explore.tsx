@@ -1,21 +1,50 @@
-import { Select } from '../../ui/Select';
-import { Button, Checkbox, CheckboxGroup } from '@nigerian-design-system/react';
 import { Link, useSearchParams } from 'react-router';
 import { datasetOf } from '../../data/market/datasets';
-import { indicatorById, indicators } from '../../data/market/indicators';
+import { indicators } from '../../data/market/indicators';
 import { areaById, areasOf, formatValue, observationCsv, select, yearsOf, type Indicator, type Observation } from '../../domain/indicators';
+import type { PlaceRow } from '../../domain/explore';
 import { STATES_BY_ZONE } from '../../domain/places';
-import { Bars, LineChart } from '../../ui/charts';
+import { LineChart } from '../../ui/charts';
 import { downloadCsv, SourceLine } from '../../ui/data';
+import { BarChart } from '../../ui/dataset/BarChart';
+import { ChartPanel } from '../../ui/dataset/ChartPanel';
+import { Segmented } from '../../ui/dataset/Segmented';
+import { PlaceFilter } from '../../ui/dataset/StateFilter';
 import { usePageTitle } from '../../ui/hooks';
+import { Select } from '../../ui/Select';
 
-const CATEGORIES = [...new Set(indicators.map((i) => i.category))];
+const categoriesOf = (list: Indicator[]) => [...new Set(list.map((i) => i.category))];
+
+/** Statements that follow from the figures chosen. They state no cause the source does not state. */
+function findingsOf(indicator: Indicator, rows: Observation[], areas: string[], from: number, to: number): string[] {
+  const out: string[] = [];
+  const text = (v: number) => formatValue(v, indicator.unit);
+  if (from !== to && areas.length) {
+    for (const a of areas.slice(0, 3)) {
+      const own = rows.filter((r) => r.area === a).sort((x, y) => x.year - y.year);
+      if (own.length > 1) out.push(`${areaById(a).name}: ${text(own[0]!.value)} in ${own[0]!.period} and ${text(own.at(-1)!.value)} in ${own.at(-1)!.period}.`);
+    }
+  } else {
+    const ordered = [...rows].sort((x, y) => y.value - x.value);
+    if (ordered.length > 1) out.push(`${areaById(ordered[0]!.area).name} is highest at ${text(ordered[0]!.value)}, and ${areaById(ordered.at(-1)!.area).name} is lowest at ${text(ordered.at(-1)!.value)}.`);
+    else if (ordered[0]) out.push(`${areaById(ordered[0].area).name}: ${text(ordered[0].value)}.`);
+  }
+  return out;
+}
 
 export function ExploreData() {
   usePageTitle('Explore housing data');
+  return <IndicatorExplorer options={indicators} />;
+}
+
+/**
+ * Chart, table and findings for one housing figure. On its own page every figure is offered; inside a dataset
+ * only the dataset's figures are, and the address keeps the dataset's other choices.
+ */
+export function IndicatorExplorer({ options, embedded }: { options: Indicator[]; embedded?: boolean }) {
   // The whole choice lives in the address, so it can be shared and revisited.
   const [params, setParams] = useSearchParams();
-  const indicator = indicatorById(params.get('indicator') ?? '') ?? indicatorById('electricity')!;
+  const indicator = options.find((i) => i.id === params.get('indicator')) ?? options.find((i) => i.id === 'electricity') ?? options[0]!;
   const { areas, from, to, rows } = select(indicator, {
     areas: params.getAll('area'),
     from: Number(params.get('from')),
@@ -35,19 +64,26 @@ export function ExploreData() {
     setParams(next, { replace: true });
   }
 
+  const period = from === to ? rows[0]!.period : `${from} to ${to}`;
+  const measure = { key: 'v', label: indicator.name, format: indicator.unit.startsWith('percent') ? ('percent' as const) : ('count' as const), noun: indicator.unit };
+  const barRows: PlaceRow[] = [...rows]
+    .sort((a, b) => b.value - a.value)
+    .map((r) => ({ place: areaById(r.area).name, cells: { v: { status: 'reported' as const, value: r.value, original: String(r.value) } } }));
+  const statements = findingsOf(indicator, rows, areas, from, to);
+  const source = <SourceLine indicator={indicator} period={period} />;
+
   return (
     <>
-      <div className="h-controls">
-        <Select
-          id="indicator"
-          name="indicator"
-          label="Housing figure"
-          value={indicator.id}
-          onChange={(e) => setParams({ indicator: e.target.value, ...(view === 'table' && { view }) }, { replace: true })}
-        >
-          {CATEGORIES.map((c) => (
+      <div className="h-toolbar" role="group" aria-label="Choose what to explore">
+        <Select id="indicator" name="indicator" label="What to explore" value={indicator.id} onChange={(e) => {
+          const next = new URLSearchParams(params);
+          next.set('indicator', e.target.value);
+          ['area', 'from', 'to'].forEach((k) => next.delete(k));
+          setParams(next, { replace: true });
+        }}>
+          {categoriesOf(options).map((c) => (
             <optgroup key={c} label={c}>
-              {indicators.filter((i) => i.category === c).map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+              {options.filter((i) => i.category === c).map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
             </optgroup>
           ))}
         </Select>
@@ -61,55 +97,61 @@ export function ExploreData() {
             </Select>
           </>
         )}
-      </div>
-      {trend && available.length > 1 && (
-        <CheckboxGroup legend="Compare areas" className="h-inline-checks">
-          {available.map((a) => (
-            <Checkbox
-              key={a.id}
-              id={`area-${a.id}`}
-              label={a.name}
-              checked={areas.includes(a.id)}
-              // At least one area stays chosen.
-              disabled={areas.length === 1 && areas[0] === a.id}
-              onChange={(e) => set('area', available.map((x) => x.id).filter((x) => (x === a.id ? e.target.checked : areas.includes(x))))}
-            />
-          ))}
-        </CheckboxGroup>
-      )}
-
-      <section aria-labelledby="chosen" className="h-explore">
-        <h2 id="chosen">{indicator.name}</h2>
-        <p>{indicator.definition}</p>
-
-        <div className="h-explore__tools">
-          {comparable && (
-            <div className="h-toggle" role="group" aria-label="View">
-              {(['chart', 'table'] as const).map((v) => (
-                <button key={v} type="button" aria-pressed={view === v} onClick={() => set('view', [v])}>{v === 'chart' ? 'Chart' : 'Table'}</button>
-              ))}
-            </div>
-          )}
-          <Button variant="outline" size="sm" onClick={() => downloadCsv(`hmip-${indicator.id}`, observationCsv([{ indicator, rows }]))}>
-            Download CSV
-          </Button>
-        </div>
-
-        {!comparable ? (
-          <p className="h-figure">{formatValue(rows[0]!.value, indicator.unit)}</p>
-        ) : view === 'table' ? (
-          <DataTable indicator={indicator} rows={rows} areas={areas} />
-        ) : trend && from !== to ? (
-          <LineChart rows={rows} unit={indicator.unit} label={indicator.name} height={320} />
-        ) : (
-          <Bars
-            label={`${indicator.name} by area`}
-            max={indicator.unit === 'percent' ? 100 : undefined}
-            bars={rows.map((r) => ({ label: areaById(r.area).name, value: r.value, text: formatValue(r.value, indicator.unit), strong: r.area === 'NG' }))}
+        {available.length > 1 && (
+          <PlaceFilter
+            label="Areas"
+            options={available.map((a) => a.name)}
+            selected={areas.map((a) => areaById(a).name)}
+            empty="Choose areas"
+            onChange={(names) => set('area', available.filter((a) => names.includes(a.name)).map((a) => a.id))}
           />
         )}
-        <SourceLine indicator={indicator} period={from === to ? rows[0]!.period : `${from} to ${to}`} />
+        {comparable && (
+          <div className="h-field">
+            <span className="h-field__label">Show as</span>
+            <Segmented label="Show as" value={view} options={[{ value: 'chart', label: 'Chart' }, { value: 'table', label: 'Table' }]} onChange={(v) => set('view', [v])} />
+          </div>
+        )}
+      </div>
 
+      <div className="h-ds__grid">
+        <ChartPanel
+          title={indicator.name}
+          meta={`${period}. ${areas.length} ${areas.length === 1 ? 'area' : 'areas'} shown.`}
+          source={source}
+          scope={undefined}
+        >
+          {() =>
+            !comparable ? (
+              <p className="h-dsum__figure">{formatValue(rows[0]!.value, indicator.unit)}</p>
+            ) : view === 'table' ? (
+              <DataTable indicator={indicator} rows={rows} areas={areas} />
+            ) : trend && from !== to ? (
+              <LineChart rows={rows} unit={indicator.unit} label={indicator.name} height={340} />
+            ) : (
+              <BarChart rows={barRows} series={[{ key: 'v', measure }]} placeLabel="Area" period={period} scaleMax={indicator.unit.startsWith('percent') ? 100 : undefined} unit={indicator.name} format={(v) => formatValue(v, indicator.unit)} />
+            )
+          }
+        </ChartPanel>
+        <aside className="h-side" aria-label="About this figure">
+          <section className="h-panel">
+            <h2>What this shows</h2>
+            <p>{indicator.definition}</p>
+            {statements.length > 0 && <ul>{statements.map((t) => <li key={t}>{t}</li>)}</ul>}
+          </section>
+          <section className="h-panel">
+            <h2>Source</h2>
+            <p>{indicator.source.organisation}. {indicator.reference}.</p>
+            <p className="h-side__totals">Published or updated {indicator.source.published}. Licence: {indicator.source.licence}.</p>
+            <div className="h-side__actions">
+              <button type="button" className="h-btn h-btn--outline h-btn--small" onClick={() => downloadCsv(`hmip-${indicator.id}`, observationCsv([{ indicator, rows }]))}>Download this view (CSV)</button>
+              {!embedded && <Link className="nds-link" to={`/market/data-bank/${datasetOf(indicator.id)!.id}`}>Open the dataset</Link>}
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div className="h-explore-notes">
         {available.some((a) => a.level === 'Zone') && (
           <details className="h-details">
             <summary>States in each zone</summary>
@@ -125,18 +167,11 @@ export function ExploreData() {
           <p>{indicator.notes}</p>
           <dl className="h-facts">
             <div><dt>Type of figure</dt><dd>{indicator.source.kind}</dd></div>
-            <div><dt>Publisher</dt><dd>{indicator.source.organisation}</dd></div>
             <div><dt>Publication</dt><dd><a href={indicator.source.url} target="_blank" rel="noreferrer">{indicator.source.title}</a></dd></div>
-            <div><dt>Reference</dt><dd>{indicator.reference}</dd></div>
-            <div><dt>Published or updated</dt><dd>{indicator.source.published}</dd></div>
             <div><dt>Copied to HMIP</dt><dd>{indicator.source.retrieved}</dd></div>
-            <div><dt>Licence</dt><dd>{indicator.source.licence}</dd></div>
           </dl>
         </details>
-        <p>
-          <Link className="nds-link" to={`/market/data-bank/${datasetOf(indicator.id)!.id}`}>Open the dataset</Link>
-        </p>
-      </section>
+      </div>
     </>
   );
 }

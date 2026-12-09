@@ -69,6 +69,12 @@ export interface TableDataset {
   };
   illustrative?: boolean;
   files: DatasetFile[];
+  /** One line of what the figures cover, kept beside the charts. */
+  scope?: string;
+  /** What the dataset covers, for the About view. */
+  covers?: string[];
+  /** Places the dataset leaves out, and what the source says about them. */
+  outside?: { place: string; text: string }[];
   methodology: string[];
   limitations: string[];
   /** Ids of related datasets, and of research reports. */
@@ -211,4 +217,11 @@ export function fullCsv(d: TableDataset): string {
       d.measures.map((m) => [r.place, ...(d.groupLabel ? [r.group ?? ''] : []), r.period, m.label, r.values[m.key]!.status === 'reported' ? r.values[m.key]!.value! : '', r.values[m.key]!.status, r.values[m.key]!.original, r.note ?? '']),
     ),
   ]);
+}
+
+/** Places with a reported figure for one measure, largest first, from rows that hold every measure. */
+export function rankedPlaces(rows: { place: string; cells: Record<string, TableCell> }[], key: string) {
+  return rows
+    .flatMap((r) => (r.cells[key]?.status === 'reported' ? [{ place: r.place, value: r.cells[key]!.value! }] : []))
+    .sort((a, b) => b.value - a.value || a.place.localeCompare(b.place));
 }

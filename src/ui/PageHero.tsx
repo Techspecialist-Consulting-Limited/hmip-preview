@@ -19,16 +19,18 @@ interface Props {
   /** Small label above the title, such as the section name. */
   kind?: string;
   id?: string;
+  /** A shorter hero with a wider title, for pages that lead with a search. */
+  compact?: boolean;
 }
 
 /**
  * The introduction to a service page. With an image it is photographic; without, it is the deep green
  * institutional background used for data pages. The homepage keeps its own, larger hero.
  */
-export function PageHero({ title, lead, image, position = '50% 50%', actions, aside, overlap, kind, id = 'page-title' }: Props) {
+export function PageHero({ title, lead, image, position = '50% 50%', actions, aside, overlap, kind, id = 'page-title', compact }: Props) {
   const photo = image ? photos[image] : undefined;
   const small = photo && 'srcSmall' in photo ? (photo as { srcSmall: string }).srcSmall : undefined;
-  const classes = ['h-phero', photo ? 'h-phero--photo' : 'h-phero--forest', overlap && 'h-phero--overlap', aside && 'h-phero--aside'].filter(Boolean).join(' ');
+  const classes = ['h-phero', photo ? 'h-phero--photo' : 'h-phero--forest', overlap && 'h-phero--overlap', aside && 'h-phero--aside', compact && 'h-phero--compact'].filter(Boolean).join(' ');
   return (
     <section className={classes} aria-labelledby={id}>
       {photo && (
