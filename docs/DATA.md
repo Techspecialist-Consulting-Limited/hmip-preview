@@ -1,17 +1,26 @@
 # Data provenance
 
-Checked 8 December 2026.
+Checked 9 December 2026.
 
 ## Sourced facts
 
 | Used for | Value | Source | Confidence |
 | --- | --- | --- | --- |
 | Housing deficit | 14.925 million units, 2025 | [FMINO release, 26 Jan 2026](https://fmino.gov.ng/fgs-technical-committee-releases-new-housing-data-pegs-deficit-at-15-million-units/) | Government page, read directly |
-| MREIF terms | 9.75% fixed, ₦10m to ₦100m, up to 20 years, 10% equity | [Sterling Bank](https://sterling.ng/mreif/) | One lender's page, read directly; other lenders may differ |
-| NHF terms | 6%, up to ₦50m, up to 30 years, loan up to 90% of value, six months' contributions | [TVC News, 18 Aug 2026](https://www.tvcnews.tv/how-to-get-mortgage-loan-of-up-to-%E2%82%A650m-from-fmbn-at-6-interest/) | **News report, not an FMBN document.** The 10% deposit is inferred from the 90% limit. Confirm with FMBN |
+| MREIF terms | 9.75% fixed, up to 20 years, equity from 10% | [MREIF: home buyers](https://www.mreif.com.ng/homebuyers) | Programme page, read directly |
+| MREIF loan range | ₦10m to ₦100m | [Sterling Bank MREIF page](https://sterling.ng/mreif/) | One lender's page; the MREIF page gives no range. Other lenders may differ |
+| NHF terms | 6% to borrowers, up to ₦50m, up to 30 years, six months of continuous contributions, through accredited mortgage banks | [FMBN: NHF mortgage loan](https://fmbn.gov.ng/products/nhf_mortgage_loan) | Government page, read directly. Replaces the earlier TVC News report |
+| NHF deposit | **Not stated by FMBN** | — | The calculators use 10% and say so on screen. NMRC or FMBN must confirm the real rule |
 
-The calculators assume a third of monthly income goes to repayments. The TVC report describes this as the general
-NHF affordability limit; the app applies it to MREIF too.
+The calculators assume a third of monthly income goes to repayments. The earlier TVC News report described this as the
+general NHF affordability limit. It is a calculator assumption, shown as one on screen, and the app applies it to MREIF
+too. Results are estimates, not loan approvals.
+
+## Directory
+
+Every organisation in `src/data/organisations.ts` has an official website that responded when checked on 9 December
+2026 (NMRC's site refuses automated requests but is the company's own address). No land registry is listed: none of the
+registry websites could be verified, and none is invented.
 
 ## Housing market figures
 

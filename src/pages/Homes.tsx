@@ -1,13 +1,14 @@
 import { Button, Checkbox, CheckboxGroup, Select, TextInput } from '@nigerian-design-system/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { parseAmount } from '../domain/format';
+import { formatNairaShort, parseAmount } from '../domain/format';
 import { HOMES, PROPERTY_TYPES, TRANSACTIONS, type SortOrder } from '../domain/listing';
 import { listingService, unique } from '../services/listingService';
 import { useAsync, useMediaQuery, usePageTitle } from '../ui/hooks';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { MoneyInput } from '../ui/MoneyInput';
 
+const PAGE = 12;
 const MORE = ['city', 'lga', 'neighbourhood', 'beds', 'baths', 'size', 'amenity'];
 
 export function Homes() {
@@ -19,6 +20,10 @@ export function Homes() {
   // On small screens the filters fold away so results are not pushed off the page.
   const compact = useMediaQuery('(max-width: 767px)');
   const [showFilters, setShowFilters] = useState(false);
+
+  const [shown, setShown] = useState(PAGE);
+  // A new search starts again from the first page.
+  useEffect(() => setShown(PAGE), [params.toString()]);
 
   const facets = useAsync(() => listingService.facets(), 'facets');
   const results = useAsync(
@@ -84,6 +89,30 @@ export function Homes() {
   const filtered = chosen.length > 0 || params.has('q');
   const clear = () => setParams({}, { replace: true });
   const count = results?.data.length ?? 0;
+  const rent = get('transaction') === 'For rent';
+  // Each applied filter, with the change that removes it.
+  const applied: { label: string; remove: () => void }[] = [
+    get('q') && { label: `“${get('q')}”`, remove: () => set('q', '') },
+    get('transaction') && { label: rent ? 'Rent' : 'Buy', remove: () => set('transaction', '') },
+    get('type') && { label: get('type') === HOMES ? 'Houses and apartments' : get('type'), remove: () => set('type', '') },
+    get('state') && { label: get('state'), remove: () => set('state', '', ['city', 'lga', 'neighbourhood']) },
+    get('city') && { label: get('city'), remove: () => set('city', '') },
+    get('lga') && { label: get('lga'), remove: () => set('lga', '') },
+    get('neighbourhood') && { label: get('neighbourhood'), remove: () => set('neighbourhood', '') },
+    Number(get('minPrice')) && { label: `From ${formatNairaShort(Number(get('minPrice')))}`, remove: () => set('minPrice', '') },
+    Number(get('maxPrice')) && { label: `Up to ${formatNairaShort(Number(get('maxPrice')))}`, remove: () => set('maxPrice', '') },
+    get('beds') && { label: `${get('beds')}+ bedrooms`, remove: () => set('beds', '') },
+    get('baths') && { label: `${get('baths')}+ bathrooms`, remove: () => set('baths', '') },
+    get('size') && { label: `${get('size')} m² or more`, remove: () => set('size', '') },
+    ...params.getAll('amenity').map((a) => ({
+      label: a,
+      remove: () => update((next) => {
+        const rest = next.getAll('amenity').filter((x) => x !== a);
+        next.delete('amenity');
+        rest.forEach((x) => next.append('amenity', x));
+      }),
+    })),
+  ].filter(Boolean) as { label: string; remove: () => void }[];
   const summary = [
     `${count} ${count === 1 ? 'property' : 'properties'}`,
     get('transaction') && get('transaction').toLowerCase(),
@@ -161,11 +190,29 @@ export function Homes() {
         </Select>
       </div>
 
-      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>See typical asking prices</Link></p>
+      {applied.length > 0 && (
+        <ul className="h-applied" aria-label="Applied filters">
+          {applied.map((a) => (
+            <li key={a.label}>
+              <Button variant="outline" size="sm" aria-label={`Remove filter: ${a.label}`} onClick={a.remove}>{a.label}<span aria-hidden="true"> ×</span></Button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>Compare advertised property prices</Link></p>
 
       <h2 className="nds-sr-only">Results</h2>
       {results && (results.data.length ? (
-        <PropertyGrid listings={results.data} />
+        <>
+          <PropertyGrid listings={results.data.slice(0, shown)} />
+          {results.data.length > shown && (
+            <div className="h-more">
+              <p role="status">Showing {shown} of {results.data.length} properties</p>
+              <Button variant="outline" onClick={() => setShown(shown + PAGE)}>Show more properties</Button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="h-empty">
           <h3>{filtered ? 'No properties match' : 'No properties are listed yet'}</h3>

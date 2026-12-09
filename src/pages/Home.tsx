@@ -90,7 +90,7 @@ export function Home() {
             {publications.map((p) => (
               <li key={p.url}>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a>
-                <p>{p.publisher}, {p.year}</p>
+                <p>{p.publisher}, {p.date}</p>
               </li>
             ))}
           </ul>
@@ -100,7 +100,7 @@ export function Home() {
           <ul className="h-links">
             {ORGANISATION_GROUPS.map((group) => (
               <li key={group}>
-                <a href={`/directory?group=${encodeURIComponent(group)}`}>{group}</a>
+                <a href={`/directory?category=${encodeURIComponent(group)}`}>{group}</a>
                 <p>{organisations.filter((o) => o.group === group).map((o) => o.short).join(', ')}</p>
               </li>
             ))}

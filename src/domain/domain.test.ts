@@ -4,7 +4,7 @@ import { validateRegistration } from './account';
 import { listingService } from '../services/listingService';
 import { formatNairaShort, parseAmount } from './format';
 import { HOMES } from './listing';
-import { affordability, loanFromRepayment, monthlyRepayment, REPAYMENT_SHARE } from './loans';
+import { affordability, loanFromRepayment, monthlyRepayment, REPAYMENT_SHARE, repaymentTotals } from './loans';
 
 const [nhf, mreif] = loanProgrammes as [(typeof loanProgrammes)[0], (typeof loanProgrammes)[0]];
 
@@ -15,6 +15,18 @@ describe('loan maths', () => {
   });
   it('is reversible', () => {
     expect(loanFromRepayment(monthlyRepayment(25e6, 0.0975, 15), 0.0975, 15)).toBeCloseTo(25e6, 0);
+  });
+});
+
+describe('repayment totals', () => {
+  it('splits what is repaid into the loan and its interest', () => {
+    const t = repaymentTotals(10_000_000, 0.06, 20);
+    expect(t.total).toBeCloseTo(t.monthly * 240, 4);
+    expect(t.interest).toBeCloseTo(t.total - 10_000_000, 4);
+    expect(t.interest).toBeGreaterThan(0);
+  });
+  it('has no interest at a zero rate', () => {
+    expect(repaymentTotals(1_200_000, 0, 10).interest).toBeCloseTo(0, 6);
   });
 });
 

@@ -9,6 +9,12 @@ export const shortLocation = (l: { neighbourhood: string; state: string }) => (l
 export const offer = (l: Pick<Listing, 'type' | 'transaction'>) =>
   `${l.type === 'Commercial property' ? 'Commercial' : l.type} ${l.transaction === 'For rent' ? 'for rent' : 'for sale'}`;
 
+/** The property check as a short line that reads on its own. */
+export const propertyLine = (check: Listing['propertyCheck']) => {
+  const { label } = PROPERTY_CHECKS[check];
+  return label.startsWith('Property') ? label : `Property: ${label}`;
+};
+
 /** The one property card used across the app (FRS 2.1). */
 export function PropertyCard({ listing: l }: { listing: Listing }) {
   const specs = [
@@ -38,12 +44,10 @@ export function PropertyCard({ listing: l }: { listing: Listing }) {
         <ul className="h-card__specs">
           {specs.map((s) => <li key={s}>{s}</li>)}
         </ul>
-        <dl className="h-card__checks">
-          <dt>Seller</dt>
-          <dd>{sellerCheckLabel(l)}</dd>
-          <dt>Property</dt>
-          <dd>{PROPERTY_CHECKS[l.propertyCheck].label}</dd>
-        </dl>
+        <ul className="h-card__checks">
+          <li>{sellerCheckLabel(l)}</li>
+          <li>{propertyLine(l.propertyCheck)}</li>
+        </ul>
       </div>
     </li>
   );

@@ -2,13 +2,19 @@ export interface LoanProgramme {
   id: string;
   name: string;
   shortName: string;
+  provider: string;
   annualRate: number;
   minLoan: number;
   maxLoan: number;
   maxYears: number;
   minDepositShare: number;
+  /** `published`: the lender states it. `assumed`: not stated, so the calculator uses this share. */
+  depositBasis: 'published' | 'assumed';
   whoCanApply: string;
-  source: { label: string; url: string; checked: string };
+  howToApply: string;
+  applyUrl: string;
+  sources: { label: string; url: string }[];
+  checked: string;
 }
 
 /** Share of monthly income assumed available for repayments. */
@@ -19,6 +25,13 @@ export function monthlyRepayment(loan: number, annualRate: number, years: number
   if (loan <= 0 || months <= 0) return 0;
   const r = annualRate / 12;
   return r === 0 ? loan / months : (loan * r) / (1 - (1 + r) ** -months);
+}
+
+/** Total paid back over the whole period, and how much of it is interest. */
+export function repaymentTotals(loan: number, annualRate: number, years: number) {
+  const monthly = monthlyRepayment(loan, annualRate, years);
+  const total = monthly * years * 12;
+  return { monthly, total, interest: Math.max(0, total - loan) };
 }
 
 export function loanFromRepayment(payment: number, annualRate: number, years: number): number {
@@ -35,6 +48,8 @@ export interface Affordability {
   borrow: number;
   monthlyAtBorrow: number;
   cappedByProgramme: boolean;
+  /** Repayment period used, in years. */
+  term: number;
   /** The price that full loan reaches, and the deposit it takes to get there. */
   reachPrice: number;
   reachDeposit: number;
@@ -68,6 +83,7 @@ export function affordability(
     borrow,
     monthlyAtBorrow: monthlyRepayment(borrow, annualRate, term),
     cappedByProgramme: supported > maxLoan,
+    term,
     reachPrice,
     reachDeposit: reachPrice - borrow,
   };

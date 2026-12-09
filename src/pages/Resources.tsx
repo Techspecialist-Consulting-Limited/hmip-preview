@@ -7,9 +7,7 @@ export function Resources() {
   return (
     <div className="h-page nds-container">
       <h1>Resources</h1>
-      <p>
-        Looking for figures? <a className="nds-link" href="/market/data-bank">Open the data bank</a>
-      </p>
+      <p className="h-lead">Guides for buyers and publications on housing in Nigeria.</p>
       <div className="h-split h-split--top">
         <section aria-labelledby="guides-title">
           <h2 id="guides-title">Guides</h2>
@@ -28,12 +26,13 @@ export function Resources() {
             {publications.map((p) => (
               <li key={p.url}>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a>
-                <p>{p.publisher}, {p.year}</p>
+                <p>{p.publisher}, {p.date}. {p.summary}</p>
               </li>
             ))}
           </ul>
         </section>
       </div>
+      <p className="h-note">For housing figures to view or download, use the <a className="nds-link" href="/market/data-bank">data bank</a>.</p>
     </div>
   );
 }

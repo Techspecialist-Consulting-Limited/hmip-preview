@@ -25,12 +25,16 @@ export function MarketOverview() {
   const urbanShare = get('urban-share');
   const population = figure('population');
   const growth = figure('urban-growth');
-  const lending = figure('lending-rate');
   const services = [
     ['electricity', 'Electricity'],
     ['water', 'Basic drinking water'],
     ['sanitation', 'Basic sanitation'],
   ] as const;
+
+  const gap = (id: string) => {
+    const [u, r] = [figure(id, 'urban').value, figure(id, 'rural').value];
+    return `${Math.abs(Math.round((u - r) * 10) / 10)} percentage points ${u >= r ? 'higher' : 'lower'} in urban than in rural areas.`;
+  };
 
   return (
     <>
@@ -41,9 +45,10 @@ export function MarketOverview() {
         <section aria-labelledby="need" className="h-overview__need">
           <h2 id="need">Housing deficit</h2>
           <p className="h-figure">{deficit.text} homes</p>
-          <p>{deficit.indicator.definition}</p>
+          <p>This is the number of homes Nigeria needs but does not have. It is not a count of people without a home.</p>
+          <p>{deficit.indicator.definition.replace('The number of homes Nigeria needs but does not have. ', '')}</p>
           <SourceLine indicator={deficit.indicator} period={deficit.period} />
-          <Link className="nds-link" to={explore('deficit')}>About this estimate</Link>
+          <Link className="nds-link" to={explore('deficit')}>How the estimate is made</Link>
         </section>
 
         <section aria-labelledby="ownership">
@@ -55,9 +60,10 @@ export function MarketOverview() {
             parts={[
               { label: 'Own', value: own.value },
               { label: 'Rent', value: rent.value },
-              { label: 'Live free of rent', value: Math.round((100 - own.value - rent.value) * 10) / 10 },
+              { label: 'Pay no rent', value: Math.round((100 - own.value - rent.value) * 10) / 10 },
             ]}
           />
+          <p className="h-note">Pay no rent: households that live in a home they do not own and do not pay rent for.</p>
           <p>Ownership is {ownRural.text} in rural areas and {ownUrban.text} in urban areas.</p>
           <SourceLine indicator={own.indicator} period={own.period} />
           <Link className="nds-link" to={explore('own')}>Compare the six zones</Link>
@@ -79,36 +85,31 @@ export function MarketOverview() {
                   return { label: area === 'NG' ? 'Nigeria' : area === 'urban' ? 'Urban' : 'Rural', value: f.value, text: f.text, strong: area === 'NG' };
                 })}
               />
+              <p className="h-note">{gap(id)}</p>
             </div>
           ))}
         </div>
-        <SourceLine indicator={get('electricity')} period={figure('electricity').period} />
+        {[...new Map(services.map(([id]) => [`${figure(id).period}|${get(id).source.organisation}`, id])).values()].map((id) => (
+          <SourceLine key={id} indicator={get(id)} period={figure(id).period} />
+        ))}
       </section>
 
-      <div className="h-overview">
-        <section aria-labelledby="people">
-          <h2 id="people">People living in urban areas</h2>
-          <p>
-            {population.text} people live in Nigeria. The urban population grew by {growth.text} in {growth.period}.
-          </p>
-          <LineChart rows={urbanShare.observations} unit="percent" label="Share of people living in urban areas" height={220} />
-          <SourceLine indicator={urbanShare} period={`${urbanShare.observations[0]!.period} to ${latest(urbanShare).period}`} />
-          <Link className="nds-link" to={explore('urban-share')}>Explore population figures</Link>
-        </section>
+      <section aria-labelledby="people">
+        <h2 id="people">People living in urban areas</h2>
+        <p>
+          {population.text} people live in Nigeria. The urban population grew by {growth.text} in {growth.period}.
+        </p>
+        <LineChart rows={urbanShare.observations} unit="percent" label="Share of people living in urban areas" height={220} />
+        <SourceLine indicator={urbanShare} period={`${urbanShare.observations[0]!.period} to ${latest(urbanShare).period}`} />
+        <Link className="nds-link" to={explore('urban-share')}>Explore population figures</Link>
+      </section>
 
-        <section aria-labelledby="finance">
-          <h2 id="finance">Cost of borrowing</h2>
-          <p className="h-figure">{lending.text}</p>
-          <p>Average yearly interest on bank loans. This is not a home loan rate.</p>
-          <SourceLine indicator={lending.indicator} period={lending.period} />
-          <Link className="nds-link" to="/finance">Compare home loan programmes</Link>
-        </section>
-      </div>
 
       <section aria-labelledby="more" className="h-onward">
-        <h2 id="more">Go further</h2>
+        <h2 id="more">Prices, data and finance</h2>
         <ul className="h-links">
-          <li><Link to="/market/prices">Property prices</Link><p>Asking prices of the properties listed on HMIP.</p></li>
+          <li><Link to="/market/prices">Compare advertised property prices</Link><p>Asking prices of the properties listed on HMIP.</p></li>
+          <li><Link to="/finance">Housing finance</Link><p>See what you can afford and compare home loans.</p></li>
           <li><Link to="/market/data-bank">Data bank</Link><p>Download these figures with their definitions.</p></li>
           <li><Link to="/resources">Research and publications</Link><p>Reports on housing and home finance.</p></li>
         </ul>

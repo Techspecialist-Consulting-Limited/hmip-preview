@@ -41,14 +41,10 @@ export function Layout() {
         device={compact ? 'mobile' : 'desktop'}
         mobileMenu="drill-down"
         lockup={
-          <a className="h-lockup" href="/">
-            <img src={identity.coatOfArms} width={66} height={56} alt="" />
-            <span>
-              <span className="h-lockup__name">{identity.platformName}</span>
-              <span className="h-lockup__operator">
-                {identity.operatorLogo ? <img src={identity.operatorLogo} alt={identity.operator} height={20} /> : identity.operator}
-              </span>
-            </span>
+          <a className="h-lockup" href="/" aria-label={`${identity.platformName}, by ${identity.operator}. Home`}>
+            {identity.coatOfArms && <img className="h-lockup__arms" src={identity.coatOfArms} width={44} height={37} alt="" />}
+            <img className="h-lockup__logo" src={identity.logo} width={Math.round(56 * identity.logoRatio)} height={56} alt="" />
+            <span className="h-lockup__name">{identity.platformName}</span>
           </a>
         }
         search={
@@ -66,7 +62,7 @@ export function Layout() {
       </main>
       <Footer
         data={{
-          organisation: { href: '/', logoSrc: identity.coatOfArms, name: identity.operator },
+          organisation: { href: '/', logoSrc: identity.coatOfArms || identity.operatorLogo, name: identity.operator },
           groups: [
             { heading: 'Property', links: [primaryNav[1]!, { label: 'List a property', href: '/sell' }, accountLink] },
             { heading: 'Information', links: [primaryNav[2]!, primaryNav[3]!, primaryNav[4]!, primaryNav[5]!] },

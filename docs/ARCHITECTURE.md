@@ -90,7 +90,14 @@ email) and resets the sample data. It is not linked from the platform and produc
 - **Review approach**: administrator-led (FRS 6.3, approach one) until a registry route is agreed.
 - **Affordability assumption**: repayments of up to one third of monthly income, applied to every loan. The source
   describes it as a general NHF limit.
-
+- **NHF deposit**: FMBN does not state one. The calculators use 10% and say so; NMRC or FMBN must confirm it.
+- **Branding**: `src/app/identity.ts` holds the logos. The HMIP logo is the Nigeria Housing Data Centre logo supplied by
+  the client (low resolution, 225 × 224 px; a vector file is needed). The NMRC logo is in the footer. The coat of arms
+  and the "official website" banner are switched off until NMRC confirms it may use them.
+- **Land registries**: none is listed in the directory because no registry site could be verified. NMRC should supply
+  verified addresses.
+- **Wording change**: the check "Administrative review completed" now reads "Property review completed", as the Phase 4
+  brief asked. Its meaning text still says the review is not confirmation from a land registry. The FRS wording differs.
 - **Minimum sample for prices**: HMIP uses 5 listings. NMRC may want a higher figure before real publication, and
   rules for duplicate and stale listings.
 - **Data publishing**: confirm reuse terms with NBS and the information ministry; agree who updates figures and how

@@ -20,7 +20,7 @@ export const PROPERTY_CHECKS: Record<PropertyCheck, { label: string; meaning: st
   },
   'under-review': { label: 'Under review', meaning: 'HMIP is examining the property information and documents.' },
   'review-completed': {
-    label: 'Administrative review completed',
+    label: 'Property review completed',
     meaning: 'HMIP has finished its checks. This is not confirmation from a land registry.',
   },
   'registry-confirmed': {

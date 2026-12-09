@@ -4,6 +4,7 @@ import { loanProgrammes } from '../data/loanProgrammes';
 import { formatNaira, formatNairaShort, parseAmount } from '../domain/format';
 import { monthlyRepayment } from '../domain/loans';
 import { MoneyInput } from './MoneyInput';
+import { Lines, loanLines } from './Lines';
 import { ProgrammeChoice } from './ProgrammeChoice';
 
 export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) {
@@ -53,14 +54,11 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
           <>
             <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
             <p className="h-answer__figure">{formatNaira(monthly)}</p>
-            <p>
-              You borrow {formatNaira(loan)} and repay {formatNaira(monthly * term * 12)} in total.{' '}
-              {formatNaira(monthly * term * 12 - loan)} of that is interest.
-            </p>
+            <Lines lines={[['Home price', formatNaira(homePrice)], ['Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term)]} />
           </>
         )}
       </div>
-      <p className="h-note">Legal, valuation and insurance fees are not included.</p>
+      <p className="h-note">This is an estimate, not a loan approval. Legal, valuation and insurance fees are not included.{programme.depositBasis === 'assumed' && ` ${programme.shortName} does not state a deposit, so HMIP uses ${programme.minDepositShare * 100}%.`}</p>
     </div>
   );
 }
