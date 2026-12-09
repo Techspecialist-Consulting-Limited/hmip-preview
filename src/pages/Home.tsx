@@ -15,6 +15,7 @@ import { Icon } from '../ui/icons';
 import { Photo } from '../ui/Photo';
 import { PropertyGrid } from '../ui/PropertyCard';
 import { PropertySearch } from '../ui/PropertySearch';
+import { Partners } from '../ui/Partners';
 import { StatStrip } from '../ui/StatStrip';
 
 const SERVICES = [
@@ -213,6 +214,8 @@ export function Home() {
           </Reveal>
         </div>
       </section>
+
+      <Partners />
 
       <section className="h-sell" aria-labelledby="sell-title">
         <Reveal className="nds-container h-sell__inner">
