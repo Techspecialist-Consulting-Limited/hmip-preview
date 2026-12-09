@@ -79,6 +79,20 @@ approves, publishes, suspends and removes properties, closes reports, shows pass
 email) and resets the sample data. It is not linked from the platform and production builds leave it out, so
 `npm run preview` cannot complete the review steps.
 
+## Data bank and datasets
+
+- Two shapes of data share one catalogue (`services/dataService.ts`). Indicators (`domain/indicators.ts`) are
+  area-by-year series. Record datasets (`domain/tables.ts`) are place, period, optional group and measures, and keep the
+  status of each cell (reported, none, not available).
+- `ui/TableExplorer.tsx` shows any record dataset: measure, group and year choices, place selection, chart or table,
+  compare places or change over time, key figures, findings, source notes and downloads. Choices are in the address.
+  Findings and downloads read the same rows as the chart and table.
+- `pages/ResearchReport.tsx` builds a report from a dataset (`data/reports.ts`). Add a report by adding an entry.
+- Replace illustrative data with approved data by adding a `TableDataset` to `data/market` and removing it from
+  `data/dev/illustrative.ts`. Nothing in the interface changes.
+- Not built from the legacy platform: its 46 datasets, Power BI reports and Housing Pulse. They need NMRC to supply or
+  authorise the data. The data bank search, filters, sorting, comparison and downloads exist for them to use.
+
 ## Decisions for NMRC
 
 - **Buyer verification** (FRS 3.3, 7.1): no policy is agreed, so it blocks nothing. The desk can record it.

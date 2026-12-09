@@ -24,6 +24,7 @@ import { NotFound } from '../pages/NotFound';
 import { Recover } from '../pages/Recover';
 import { Register } from '../pages/Register';
 import { Resources } from '../pages/Resources';
+import { ResearchReport } from '../pages/ResearchReport';
 import { Sell } from '../pages/Sell';
 import { SignIn } from '../pages/SignIn';
 import { Layout } from './Layout';
@@ -55,6 +56,7 @@ export function App() {
         <Route path="calculators" element={<OldCalculators />} />
         <Route path="directory" element={<Directory />} />
         <Route path="resources" element={<Resources />} />
+        <Route path="resources/reports/:id" element={<ResearchReport />} />
         <Route path="resources/:slug" element={<Guide />} />
         <Route path="about" element={<About />} />
         <Route path="sell" element={<Sell />} />

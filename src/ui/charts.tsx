@@ -132,3 +132,78 @@ export function Proportion({ parts, label }: { parts: { label: string; value: nu
     </div>
   );
 }
+
+const PALETTE = ['#008751', '#2a78d6', '#c2571a', '#7a4fb0', '#0b7a8a', '#9a6b00'];
+export const seriesColour = (i: number) => PALETTE[i % PALETTE.length]!;
+
+export interface SeriesLine {
+  name: string;
+  points: { period: string; value: number }[];
+}
+
+/** Several places over the same periods. Values are printed at the line ends; a table lists the rest. */
+export function SeriesChart({ series, periods, format, axis, label, height = 300 }: {
+  series: SeriesLine[];
+  periods: string[];
+  format: (v: number) => string;
+  axis: (v: number) => string;
+  label: string;
+  height?: number;
+}) {
+  const [ref, width] = useElementWidth(640);
+  const [at, setAt] = useState<string>();
+  const all = series.flatMap((s) => s.points.map((p) => p.value));
+  if (!all.length) return null;
+  const top = ticks(Math.max(...all), 'homes').at(-1)!;
+  const marks = ticks(Math.max(...all), 'homes');
+  const pad = { left: 52, right: width < 460 ? 56 : 76, top: 12, bottom: 28 };
+  const x = (i: number) => pad.left + (i / Math.max(1, periods.length - 1)) * (width - pad.left - pad.right);
+  const y = (v: number) => height - pad.bottom - (v / top) * (height - pad.top - pad.bottom);
+  const ends = series
+    .map((s, i) => ({ s, i, last: s.points.at(-1)!, y: y(s.points.at(-1)!.value) }))
+    .sort((a, b) => a.y - b.y);
+  ends.forEach((e, k) => {
+    if (k && e.y - ends[k - 1]!.y < 14) e.y = ends[k - 1]!.y + 14;
+  });
+  const hovered = at ? series.flatMap((s, i) => s.points.filter((p) => p.period === at).map((p) => ({ name: s.name, i, ...p }))) : [];
+  const nearest = (clientX: number, box: DOMRect) =>
+    periods.reduce((best, p, i) => (Math.abs(x(i) - (clientX - box.left)) < Math.abs(x(periods.indexOf(best)) - (clientX - box.left)) ? p : best), periods[0]!);
+
+  return (
+    <figure className="h-chart" ref={ref}>
+      <ul className="h-legend">
+        {series.map((s, i) => <li key={s.name}><span style={{ background: seriesColour(i) }} />{s.name}</li>)}
+      </ul>
+      <svg
+        width={width}
+        height={height}
+        role="img"
+        aria-label={`${label}, ${periods[0]} to ${periods.at(-1)}. The table view lists every value.`}
+        onPointerMove={(e) => setAt(nearest(e.clientX, e.currentTarget.getBoundingClientRect()))}
+        onPointerLeave={() => setAt(undefined)}
+      >
+        {marks.map((m) => (
+          <g key={m}>
+            <line className="h-chart__grid" x1={pad.left} x2={width - pad.right} y1={y(m)} y2={y(m)} />
+            <text x={pad.left - 8} y={y(m)} dy="0.32em" textAnchor="end">{axis(m)}</text>
+          </g>
+        ))}
+        {periods.map((p, i) => (width > 520 || i === 0 || i === periods.length - 1 || i === Math.floor((periods.length - 1) / 2)) && (
+          <text key={p} x={x(i)} y={height - 8} textAnchor={i === 0 ? 'start' : i === periods.length - 1 ? 'end' : 'middle'}>{p}</text>
+        ))}
+        {at && <line className="h-chart__cursor" x1={x(periods.indexOf(at))} x2={x(periods.indexOf(at))} y1={pad.top} y2={height - pad.bottom} />}
+        {series.map((s, i) => (
+          <path key={s.name} fill="none" stroke={seriesColour(i)} strokeWidth="2" d={s.points.map((p, k) => `${k ? 'L' : 'M'}${x(periods.indexOf(p.period))},${y(p.value)}`).join('')} />
+        ))}
+        {ends.map(({ s, i, last, y: ly }) => (
+          <g key={s.name}>
+            <circle cx={x(periods.indexOf(last.period))} cy={y(last.value)} r="4" fill={seriesColour(i)} />
+            <text className="h-chart__value" x={x(periods.indexOf(last.period)) + 8} y={ly} dy="0.32em">{axis(last.value)}</text>
+          </g>
+        ))}
+        {hovered.map((h) => <circle key={h.name} cx={x(periods.indexOf(h.period))} cy={y(h.value)} r="5" fill={seriesColour(h.i)} stroke="#fff" strokeWidth="2" />)}
+      </svg>
+      <p className="h-chart__readout" aria-hidden="true">{hovered.length ? `${at}: ${hovered.map((h) => `${h.name} ${format(h.value)}`).join(', ')}` : ' '}</p>
+    </figure>
+  );
+}

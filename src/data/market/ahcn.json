@@ -1,0 +1,522 @@
+{
+  "original": {
+    "file": "AHCN_2024_WORLD_HABITAT_DAY_WORLD_PRESS_CONFERENCE_Data_20241105_1_tpyz9t.xlsx",
+    "sheets": [
+      "Activities of State Housing Cor",
+      "Sheet1"
+    ],
+    "detailTitle": "Activities of State Housing Corporations"
+  },
+  "states": [
+    {
+      "state": "Abia",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Adamawa",
+      "completed": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Akwa Ibom",
+      "completed": {
+        "status": "reported",
+        "value": 150,
+        "original": "150 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 200,
+        "original": "200 units"
+      },
+      "note": "200 units completed while 300 units are under construction for the civil servant housing estate by the Ministry of Housing",
+      "detail": {}
+    },
+    {
+      "state": "Anambra",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Government building",
+      "detail": {}
+    },
+    {
+      "state": "Bauchi",
+      "completed": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "Corporation merge with Ministry",
+      "detail": {}
+    },
+    {
+      "state": "Bayelsa",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Ministry also constructing and no new project",
+      "detail": {
+        "underConstruction": "None but plan to commence 1,000 unit next year"
+      }
+    },
+    {
+      "state": "Benue",
+      "completed": {
+        "status": "reported",
+        "value": 16,
+        "original": "16 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 14,
+        "original": "14 units"
+      },
+      "note": "14 units were completed under JV",
+      "detail": {}
+    },
+    {
+      "state": "Borno",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Ministry has developed 15,170 units between 2021 and last year with 4,100 units funded by Family homes, 6,170 units funded by FG and 4,900 units by the state govt.",
+      "detail": {}
+    },
+    {
+      "state": "Cross River",
+      "completed": {
+        "status": "reported",
+        "value": 60,
+        "original": "60 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 482,
+        "original": "482 units"
+      },
+      "note": "Ministry is also developing about 200 units which is ongoing. The FHFL to commence 70 units social housing units",
+      "detail": {
+        "underConstruction": "482 units funded by FMBN ongoing at different stages of completion"
+      }
+    },
+    {
+      "state": "Delta",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Ebonyi",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Edo",
+      "completed": {
+        "status": "reported",
+        "value": 95,
+        "original": "95 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 52,
+        "original": "52 units"
+      },
+      "note": "Total of 500 units initiated under JV while 48 units are under construction",
+      "detail": {
+        "underConstruction": "52 units ongoing"
+      }
+    },
+    {
+      "state": "Ekiti",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Only embarked on 26 units construction of lock-up shop and to begin 50 units of housing before the end of the year",
+      "detail": {}
+    },
+    {
+      "state": "Enugu",
+      "completed": {
+        "status": "reported",
+        "value": 108,
+        "original": "108 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 50,
+        "original": "50 units"
+      },
+      "note": "7,500 units ongoing Development in collaboration with FMBN and FHFL with 21 units under construction",
+      "detail": {}
+    },
+    {
+      "state": "Gombe",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "The state housing agency is being redundant while the Ministry developed and completed 500 units this year while another 300 units will commence early next year",
+      "detail": {}
+    },
+    {
+      "state": "Imo",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Jigawa",
+      "completed": {
+        "status": "reported",
+        "value": 500,
+        "original": "500 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 500,
+        "original": "500 units"
+      },
+      "detail": {}
+    },
+    {
+      "state": "Kaduna",
+      "completed": {
+        "status": "reported",
+        "value": 50,
+        "original": "50 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 166,
+        "original": "166 units"
+      },
+      "note": "Ministry also constructing and currently developing 634 units",
+      "detail": {}
+    },
+    {
+      "state": "Kano",
+      "completed": {
+        "status": "reported",
+        "value": 5,
+        "original": "5 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 1000,
+        "original": "1000 units"
+      },
+      "note": "Embarking on JV for 300 units which will start soonest. Ministry also constructing and no new project",
+      "detail": {
+        "underConstruction": "Attempting to complete over 1,000 units abandoned by previous administrations"
+      }
+    },
+    {
+      "state": "Katsina",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "The Ministry is currently developing 250 units",
+      "detail": {}
+    },
+    {
+      "state": "Kebbi",
+      "completed": {
+        "status": "reported",
+        "value": 380,
+        "original": "380 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 120,
+        "original": "120 units"
+      },
+      "note": "200 units funded and completed by FMBN while another JV project completed 500 units with 186 units under construction",
+      "detail": {}
+    },
+    {
+      "state": "Kogi",
+      "completed": {
+        "status": "reported",
+        "value": 100,
+        "original": "100 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 43,
+        "original": "43 units"
+      },
+      "note": "Ministry of Works also building and completed 200 units while a JV with a developer completed 11 units",
+      "detail": {}
+    },
+    {
+      "state": "Kwara",
+      "completed": {
+        "status": "reported",
+        "value": 149,
+        "original": "149 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 351,
+        "original": "351 units"
+      },
+      "detail": {}
+    },
+    {
+      "state": "Lagos",
+      "completed": {
+        "status": "reported",
+        "value": 661,
+        "original": "661 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 1595,
+        "original": "1595 units"
+      },
+      "note": "Ministry also building. 972 units developed by other govt agency and procured through LSDPC.",
+      "detail": {
+        "completed": "None by LSDPC",
+        "underConstruction": "661 units completed out of the 2,256 units through 26 partners under LSDPC/joint venture while 1,595 units are ongoing"
+      }
+    },
+    {
+      "state": "Nasarawa",
+      "completed": {
+        "status": "not-available",
+        "original": "Not Available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not Available"
+      },
+      "note": "Merged with ministry",
+      "detail": {}
+    },
+    {
+      "state": "Niger",
+      "completed": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Ogun",
+      "completed": {
+        "status": "reported",
+        "value": 137,
+        "original": "137 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 98,
+        "original": "98 units"
+      },
+      "note": "Ministry and other agency constructing with 698 completed and 204 under construction",
+      "detail": {
+        "completed": "43 units completed by OPIC while Ogun Housing completed 94 units",
+        "underConstruction": "42 units under construction by OPIC while that of Ogun Housing is 56 units"
+      }
+    },
+    {
+      "state": "Ondo",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Osun",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "No new project",
+      "detail": {}
+    },
+    {
+      "state": "Oyo",
+      "completed": {
+        "status": "reported",
+        "value": 107,
+        "original": "107 units"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 150,
+        "original": "150 units"
+      },
+      "note": "New project of 2,000 units underway",
+      "detail": {}
+    },
+    {
+      "state": "Plateau",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Ministry also constructing",
+      "detail": {}
+    },
+    {
+      "state": "Rivers",
+      "completed": {
+        "status": "reported",
+        "value": 5,
+        "original": "5 units"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Ministry is developing and 10,000 units ongoing with another 3,000 units under JV with govt. while 100 units has been completed.",
+      "detail": {}
+    },
+    {
+      "state": "Sokoto",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "none",
+        "original": "None"
+      },
+      "note": "Ministry also constructing and no new project",
+      "detail": {}
+    },
+    {
+      "state": "Taraba",
+      "completed": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "Merged with ministry",
+      "detail": {}
+    },
+    {
+      "state": "Yobe",
+      "completed": {
+        "status": "none",
+        "original": "None"
+      },
+      "underConstruction": {
+        "status": "reported",
+        "value": 131,
+        "original": "131 units"
+      },
+      "note": "2,350 units initiated and funded by Family Homes in 2019 and 2,219 units completed till date",
+      "detail": {}
+    },
+    {
+      "state": "Zamfara",
+      "completed": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "underConstruction": {
+        "status": "not-available",
+        "original": "Not available"
+      },
+      "note": "Redundant",
+      "detail": {}
+    }
+  ]
+}

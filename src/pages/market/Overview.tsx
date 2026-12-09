@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { indicatorById } from '../../data/market/indicators';
 import { formatValue, latest } from '../../domain/indicators';
+import { ahcn } from '../../data/market/ahcn';
+import { ranked, resolve, rowsFor, summarise, formatMeasure } from '../../domain/tables';
 import { Bars, LineChart, Proportion } from '../../ui/charts';
 import { SourceLine } from '../../ui/data';
 import { usePageTitle } from '../../ui/hooks';
@@ -31,6 +33,12 @@ export function MarketOverview() {
     ['sanitation', 'Basic sanitation'],
   ] as const;
 
+  const tally = (key: string) => {
+    const rows = rowsFor(ahcn, resolve(ahcn, { measure: key }));
+    return { top: ranked(rows), sum: summarise(rows) };
+  };
+  const built = tally('completed');
+  const underway = tally('underConstruction');
   const gap = (id: string) => {
     const [u, r] = [figure(id, 'urban').value, figure(id, 'rural').value];
     return `${Math.abs(Math.round((u - r) * 10) / 10)} percentage points ${u >= r ? 'higher' : 'lower'} in urban than in rural areas.`;
@@ -104,6 +112,20 @@ export function MarketOverview() {
         <Link className="nds-link" to={explore('urban-share')}>Explore population figures</Link>
       </section>
 
+
+      <section aria-labelledby="building">
+        <h2 id="building">Homes built by state housing corporations</h2>
+        <p>
+          {built.sum.reported} states reported {built.sum.total.toLocaleString('en-NG')} homes completed in 2024 and{' '}
+          {underway.sum.total.toLocaleString('en-NG')} under construction. The figures cover state housing corporations only.
+        </p>
+        <Bars
+          label="Homes completed in 2024, five largest totals"
+          bars={built.top.slice(0, 5).map((r) => ({ label: r.place, value: r.cell.value!, text: formatMeasure(r.cell.value!, ahcn.measures[0]!) }))}
+        />
+        <p className="h-source">2024, Association of Housing Corporations of Nigeria</p>
+        <Link className="nds-link" to="/market/data-bank/housing-construction-by-state-2024">Explore housing construction by state</Link>
+      </section>
 
       <section aria-labelledby="more" className="h-onward">
         <h2 id="more">Prices, data and finance</h2>

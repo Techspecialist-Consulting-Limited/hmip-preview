@@ -20,6 +20,35 @@ account; no assumed registry integration.
 Where the FRS and the project brief differ: the FRS's mock-up includes admin portal screens (7, 11.4), the brief
 puts the admin portal out of scope. The brief is followed until the stakeholders say otherwise.
 
+## Current stage: private stakeholder presentation
+
+This is the first functional version of the future HMIP, built for a private, local presentation to NMRC. It is not a
+production implementation or a full migration of the legacy platform. It must show the proposed product experience,
+premium design, complete journeys, interactive data exploration, connected housing services and the value of the future
+HMIP. It must look and behave like the intended production platform.
+
+- The existing HMIP (https://hmip.nmrc.com.ng/) is a reference for capabilities, information categories and services.
+  Do not research, source, validate or migrate its 46 datasets.
+- The supplied AHCN 2024 workbook is the primary example of an actual dataset. Keep its original file and values.
+- Where actual data has not been supplied, use realistic, internally consistent illustrative data for areas such as
+  housing construction, sale prices, rents, building material costs, housing supply, mortgage finance, homeownership,
+  transactions, geographical comparisons and historical trends. Illustrative data stays in `src/data/dev/`, apart from
+  actual source datasets, and is never attributed to a government or other institution.
+- The Abuja Real Estate Market report shows good data communication only. Copy none of its data, findings, branding
+  or design.
+- No demonstration banners, placeholder or "coming soon" notices, developer commentary, Lorem Ipsum, empty charts or
+  meaningless numbers. Where illustrative figures could be mistaken for official statistics, add one concise,
+  contextual line next to them. Keep provenance in the data and docs. The illustrative nature is also explained in the
+  stakeholder briefing.
+- Every chart, filter, comparison, calculation, table and download shown must work.
+- Build reusable components and structured data models, so approved data can replace illustrative data without
+  redesign. Data, validation, business rules and integrations from stakeholders come after NMRC approves the direction;
+  they do not block this build.
+- Priorities, in order: premium design; meaningful presentation of information; functional, connected journeys;
+  interactive visualisations; simple, intentional wording; reusable, maintainable code; presentation readiness.
+- Users discover, explore, compare and download housing data inside HMIP. External links give attribution and
+  verification, not the main way to reach data HMIP may display.
+
 ## Product principles
 
 - Question requirements. Flag needless complexity, duplication, weak journeys and misleading data.
@@ -88,7 +117,7 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
 - A statistic shows its year, source and definition. State no cause or trend the source does not state.
 - Published figures live in `src/data/market/`. Asking prices from listings stay separate from them, name HMIP listings
   as their basis, and give no typical price below the minimum sample in `domain/prices.ts`.
-- The one allowed notice about sample data is the line on Property prices, shown only in builds that contain it.
+- The notice about sample data is one concise line beside the figures, shown only in builds that contain them (for example on Property prices and on illustrative datasets).
 - Invented data stays in `src/data/dev/`, with its pictures in `public/images/dev/`. `npm run build` leaves both out.
 - Never show a photograph of a real property as a picture of an invented listing.
 - Record an unresolved NMRC policy in `docs/ARCHITECTURE.md`; do not settle it silently in code.

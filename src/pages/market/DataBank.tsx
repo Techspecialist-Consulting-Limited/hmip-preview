@@ -1,21 +1,36 @@
 import { Button, Select, TextInput } from '@nigerian-design-system/react';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { datasetById, datasets, type Dataset } from '../../data/market/datasets';
+import { datasetById, type Dataset } from '../../data/market/datasets';
 import { indicatorById } from '../../data/market/indicators';
 import { areaById, areasOf, formatValue, observationCsv, yearsOf, type Indicator } from '../../domain/indicators';
+import { dataService, type CatalogueEntry } from '../../services/dataService';
 import { downloadCsv } from '../../ui/data';
-import { usePageTitle } from '../../ui/hooks';
+import { useAsync, usePageTitle } from '../../ui/hooks';
+import { REPORTS } from '../../data/reports';
+import { TableExplorer } from '../../ui/TableExplorer';
 import { NotFound } from '../NotFound';
 
 const members = (d: Dataset): Indicator[] => d.indicatorIds.map((id) => indicatorById(id)!);
+const PAGE = 8;
 
-function periods(d: Dataset): string {
+function periodOf(d: Dataset): string {
   const all = members(d).flatMap((i) => i.observations);
   if (!all.length) return '2023/24';
   const sorted = [...all].sort((a, b) => a.year - b.year);
   const [first, last] = [sorted[0]!.period, sorted[sorted.length - 1]!.period];
   return first === last ? first : `${first} to ${last}`;
 }
+
+type Sort = 'featured' | 'newest' | 'title' | 'period';
+const SORTS: [Sort, string][] = [['featured', 'Featured'], ['newest', 'Most recently published'], ['period', 'Latest reporting period'], ['title', 'Title, A to Z']];
+const weight = (d: CatalogueEntry) => (d.illustrative ? 2 : d.kind === 'table' ? 0 : 1);
+const sorters: Record<Sort, (a: CatalogueEntry, b: CatalogueEntry) => number> = {
+  featured: (a, b) => weight(a) - weight(b) || b.published.localeCompare(a.published) || a.title.localeCompare(b.title),
+  newest: (a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title),
+  period: (a, b) => b.lastYear - a.lastYear || a.title.localeCompare(b.title),
+  title: (a, b) => a.title.localeCompare(b.title),
+};
 
 export function DataBank() {
   usePageTitle('Data bank');
@@ -27,45 +42,100 @@ export function DataBank() {
     else next.delete(key);
     setParams(next, { replace: true });
   };
+  const [shown, setShown] = useState(PAGE);
+  useEffect(() => setShown(PAGE), [params.toString()]);
+  const loaded = useAsync(() => dataService.catalogue(), 'catalogue');
+  const all = loaded?.data ?? [];
+
   const words = get('q').toLowerCase().split(/\s+/).filter(Boolean);
-  const found = datasets.filter((d) => {
-    const text = [d.title, d.summary, d.category, d.source.organisation, ...members(d).flatMap((i) => [i.name, i.definition])].join(' ').toLowerCase();
-    return (!get('category') || d.category === get('category')) && (!get('source') || d.source.organisation === get('source')) && words.every((w) => text.includes(w));
-  });
-  const choices = (values: string[]) => [...new Set(values)].map((v) => <option key={v}>{v}</option>);
+  const year = Number(get('year')) || 0;
+  const found = all
+    .filter((d) => {
+      const text = [d.title, d.originalTitle, d.summary, d.category, d.organisation, d.coverage].join(' ').toLowerCase();
+      return (
+        (!get('category') || d.category === get('category')) &&
+        (!get('source') || d.organisation === get('source')) &&
+        (!get('coverage') || d.coverage === get('coverage')) &&
+        (!year || (d.firstYear <= year && year <= d.lastYear)) &&
+        words.every((w) => text.includes(w))
+      );
+    })
+    .sort(sorters[(SORTS.find(([k]) => k === get('sort'))?.[0] ?? 'featured') as Sort]);
+  const choices = (values: string[]) => [...new Set(values)].sort().map((v) => <option key={v}>{v}</option>);
+  const years = [...new Set(all.flatMap((d) => Array.from({ length: Math.min(d.lastYear - d.firstYear + 1, 40) }, (_, i) => d.firstYear + i)))].sort((a, b) => b - a);
+  const applied = [
+    get('q') && ['q', `“${get('q')}”`],
+    get('category') && ['category', get('category')],
+    get('source') && ['source', get('source')],
+    get('coverage') && ['coverage', get('coverage')],
+    year && ['year', `Covers ${year}`],
+  ].filter(Boolean) as [string, string][];
 
   return (
     <>
       <h1>Data bank</h1>
-      <p className="h-lead">Housing figures you can read and download.</p>
+      <p className="h-lead">Housing datasets you can read, compare and download.</p>
       <form className="h-controls" role="search" aria-label="Find a dataset" onSubmit={(e) => e.preventDefault()}>
-        <TextInput id="q" name="q" type="search" label="Search" value={get('q')} onChange={(e) => set('q', e.target.value)} />
+        <TextInput id="q" name="q" type="search" label="Search datasets" value={get('q')} onChange={(e) => set('q', e.target.value)} />
         <Select id="category" name="category" label="Subject" value={get('category')} onChange={(e) => set('category', e.target.value)}>
           <option value="">All subjects</option>
-          {choices(datasets.map((d) => d.category))}
+          {choices(all.map((d) => d.category))}
         </Select>
         <Select id="source" name="source" label="Publisher" value={get('source')} onChange={(e) => set('source', e.target.value)}>
           <option value="">All publishers</option>
-          {choices(datasets.map((d) => d.source.organisation))}
+          {choices(all.map((d) => d.organisation))}
+        </Select>
+        <Select id="coverage" name="coverage" label="Area covered" value={get('coverage')} onChange={(e) => set('coverage', e.target.value)}>
+          <option value="">All areas</option>
+          {choices(all.map((d) => d.coverage))}
+        </Select>
+        <Select id="year" name="year" label="Year covered" value={get('year')} onChange={(e) => set('year', e.target.value)}>
+          <option value="">Any year</option>
+          {years.map((y) => <option key={y}>{y}</option>)}
         </Select>
       </form>
-      <p role="status">{found.length} {found.length === 1 ? 'dataset' : 'datasets'}</p>
-      {found.length ? (
-        <ul className="h-datasets">
-          {found.map((d) => (
-            <li key={d.id}>
-              <h2><Link to={`/market/data-bank/${d.id}`}>{d.title}</Link></h2>
-              <p>{d.summary}</p>
-              <p className="h-source">{d.source.organisation}, {periods(d)}. {d.access ? 'Held by the publisher.' : 'CSV download.'}</p>
+      <div className="h-results-bar">
+        <p role="status">{loaded && `${found.length} ${found.length === 1 ? 'dataset' : 'datasets'}`}</p>
+        <Select id="sort" name="sort" label="Sort by" value={get('sort') || 'featured'} onChange={(e) => set('sort', e.target.value)}>
+          {SORTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+        </Select>
+      </div>
+      {applied.length > 0 && (
+        <ul className="h-applied" aria-label="Applied filters">
+          {applied.map(([key, label]) => (
+            <li key={key}>
+              <Button variant="outline" size="sm" aria-label={`Remove filter: ${label}`} onClick={() => set(key, '')}>{label}<span aria-hidden="true"> ×</span></Button>
             </li>
           ))}
+          <li><Button variant="tertiary" size="sm" onClick={() => setParams({}, { replace: true })}>Clear all</Button></li>
         </ul>
+      )}
+      {loaded && (found.length ? (
+        <>
+          <ul className="h-datasets">
+            {found.slice(0, shown).map((d) => (
+              <li key={d.id}>
+                <h2><Link to={`/market/data-bank/${d.id}`}>{d.title}</Link></h2>
+                <p>{d.summary}</p>
+                <p className="h-source">
+                  {d.organisation}, {d.period}. {d.coverage}. {d.formats.length ? `Download: ${d.formats.join(', ')}.` : 'Held by the publisher.'}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {found.length > shown && (
+            <div className="h-more">
+              <p role="status">Showing {shown} of {found.length} datasets</p>
+              <Button variant="outline" onClick={() => setShown(shown + PAGE)}>Show more datasets</Button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="h-empty">
-          <p>No dataset matches. Try another word or subject.</p>
-          <Button variant="outline" onClick={() => setParams({}, { replace: true })}>Clear search</Button>
+          <p>No dataset matches. Try another word or remove a filter.</p>
+          <Button variant="outline" onClick={() => setParams({}, { replace: true })}>Clear all filters</Button>
         </div>
-      )}
+      ))}
       <p>
         Looking for reports? <Link className="nds-link" to="/resources">Research and publications</Link>
       </p>
@@ -73,12 +143,60 @@ export function DataBank() {
   );
 }
 
+function TableDatasetDetail({ id }: { id: string }) {
+  const found = useAsync(() => dataService.table(id), `table-${id}`);
+  const catalogue = useAsync(() => dataService.catalogue(), 'catalogue');
+  const d = found?.data;
+  usePageTitle(d?.title);
+  if (!found) return null;
+  if (!d) return <NotFound />;
+  const { source } = d;
+  const entries = catalogue?.data ?? [];
+  const related = d.related.datasets.flatMap((rid) => entries.find((e) => e.id === rid) ?? []);
+  const reports = d.related.reports.flatMap((rid) => REPORTS.filter((r) => r.id === rid));
+
+  return (
+    <article className="h-dataset">
+      <p><Link className="nds-link" to="/market/data-bank">All datasets</Link></p>
+      <h1>{d.title}</h1>
+      <p className="h-lead">{d.description}</p>
+      {d.illustrative && <p className="h-note">Illustrative figures for demonstration. They are not official statistics.</p>}
+      <dl className="h-facts h-facts--meta">
+        <div><dt>Publisher</dt><dd>{source.organisation}</dd></div>
+        {d.originalTitle && <div><dt>Original title</dt><dd>{d.originalTitle}</dd></div>}
+        <div><dt>Reporting period</dt><dd>{d.periods.length > 1 ? `${d.periods[0]} to ${d.periods.at(-1)}` : d.periods[0]}</dd></div>
+        <div><dt>Area covered</dt><dd>{d.coverage}</dd></div>
+        <div><dt>Published</dt><dd>{source.published}{source.publishedNote ? `. ${source.publishedNote}` : ''}</dd></div>
+        <div><dt>Licence</dt><dd>{source.licence}</dd></div>
+      </dl>
+
+      <TableExplorer dataset={d} />
+
+      <section aria-labelledby="about">
+        <h2 id="about">About these figures</h2>
+        <h3>How they were prepared</h3>
+        <ul>{d.methodology.map((t) => <li key={t}>{t}</li>)}</ul>
+        <h3>What they cannot show</h3>
+        <ul>{d.limitations.map((t) => <li key={t}>{t}</li>)}</ul>
+      </section>
+
+      {(related.length > 0 || reports.length > 0) && (
+        <section aria-labelledby="related">
+          <h2 id="related">Related data and research</h2>
+          <ul className="h-links">
+            {reports.map((r) => <li key={r.id}><Link to={`/resources/reports/${r.id}`}>{r.title}</Link><p>{r.summary}</p></li>)}
+            {related.map((r) => <li key={r.id}><Link to={`/market/data-bank/${r.id}`}>{r.title}</Link><p>{r.summary}</p></li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}
+
 const PREVIEW = 8;
 
-export function DatasetDetail() {
-  const dataset = datasetById(useParams().id ?? '');
-  usePageTitle(dataset?.title ?? 'Dataset not found');
-  if (!dataset) return <NotFound />;
+function IndicatorDetail({ dataset }: { dataset: Dataset }) {
+  usePageTitle(dataset.title);
   const included = members(dataset);
   const series = included.map((indicator) => ({ indicator, rows: indicator.observations }));
   const total = series.reduce((n, s) => n + s.rows.length, 0);
@@ -105,7 +223,7 @@ export function DatasetDetail() {
         <div><dt>Publisher</dt><dd>{source.organisation}</dd></div>
         <div><dt>Publication</dt><dd><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></dd></div>
         <div><dt>Type of figure</dt><dd>{source.kind}</dd></div>
-        <div><dt>Years covered</dt><dd>{periods(dataset)}</dd></div>
+        <div><dt>Years covered</dt><dd>{periodOf(dataset)}</dd></div>
         {included.length > 0 && (
           <div><dt>Areas covered</dt><dd>{[...new Set(included.flatMap((i) => areasOf(i).map((a) => a.level)))].join(', ')}</dd></div>
         )}
@@ -154,4 +272,11 @@ export function DatasetDetail() {
       )}
     </article>
   );
+}
+
+export function DatasetDetail() {
+  const id = useParams().id ?? '';
+  const dataset = datasetById(id);
+  if (dataset) return <IndicatorDetail dataset={dataset} />;
+  return <TableDatasetDetail id={id} />;
 }

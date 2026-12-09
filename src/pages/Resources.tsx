@@ -1,4 +1,5 @@
 import { guides } from '../data/guides';
+import { REPORTS } from '../data/reports';
 import { publications } from '../data/publications';
 import { usePageTitle } from '../ui/hooks';
 
@@ -8,6 +9,17 @@ export function Resources() {
     <div className="h-page nds-container">
       <h1>Resources</h1>
       <p className="h-lead">Guides for buyers and publications on housing in Nigeria.</p>
+      <section aria-labelledby="reports-title">
+        <h2 id="reports-title">HMIP research</h2>
+        <ul className="h-links">
+          {REPORTS.map((r) => (
+            <li key={r.id}>
+              <a href={`/resources/reports/${r.id}`}>{r.title}</a>
+              <p>{r.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="h-split h-split--top">
         <section aria-labelledby="guides-title">
           <h2 id="guides-title">Guides</h2>

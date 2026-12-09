@@ -16,6 +16,31 @@ The calculators assume a third of monthly income goes to repayments. The earlier
 general NHF affordability limit. It is a calculator assumption, shown as one on screen, and the app applies it to MREIF
 too. Results are estimates, not loan approvals.
 
+## Housing construction by state, 2024 (actual dataset)
+
+- Source: the supplied workbook `AHCN_2024_WORLD_HABITAT_DAY_WORLD_PRESS_CONFERENCE_Data_20241105_1_tpyz9t.xlsx`, kept
+  unchanged at `public/files/ahcn-2024-state-housing-corporations.xlsx`. Its two sheets are the summary of 36 states and
+  the detailed sheet with comments.
+- `node scripts/import-ahcn.mjs` reads the workbook and writes `src/data/market/ahcn.json`. `src/data/market/ahcn.ts`
+  builds the dataset the pages use. Nothing is typed in by hand.
+- Transformation rules: a cell becomes a number only when it is a plain "N units" figure. "None" stays "none"
+  (shown as "None reported") and "Not available" stays "not-available". Neither is turned into zero, counted in totals
+  or ranked. The meaning of "None" (no homes, or no report) is not confirmed by the source.
+- Verified at import and in `src/domain/tables.test.ts`: completed 2,523 across 15 states (15 none, 6 not available);
+  under construction 4,952 across 15 states (12 none, 9 not available).
+- The detailed sheet's comments are kept word for word as source notes and are never added to totals. Where it says more
+  than the summary figure (Lagos, Ogun, Kano, Cross River, Edo, Bayelsa), the wording is kept as detail.
+- The Federal Capital Territory is not in the workbook and no value is given for it.
+- The organisation is named "Association of Housing Corporations of Nigeria (AHCN)". The workbook uses only "AHCN":
+  confirm the full name. The date 5 November 2024 comes from the file name.
+
+## Illustrative datasets
+
+`src/data/dev/illustrative.ts` holds invented, internally consistent datasets for sale prices, rents, building materials,
+new homes by zone, home loans by lender type and property transfers. They appear only in `npm run dev` and
+`npm run build:sample`, are published by "Illustrative figures", never by an institution, and carry one line saying
+they are not official statistics. They are replaced by approved data later without changing the interface.
+
 ## Directory
 
 Every organisation in `src/data/organisations.ts` has an official website that responded when checked on 9 December
