@@ -144,8 +144,8 @@ export function Homes() {
           <option value="">All states</option>
           {unique(facets?.data.places.map((p) => p.state) ?? []).map((s) => <option key={s}>{s}</option>)}
         </Select>
-        {money('minPrice', get('transaction') === 'For rent' ? 'Lowest yearly rent' : 'Lowest price')}
-        {money('maxPrice', get('transaction') === 'For rent' ? 'Highest yearly rent' : 'Highest price')}
+        {money('minPrice', get('transaction') === 'For rent' ? 'Minimum rent a year' : 'Minimum price')}
+        {money('maxPrice', get('transaction') === 'For rent' ? 'Maximum rent a year' : 'Maximum price')}
         {showMore && (
           <>
             {placeSelect('city', 'City')}

@@ -64,7 +64,7 @@ const fromSurvey = (reference: string, values: number[], meta: Omit<Meta, 'notes
 export const indicators: Indicator[] = [
   {
     id: 'deficit',
-    name: 'Estimated housing deficit',
+    name: 'Estimated number of additional homes needed',
     category: 'Housing need',
     unit: 'homes',
     definition: 'The number of homes Nigeria needs but does not have. This estimate is based on how many people share each room.',
@@ -75,14 +75,14 @@ export const indicators: Indicator[] = [
   },
   fromSurvey('Appendix Table 3.1', [70.4, 82.1, 84.7, 88.2, 68.9, 52.0, 47.4, 49.1, 80.1], {
     id: 'own',
-    name: 'Households that own their home',
+    name: 'Households that own their homes',
     category: 'Home ownership',
     definition: 'Share of households that own the home they live in.',
     notes: 'The survey records ownership as the household reports it. It does not check title documents.',
   }),
   fromSurvey('Appendix Table 3.1', [18.4, 13.0, 9.3, 3.1, 24.1, 24.3, 38.3, 40.2, 8.5], {
     id: 'rent',
-    name: 'Households that rent their home',
+    name: 'Households that rent their homes',
     category: 'Home ownership',
     definition: 'Share of households that pay rent for the home they live in.',
   }),
@@ -101,7 +101,7 @@ export const indicators: Indicator[] = [
   }),
   fromWorldBank('EG.ELC.ACCS.ZS', {
     id: 'electricity',
-    name: 'People with electricity',
+    name: 'People with access to electricity',
     category: 'Living conditions',
     unit: 'percent',
     definition: 'Share of the population with access to electricity.',
@@ -125,7 +125,7 @@ export const indicators: Indicator[] = [
   }),
   fromWorldBank('EN.POP.SLUM.UR.ZS', {
     id: 'slums',
-    name: 'Urban residents living in slums',
+    name: 'City and town residents living in slums',
     category: 'Living conditions',
     unit: 'percent',
     definition: 'Share of urban residents whose home lacks at least one of: clean water, a proper toilet, enough space, a durable structure or secure tenure.',
@@ -141,26 +141,26 @@ export const indicators: Indicator[] = [
   }),
   fromWorldBank('SP.URB.TOTL', {
     id: 'urban-population',
-    name: 'People living in urban areas',
+    name: 'People living in towns and cities',
     category: 'Population',
     unit: 'people',
-    definition: 'Number of people living in areas classed as urban.',
+    definition: 'Number of people living in areas classed as urban, meaning towns and cities.',
     notes: 'Countries define "urban" differently. The World Bank bases this on United Nations estimates.',
   }),
   fromWorldBank('SP.URB.TOTL.IN.ZS', {
     id: 'urban-share',
-    name: 'Share of people living in urban areas',
+    name: 'Share of people living in towns and cities',
     category: 'Population',
     unit: 'percent',
-    definition: 'People in urban areas as a share of the whole population.',
+    definition: 'People living in areas classed as urban, meaning towns and cities, as a share of the whole population.',
     notes: 'Countries define "urban" differently. The World Bank bases this on United Nations estimates.',
   }),
   fromWorldBank('SP.URB.GROW', {
     id: 'urban-growth',
-    name: 'Yearly growth of the urban population',
+    name: 'Yearly growth of the town and city population',
     category: 'Population',
     unit: 'percent a year',
-    definition: 'How much the number of people in urban areas rose in one year.',
+    definition: 'How much the number of people in towns and cities rose in one year.',
     notes: 'The rise includes births, people moving from rural areas and places newly classed as urban.',
   }),
   fromWorldBank('FR.INR.LEND', {

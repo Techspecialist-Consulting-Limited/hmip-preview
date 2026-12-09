@@ -93,6 +93,26 @@ explanation instead. The wording of the property checks in `src/domain/listing.t
   unfinished.
 - Follow the Nigerian Design System and keep HMIP distinct within it.
 
+## Plain wording
+
+Wording is part of the design. Review every word before it ships, not only grammar.
+
+- Before adding any text ask: What exactly does it mean? Why does the person need it? Would someone with no housing or finance knowledge understand it at once? Does it help them decide or act? Is this the right place for it? Is it already said elsewhere? Can it be simpler? Is it needed at all? If it has no purpose, remove it.
+- Use plain, natural, professional English. No awkward AI phrasing, bureaucratic language, unexplained abbreviations, vague statistical labels, generic marketing, repeated information, implementation terms or unsupported conclusions.
+- Do not swap one complicated expression for another. Sophistication comes from design, function and intelligence, not language.
+- Say "towns and cities" for urban areas. Explain abbreviations at first use, or use the full name (National Housing Fund (NHF) mortgage).
+- Name a statistic by what it counts: "Estimated number of additional homes needed", "Households that own their homes", "People with access to electricity". Keep the year, the source and the definition. A deficit is an estimate, not a count of homeless people. Ownership counts households. Electricity access is not a constant supply.
+- One safety message, once: "Listing approval does not guarantee property ownership. Always carry out independent ownership checks before paying."
+- The same thing has the same name everywhere: Housing data, Home loans, Data Bank, Find a property, List a property.
+- When any page is touched, check it for the same problems.
+
+## Navigation
+
+- A sticky header (`src/app/SiteHeader.tsx`, items in `src/app/routes.ts`): logo left, primary navigation centre, Sign in and List a property right. Find a property; Housing data, Home loans and Resources are dropdowns of existing routes. No mega menus, images or descriptions.
+- The header is fixed and its page space is reserved, so it can become compact on scroll without moving content. Anchor targets clear it (`scroll-padding-top`).
+- Dropdowns open by hover (mouse only, with a short delay), click, touch and keyboard (Enter, arrows, Home, End, Escape), and close on outside click and Escape. Mobile: a menu button, grouped expandable sections, account actions always at the bottom.
+- Add a page to the navigation only when it works. Keep labels the same as the page headings they lead to.
+
 ## Motion design
 
 Motion makes HMIP feel responsive and finished. It is purposeful, restrained and never required to read or act.

@@ -9,7 +9,7 @@ export function Resources() {
     <div className="h-page nds-container">
       <h1>Resources</h1>
       <p className="h-lead">Guides for buyers and publications on housing in Nigeria.</p>
-      <section aria-labelledby="reports-title">
+      <section id="reports" aria-labelledby="reports-title">
         <h2 id="reports-title">HMIP research</h2>
         <ul className="h-links">
           {REPORTS.map((r) => (
@@ -21,7 +21,7 @@ export function Resources() {
         </ul>
       </section>
       <div className="h-split h-split--top">
-        <section aria-labelledby="guides-title">
+        <section id="guides" aria-labelledby="guides-title">
           <h2 id="guides-title">Guides</h2>
           <ul className="h-links">
             {guides.map((g) => (
@@ -32,7 +32,7 @@ export function Resources() {
             ))}
           </ul>
         </section>
-        <section aria-labelledby="research-title">
+        <section id="publications" aria-labelledby="research-title">
           <h2 id="research-title">Research and publications</h2>
           <ul className="h-links">
             {publications.map((p) => (

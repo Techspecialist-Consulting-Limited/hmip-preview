@@ -97,6 +97,7 @@ email) and resets the sample data. It is not linked from the platform and produc
 
 - **Colour**: `--h-warm` (#f6f3ec, a warm neutral for report and card surfaces) is not an NDS token. All other colours use NDS tokens (`--h-forest` is brand-900, `--h-sage` mixes brand-50 with the canvas).
 - **Buttons**: `.h-btn` (solid, ghost, light) is used for links styled as buttons on photographs and green bands, where the NDS button lacks the contrast. Forms use the NDS button.
+- **Header**: a custom sticky header (`SiteHeader.tsx`) replaces the NDS `Header`, for dropdowns, a scroll-aware compact state, and a grouped mobile menu. It keeps NDS tokens, focus styles and keyboard behaviour (disclosure pattern with `aria-expanded`).
 - **Footer**: a custom forest-green footer replaces the NDS `Footer` so it can carry the HMIP and NMRC logos and service links. Colours are NDS brand tokens.
 - **Hero**: a dark green gradient over the hero photograph keeps white text at AA contrast. The photograph is a real photograph with credit.
 - **Page heading band**: inner pages show their title and introduction on a full-width sage band (`.h-page > h1:first-child`).

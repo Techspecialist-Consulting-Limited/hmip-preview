@@ -15,7 +15,7 @@ export interface Area {
 
 export const AREAS: Area[] = [
   { id: 'NG', name: 'Nigeria', level: 'National' },
-  { id: 'urban', name: 'Urban areas', level: 'Urban and rural' },
+  { id: 'urban', name: 'Towns and cities', level: 'Urban and rural' },
   { id: 'rural', name: 'Rural areas', level: 'Urban and rural' },
   { id: 'NG-Z-NC', name: 'North Central', level: 'Zone' },
   { id: 'NG-Z-NE', name: 'North East', level: 'Zone' },

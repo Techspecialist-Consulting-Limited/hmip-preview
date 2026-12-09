@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { loanProgrammes } from '../data/loanProgrammes';
 import { formatNaira, formatNairaShort, parseAmount } from '../domain/format';
 import { HOMES } from '../domain/listing';
-import { affordability } from '../domain/loans';
+import { affordability, repaymentTotals } from '../domain/loans';
 import { listingService } from '../services/listingService';
 import { useAsync } from './hooks';
 import { MoneyInput } from './MoneyInput';
-import { Lines, loanLines } from './Lines';
+import { Lines } from './Lines';
 import { ProgrammeChoice } from './ProgrammeChoice';
 
 /** Borrowing capacity from income; affordability only once savings are known. */
@@ -34,7 +34,7 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
     <div className="h-calc">
       <form className="h-calc__form" onSubmit={(e) => e.preventDefault()}>
         <MoneyInput id={`${idPrefix}-income`} label="Monthly income" value={income} onChange={setIncome} />
-        <MoneyInput id={`${idPrefix}-savings`} label="Savings for a deposit" value={savings} onChange={setSavings} />
+        <MoneyInput id={`${idPrefix}-savings`} label="Amount saved for a deposit" value={savings} onChange={setSavings} />
         <ProgrammeChoice name={`${idPrefix}-programme`} value={programme} onChange={setProgramme} />
         <Select id={`${idPrefix}-years`} name="years" label="Repayment period" value={term} onChange={(e) => setYears(Number(e.target.value))}>
           {[5, 10, 15, 20, 25, 30].filter((y) => y <= programme.maxYears).map((y) => (
@@ -44,9 +44,9 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
       </form>
 
       <div className="h-calc__result">
-        <div className="h-answer" aria-live="polite">
+        <div className={canBorrow && (!own || own.status === 'ok') ? 'h-answer' : 'h-answer h-answer--quiet'} aria-live="polite">
           {!monthlyIncome ? (
-            <p>Enter your monthly income to see what you could borrow.</p>
+            <p>Your home budget will appear here.</p>
           ) : !canBorrow ? (
             <p>
               {programme.shortName} loans start at {formatNairaShort(programme.minLoan)}, which needs a higher monthly income.
@@ -54,14 +54,15 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
             </p>
           ) : !own ? (
             <>
-              <p>You could borrow up to</p>
+              <p>Largest loan you could get</p>
               <p className="h-answer__figure" key={r.borrow}>{formatNairaShort(r.borrow)}</p>
               <Lines lines={[
-                ['Home price this reaches', formatNaira(r.reachPrice)],
-                ['Deposit this needs', formatNaira(r.reachDeposit)],
-                ...loanLines(r.borrow, programme.annualRate, r.term),
+                ['Home budget with this loan', formatNaira(r.reachPrice)],
+                ['Deposit needed', formatNaira(r.reachDeposit)],
+                ['Monthly repayment', formatNaira(repaymentTotals(r.borrow, programme.annualRate, r.term).monthly)],
+                ['Interest and period', `${+(programme.annualRate * 100).toFixed(2)}% a year, ${r.term} years`],
               ]} />
-              <p>Add your savings to see what you can afford now.</p>
+              <p>Enter the amount you have saved to see your home budget.</p>
             </>
           ) : own.status === 'deposit-too-small' ? (
             <p>
@@ -70,12 +71,13 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
             </p>
           ) : (
             <>
-              <p>With your savings, you can afford a home up to</p>
+              <p>Estimated home budget</p>
               <p className="h-answer__figure" key={own.price}>{formatNairaShort(own.price)}</p>
               <Lines lines={[
-                ['Your deposit', formatNaira(own.price - own.loan)],
-                ['Deposit this price needs', formatNaira(Math.ceil(own.price * programme.minDepositShare))],
-                ...loanLines(own.loan, programme.annualRate, r.term),
+                ['Loan amount', formatNaira(own.loan)],
+                ['Deposit', formatNaira(own.price - own.loan)],
+                ['Monthly repayment', formatNaira(repaymentTotals(own.loan, programme.annualRate, r.term).monthly)],
+                ['Interest and period', `${+(programme.annualRate * 100).toFixed(2)}% a year, ${r.term} years`],
               ]} />
               {own.shortfall >= 1 && (
                 <p>

@@ -53,7 +53,7 @@ export function PropertyPrices() {
 
   return (
     <>
-      <h1>Property prices</h1>
+      <h1>Compare property prices</h1>
       <p className="h-lead">Asking prices of properties listed on HMIP. They are not prices actually paid, and do not cover the whole market.</p>
       {listingService.includesSamples && <p className="h-source">The listings used here are made-up examples.</p>}
 

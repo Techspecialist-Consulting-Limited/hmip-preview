@@ -33,7 +33,7 @@ const sorters: Record<Sort, (a: CatalogueEntry, b: CatalogueEntry) => number> = 
 };
 
 export function DataBank() {
-  usePageTitle('Data bank');
+  usePageTitle('Data Bank');
   const [params, setParams] = useSearchParams();
   const get = (key: string) => params.get(key) ?? '';
   const set = (key: string, value: string) => {
@@ -73,8 +73,8 @@ export function DataBank() {
 
   return (
     <>
-      <h1>Data bank</h1>
-      <p className="h-lead">Housing datasets you can read, compare and download.</p>
+      <h1>Data Bank</h1>
+      <p className="h-lead">Search, compare and download housing datasets.</p>
       <form className="h-controls" role="search" aria-label="Find a dataset" onSubmit={(e) => e.preventDefault()}>
         <TextInput id="q" name="q" type="search" label="Search datasets" value={get('q')} onChange={(e) => set('q', e.target.value)} />
         <Select id="category" name="category" label="Subject" value={get('category')} onChange={(e) => set('category', e.target.value)}>

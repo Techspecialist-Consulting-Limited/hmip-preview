@@ -5,7 +5,7 @@ import { LoanTable } from '../ui/LoanTable';
 import { RepaymentCalculator } from '../ui/RepaymentCalculator';
 
 export function Finance() {
-  usePageTitle('Housing finance');
+  usePageTitle('Home loans');
   const [params] = useSearchParams();
   const price = Number(params.get('price')) || 0;
 
@@ -19,8 +19,8 @@ export function Finance() {
   );
   const afford = (
     <section key="afford" id="afford" aria-labelledby="afford-title">
-      <h2 id="afford-title">How much you can afford</h2>
-      <p>Enter your income and savings to see the home price and loan you could aim for.</p>
+      <h2 id="afford-title">How much can you afford to spend on a home?</h2>
+      <p>Enter your monthly income and savings to estimate your home budget.</p>
       <AffordabilityFinder idPrefix="finance" />
     </section>
   );
@@ -36,7 +36,7 @@ export function Finance() {
 
   return (
     <div className="h-page nds-container">
-      <h1>Housing finance</h1>
+      <h1>Home loans</h1>
       <p className="h-lead">Work out what you can afford, what a loan costs each month, and where to get one.</p>
       {/* Arriving from a property puts its repayment first. */}
       {price ? [repayment, afford, loans] : [afford, repayment, loans]}

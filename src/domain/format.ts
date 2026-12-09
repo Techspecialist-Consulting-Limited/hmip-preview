@@ -14,6 +14,13 @@ export function formatNairaShort(value: number): string {
   return formatNaira(value);
 }
 
+/** For cards and headings where there is room: ₦38 million. */
+export function formatNairaWords(value: number): string {
+  if (value >= 1_000_000_000) return `₦${trim(value / 1_000_000_000)} billion`;
+  if (value >= 1_000_000) return `₦${trim(value / 1_000_000)} million`;
+  return formatNaira(value);
+}
+
 const trim = (n: number) => String(Math.floor(n * 10) / 10);
 
 /** Reads "450,000" or "₦450000" as 450000. Anything unreadable is 0. */

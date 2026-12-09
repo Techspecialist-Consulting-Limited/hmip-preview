@@ -2,9 +2,9 @@ import { NavLink, Outlet } from 'react-router';
 
 const AREAS = [
   ['/market', 'Overview'],
-  ['/market/data', 'Explore data'],
-  ['/market/prices', 'Property prices'],
-  ['/market/data-bank', 'Data bank'],
+  ['/market/data', 'Explore housing data'],
+  ['/market/prices', 'Compare property prices'],
+  ['/market/data-bank', 'Data Bank'],
 ] as const;
 
 export function MarketLayout() {

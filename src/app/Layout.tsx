@@ -1,20 +1,17 @@
-import { Banner, Button, Header } from '@nigerian-design-system/react';
+import { Banner } from '@nigerian-design-system/react';
 import { useEffect, type MouseEvent } from 'react';
 import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
-import { useAccount, useMediaQuery } from '../ui/hooks';
+import { photos } from '../data/photos';
+import { useAccount } from '../ui/hooks';
 import { identity } from './identity';
-import { primaryNav } from './routes';
+import { SiteHeader } from './SiteHeader';
 
 export function Layout() {
-  const { pathname, hash, key } = useLocation();
+  const { hash, key } = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
-  const compact = useMediaQuery('(max-width: 1023px)');
   const account = useAccount();
   const accountLink = account ? { label: 'My account', href: '/account' } : { label: 'Sign in', href: '/sign-in' };
-  const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
-  // On small screens the account and listing links join the menu.
-  const items = compact ? [...primaryNav, accountLink, { label: 'List a property', href: '/sell' }] : primaryNav;
 
   // Scroll position. A new page opens at its top, a link with a hash glides to its target, and Back or Forward
   // returns to where the person was. Scrolling itself is never intercepted.
@@ -71,28 +68,7 @@ export function Layout() {
     <div className="h-shell" onClick={routeInternalLinks}>
       <a className="h-skip" href="#main">Skip to main content</a>
       {identity.showOfficialBanner && <Banner type="official" />}
-      <Header
-        // Remount on navigation so an open mobile menu closes.
-        key={`${compact}-${pathname}`}
-        device={compact ? 'mobile' : 'desktop'}
-        mobileMenu="drill-down"
-        lockup={
-          <a className="h-lockup" href="/" aria-label={`${identity.platformName}, by ${identity.operator}. Home`}>
-            {identity.coatOfArms && <img className="h-lockup__arms" src={identity.coatOfArms} width={44} height={37} alt="" />}
-            <img className="h-lockup__logo" src={identity.logo} width={Math.round(64 * identity.logoRatio)} height={64} alt="" />
-            <span className="h-lockup__name">{identity.platformName}</span>
-          </a>
-        }
-        search={
-          compact ? undefined : (
-            <div className="h-actions">
-              <a className="nds-link" href={accountLink.href}>{accountLink.label}</a>
-              <Button href="/sell">List a property</Button>
-            </div>
-          )
-        }
-        navigationItems={items.map((item) => ({ ...item, current: isCurrent(item.href) }))}
-      />
+      <SiteHeader account={accountLink} />
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
@@ -101,15 +77,14 @@ export function Layout() {
           <div className="h-footer__top">
             <div className="h-footer__brand">
               <div className="h-footer__logos">
-                <img src={identity.logo} width={Math.round(48 * identity.logoRatio)} height={48} alt={identity.logoAlt} />
-                <img src={identity.operatorLogo} width={Math.round(36 * identity.operatorLogoRatio)} height={36} alt={identity.operator} />
+                <img src={identity.logo} width={Math.round(64 * identity.logoRatio)} height={64} alt={identity.logoAlt} />
+                <img src={identity.operatorLogo} width={Math.round(48 * identity.operatorLogoRatio)} height={48} alt={identity.operator} />
               </div>
-              <strong>{identity.platformName}</strong>
               <p>A platform of the {identity.operator} (NMRC).</p>
             </div>
             <div className="h-footer__cols">
               <nav aria-labelledby="f-property">
-                <h2 id="f-property">Property</h2>
+                <h2 id="f-property">Property services</h2>
                 <ul>
                   <li><a href="/homes">Find a property</a></li>
                   <li><a href="/sell">List a property</a></li>
@@ -117,24 +92,25 @@ export function Layout() {
                 </ul>
               </nav>
               <nav aria-labelledby="f-market">
-                <h2 id="f-market">Housing market</h2>
+                <h2 id="f-market">Housing data</h2>
                 <ul>
-                  <li><a href="/market">Overview</a></li>
-                  <li><a href="/market/data">Explore data</a></li>
-                  <li><a href="/market/prices">Property prices</a></li>
-                  <li><a href="/market/data-bank">Data bank</a></li>
+                  <li><a href="/market">Housing market overview</a></li>
+                  <li><a href="/market/data">Explore housing data</a></li>
+                  <li><a href="/market/prices">Compare property prices</a></li>
+                  <li><a href="/market/data-bank">Data Bank</a></li>
                 </ul>
               </nav>
               <nav aria-labelledby="f-help">
-                <h2 id="f-help">Finance and guidance</h2>
+                <h2 id="f-help">Help and resources</h2>
                 <ul>
-                  <li><a href="/finance">Housing finance</a></li>
-                  <li><a href="/directory">Directory</a></li>
-                  <li><a href="/resources">Resources</a></li>
+                  <li><a href="/finance">Home loans</a></li>
+                  <li><a href="/resources#guides">Housing guides</a></li>
+                  <li><a href="/resources#reports">Research and publications</a></li>
+                  <li><a href="/directory">Housing directory</a></li>
                 </ul>
               </nav>
               <nav aria-labelledby="f-hmip">
-                <h2 id="f-hmip">About</h2>
+                <h2 id="f-hmip">About HMIP</h2>
                 <ul>
                   <li><a href="/about">About HMIP</a></li>
                   <li><a href="/about#sources">Data sources</a></li>
@@ -146,6 +122,9 @@ export function Layout() {
           </div>
           <div className="h-footer__bottom">
             <p>© {new Date().getFullYear()} {identity.operator}</p>
+            <p>
+              Homepage photograph: <a href={photos.lagos.page} target="_blank" rel="noreferrer">{photos.lagos.author}, {photos.lagos.licence}</a>
+            </p>
           </div>
         </div>
       </footer>

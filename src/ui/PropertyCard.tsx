@@ -1,4 +1,4 @@
-import { formatNairaShort } from '../domain/format';
+import { formatNairaWords } from '../domain/format';
 import { Reveal } from './motion';
 import { PROPERTY_CHECKS, sellerCheckLabel, type Listing } from '../domain/listing';
 import { StoredImage } from './files';
@@ -17,7 +17,7 @@ export const propertyLine = (check: Listing['propertyCheck']) => {
 };
 
 /** The one property card used across the app (FRS 2.1). */
-export function PropertyCard({ listing: l }: { listing: Listing }) {
+export function PropertyCard({ listing: l, showOffer = true }: { listing: Listing; showOffer?: boolean }) {
   const specs = [
     l.bedrooms && `${l.bedrooms} bed`,
     l.bathrooms && `${l.bathrooms} bath`,
@@ -34,14 +34,14 @@ export function PropertyCard({ listing: l }: { listing: Listing }) {
       </div>
       <div className="h-card__body">
         <p className="h-card__price">
-          {formatNairaShort(l.price)}
+          {formatNairaWords(l.price)}
           {l.transaction === 'For rent' && <span className="h-card__period"> a year</span>}
         </p>
-        <p className="h-card__offer">{offer(l)}</p>
+        {showOffer && <p className="h-card__offer">{offer(l)}</p>}
         <h3 className="h-card__title">
           <a href={`/homes/${l.id}`}>{l.title}</a>
         </h3>
-        <p>{shortLocation(l)}</p>
+        <p className="h-card__place">{shortLocation(l)}</p>
         <ul className="h-card__specs">
           {specs.map((s) => <li key={s}>{s}</li>)}
         </ul>
@@ -57,7 +57,7 @@ export function PropertyCard({ listing: l }: { listing: Listing }) {
 export function PropertyGrid({ listings, featured }: { listings: Listing[]; featured?: boolean }) {
   return (
     <Reveal as="ul" stagger className={featured ? 'h-cards h-cards--featured' : 'h-cards'}>
-      {listings.map((l) => <PropertyCard key={l.id} listing={l} />)}
+      {listings.map((l) => <PropertyCard key={l.id} listing={l} showOffer={!featured} />)}
     </Reveal>
   );
 }

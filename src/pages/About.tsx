@@ -24,8 +24,8 @@ export function About() {
       <h2>What you can do</h2>
       <ul>
         <li><a className="nds-link" href="/homes">Find properties</a> for sale or rent, without an account.</li>
-        <li><a className="nds-link" href="/market">Read housing figures</a> and <a className="nds-link" href="/market/prices">compare advertised prices</a>.</li>
-        <li><a className="nds-link" href="/finance">Estimate what you can afford</a> and compare home loans.</li>
+        <li><a className="nds-link" href="/market">Explore housing data</a> and <a className="nds-link" href="/market/prices">compare property prices</a>.</li>
+        <li><a className="nds-link" href="/finance">Estimate your home budget</a> and compare home loans.</li>
         <li>Use the <a className="nds-link" href="/directory">directory</a> and <a className="nds-link" href="/resources">guides</a> to find the right organisation and prepare.</li>
         <li><a className="nds-link" href="/sell">List a property</a> as an owner, agent or developer.</li>
       </ul>
@@ -43,7 +43,7 @@ export function About() {
       </p>
       <h2>What the checks on a listing mean</h2>
       <p>
-        HMIP checks the seller and reviews each property’s documents. These checks do not guarantee who owns a property.
+        HMIP checks the seller’s identity and reviews the documents submitted for each property. These checks do not guarantee who owns a property.
         HMIP shows a land registry check only when one has been recorded. Read{' '}
         <a className="nds-link" href="/resources/what-property-checks-mean">what HMIP’s checks mean</a> and{' '}
         <a className="nds-link" href="/resources/check-before-you-pay">how to check a property before you pay</a>.

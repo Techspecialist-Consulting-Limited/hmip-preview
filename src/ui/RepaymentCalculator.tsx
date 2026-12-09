@@ -47,7 +47,7 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
           ))}
         </Select>
       </form>
-      <div className="h-answer" aria-live="polite">
+      <div className={problem ? 'h-answer h-answer--quiet' : 'h-answer'} aria-live="polite">
         {problem ? (
           <p>{problem}</p>
         ) : (

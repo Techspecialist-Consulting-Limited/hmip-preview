@@ -19,7 +19,7 @@ export function Sell() {
           <Link href="/sign-in?next=/account" standalone>Sign in</Link>
         </div>
       )}
-      <h2>Steps</h2>
+      <h2>How listing works</h2>
       <ol>
         <li>Create a seller account and say whether you are an owner, an agent or a developer.</li>
         <li>Send your details and a document that supports them. HMIP checks them and verifies your account.</li>

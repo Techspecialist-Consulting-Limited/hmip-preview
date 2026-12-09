@@ -37,11 +37,12 @@ export function ExploreData() {
   return (
     <>
       <h1>Explore housing data</h1>
+      <p className="h-lead">Choose a figure, compare areas and years, and download the data.</p>
       <div className="h-controls">
         <Select
           id="indicator"
           name="indicator"
-          label="Figure"
+          label="Housing figure"
           value={indicator.id}
           onChange={(e) => setParams({ indicator: e.target.value, ...(view === 'table' && { view }) }, { replace: true })}
         >
@@ -53,10 +54,10 @@ export function ExploreData() {
         </Select>
         {trend && (
           <>
-            <Select id="from" name="from" label="From" value={String(from)} onChange={(e) => set('from', [e.target.value])}>
+            <Select id="from" name="from" label="From year" value={String(from)} onChange={(e) => set('from', [e.target.value])}>
               {years.filter((y) => y <= to).map((y) => <option key={y}>{y}</option>)}
             </Select>
-            <Select id="to" name="to" label="To" value={String(to)} onChange={(e) => set('to', [e.target.value])}>
+            <Select id="to" name="to" label="To year" value={String(to)} onChange={(e) => set('to', [e.target.value])}>
               {years.filter((y) => y >= from).map((y) => <option key={y}>{y}</option>)}
             </Select>
           </>
