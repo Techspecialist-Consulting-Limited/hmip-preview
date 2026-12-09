@@ -23,7 +23,7 @@ export interface Db {
   recovery: { email: string; code: string; expires: number; attempts: number }[];
 }
 
-const VERSION = 4;
+const VERSION = 5;
 const KEY = 'hmip.db';
 const SESSION = 'hmip.session';
 
@@ -65,8 +65,8 @@ function load(): Db {
   }
   // Invented listings exist only in development and in a build made with `--mode sample`.
   // Any other build drops them, and their pictures (see vite.config.ts).
-  const records = import.meta.env.DEV || import.meta.env.MODE === 'sample' ? seed() : { accounts: [], properties: [] };
-  const fresh: Db = { version: VERSION, ...records, enquiries: [], reports: [], audit: [], outbox: [], recovery: [] };
+  const records = __DEMO__ ? seed() : { accounts: [], properties: [], enquiries: [] };
+  const fresh: Db = { version: VERSION, ...records, reports: [], audit: [], outbox: [], recovery: [] };
   storage.setItem(KEY, JSON.stringify(fresh));
   return fresh;
 }

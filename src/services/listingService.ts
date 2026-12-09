@@ -20,7 +20,7 @@ function published(): Listing[] {
  */
 export const listingService = {
   /** True when the build carries the invented listings (see services/db.ts). */
-  includesSamples: import.meta.env.DEV || import.meta.env.MODE === 'sample',
+  includesSamples: __DEMO__,
   async search(query: ListingQuery = {}): Promise<Listing[]> {
     return searchListings(published(), query);
   },

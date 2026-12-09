@@ -6,9 +6,11 @@
 import { emptyProfile, isBusiness } from '../../domain/account';
 import type { PropertyRecord } from '../../domain/property';
 import type { StoredAccount } from '../../services/db';
+import type { Enquiry } from '../../domain/enquiry';
+import { addDemoPeople } from './demo';
 import { devListings } from './listings';
 
-export function seed(): { accounts: StoredAccount[]; properties: PropertyRecord[] } {
+export function seed(): { accounts: StoredAccount[]; properties: PropertyRecord[]; enquiries: Enquiry[] } {
   const accounts: StoredAccount[] = [];
   const properties = devListings.map((listing): PropertyRecord => {
     const { id, reference, availability, listedOn, updatedOn, sellerName, sellerCategory, propertyCheck, awaitingReview, ...details } = listing;
@@ -47,5 +49,6 @@ export function seed(): { accounts: StoredAccount[]; properties: PropertyRecord[
       updatedOn,
     };
   });
-  return { accounts, properties };
+  const enquiries = addDemoPeople(accounts, properties);
+  return { accounts, properties, enquiries };
 }

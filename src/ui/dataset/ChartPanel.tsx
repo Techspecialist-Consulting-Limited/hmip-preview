@@ -41,7 +41,7 @@ export function ChartPanel({ title, meta, controls, children, footer, scope, sou
       {children(false)}
       {footer && <div className="h-cpanel__footer">{footer}</div>}
       {scope && <p className="h-cpanel__scope">{scope}</p>}
-      <p className="h-cpanel__source">{source}</p>
+      <div className="h-cpanel__source">{source}</div>
       <dialog ref={dialog} className="h-expanded" aria-label={`${title}, expanded`} onClose={() => setOpen(false)}>
         <div className="h-expanded__bar">
           <h2>{title}</h2>
@@ -49,7 +49,7 @@ export function ChartPanel({ title, meta, controls, children, footer, scope, sou
         </div>
         <p className="h-cpanel__meta">{meta}</p>
         {open && children(true)}
-        <p className="h-cpanel__source">{source}</p>
+        <div className="h-cpanel__source">{source}</div>
       </dialog>
     </section>
   );

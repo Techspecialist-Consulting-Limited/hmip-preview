@@ -30,7 +30,7 @@ src/
 | `/account/verification` | Seller profile and verification |
 | `/account/enquiries`, `…/:id` | Conversations, for buyers and sellers |
 | `/account/settings` | Contact details and password |
-| `/local-review` | **Development only.** Stands in for the Admin Portal |
+| `/local-review` | **Development and presentation builds only.** Stands in for the Admin Portal |
 
 ## Data layer
 
@@ -74,10 +74,12 @@ Registry confirmation exists in the type and wording but nothing can set it: no 
 
 ## Using the review desk
 
-Run `npm run dev` and open `http://localhost:5173/local-review` in a second tab. It verifies sellers, reviews,
-approves, publishes, suspends and removes properties, closes reports, shows password reset codes (the stand-in for
-email) and resets the sample data. It is not linked from the platform and production builds leave it out, so
-`npm run preview` cannot complete the review steps.
+The review desk is in `npm run dev` and in the presentation build (`npm run build:sample`, served with
+`npm run preview`). Open `/local-review` in a second tab. It verifies sellers, reviews, approves, publishes, suspends
+and removes properties, closes reports, shows password reset codes (the stand-in for email), resets the local data and
+loads the demonstration accounts. It is not linked from the platform. A plain `npm run build` leaves it out, together
+with all sample data (`__DEMO__` in `vite.config.ts` is false there). Steps for the presentation are in
+[DEMO-GUIDE.md](DEMO-GUIDE.md).
 
 ## Data bank and datasets
 
@@ -131,8 +133,8 @@ email) and resets the sample data. It is not linked from the platform and produc
 - Everything is in the browser: it can be read or edited there. A server must provide authentication, authorisation,
   publication rules, document storage and access, malware scanning, rate limiting and the audit trail.
 - Password reset needs a real email service. Passwords must be hashed server-side.
-- The Admin Portal must replace the review desk.
-- Invented listings load only in `npm run dev` and in `npm run build:sample`. `npm run build` leaves out their data
+- The Admin Portal must replace the review desk. See [PRODUCTION-READINESS.md](PRODUCTION-READINESS.md) for the full list.
+- Invented listings, the review desk and the demonstration accounts load only in `npm run dev` and in `npm run build:sample` (the `__DEMO__` constant). `npm run build` leaves out their data
   and pictures; keep it that way, and delete `data/dev/` once real listings arrive from a server.
 - No real documents or personal data should be put into this local build.
 - The host must serve `index.html` for unknown paths.

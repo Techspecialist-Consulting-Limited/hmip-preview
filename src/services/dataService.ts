@@ -28,7 +28,7 @@ export interface CatalogueEntry {
   published: string;
 }
 
-const includesIllustrative = import.meta.env.DEV || import.meta.env.MODE === 'sample';
+const includesIllustrative = __DEMO__;
 
 let tables: Promise<TableDataset[]> | undefined;
 function loadTables(): Promise<TableDataset[]> {

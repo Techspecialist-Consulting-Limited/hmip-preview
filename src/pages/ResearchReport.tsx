@@ -15,7 +15,7 @@ export function ResearchReport() {
   usePageTitle(report?.title ?? 'Report not found');
   if (!report) return <NotFound />;
   const d = loaded?.data;
-  if (!d) return null;
+  if (!d) return <div className="h-pending" aria-busy="true" />;
 
   const m = (key: string) => d.measures.find((x) => x.key === key)!;
   const stats = (key: string) => {

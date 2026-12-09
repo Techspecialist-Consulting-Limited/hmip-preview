@@ -1304,3 +1304,20 @@ html.h-menu-open { overflow: hidden; }
 @media (min-width: 640px) { .h-partners__list li { flex-basis: calc((100% - 2 * var(--nds-spacing-200)) / 3); } }
 @media (min-width: 900px) { .h-partners__list li { flex-basis: calc((100% - 3 * var(--nds-spacing-200)) / 4); } }
 @media (min-width: 1200px) { .h-partners__list li { flex-basis: calc((100% - 5 * var(--nds-spacing-200)) / 6); } }
+
+/* Toolbars on narrow screens: selects fill their column and never push the page wider. */
+@media (max-width: 599px) {
+  .h-toolbar .nds-select, .h-toolbar > .nds-select:nth-of-type(2), .h-toolbar .nds-select#sort { width: 100%; min-width: 0; }
+  .h-toolbar .nds-select__control-wrap { min-width: 0; }
+  .h-toolbar > .nds-select { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .h-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h-toolbar > * { min-width: 0; }
+}
+.h-seg { flex: none; max-width: 100%; }
+.h-seg button { flex: none; white-space: nowrap; }
+
+/* Holds the page open while data loads, so the footer does not jump when it arrives. */
+.h-pending { min-height: 100vh; }
+html { overflow-y: scroll; }

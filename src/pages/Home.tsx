@@ -145,7 +145,7 @@ export function Home() {
         </section>
       )}
 
-      <section className="h-surface h-surface--sage" aria-labelledby="afford-title">
+      <section className={`h-surface h-surface--sage${featured && featured.length > 0 ? '' : ' h-after-panel'}`} aria-labelledby="afford-title">
         <div className="nds-container">
           <div className="h-finance__head">
             <h2 id="afford-title">How much can you afford to spend on a home?</h2>

@@ -9,6 +9,7 @@ import { publicName } from '../../domain/account';
 import { PROPERTY_CHECKS } from '../../domain/listing';
 import { listingStatus, publicationBlockers, type PropertyRecord } from '../../domain/property';
 import type { StoredAccount } from '../../services/db';
+import { DEMO_PASSWORD, DEMO_PEOPLE, demoService } from '../../services/demoService';
 import { reviewService } from '../../services/reviewService';
 import { DocumentList } from '../../ui/files';
 import { ConfirmButton, dateTime, Problem, useAction } from '../../ui/form';
@@ -158,6 +159,11 @@ export function ReviewDesk() {
       <section>
         <h2>Start again</h2>
         <ConfirmButton question="Delete all accounts, listings and files created on this device?" confirm="Reset" onConfirm={() => reviewService.reset()}>Reset sample data</ConfirmButton>
+        <ConfirmButton question="Reset everything on this device and add the demonstration accounts?" confirm="Reset and add" onConfirm={() => demoService.load()}>Reset and add demonstration accounts</ConfirmButton>
+        <p className="h-muted">Password for every demonstration account: <strong>{DEMO_PASSWORD}</strong></p>
+        <ul>
+          {DEMO_PEOPLE.map((p) => <li key={p.email}><strong>{p.email}</strong>: {p.role}, {p.name}. {p.note}</li>)}
+        </ul>
       </section>
     </main>
   );

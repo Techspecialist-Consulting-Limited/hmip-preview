@@ -12,8 +12,17 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
   const root = useRef<HTMLDivElement>(null);
   const [mark, setMark] = useState<{ x: number; w: number }>();
   useLayoutEffect(() => {
-    const on = root.current?.querySelector<HTMLElement>('[aria-checked="true"]');
-    if (on) setMark({ x: on.offsetLeft, w: on.offsetWidth });
+    const el = root.current;
+    if (!el) return;
+    const measure = () => {
+      const on = el.querySelector<HTMLElement>('[aria-checked="true"]');
+      if (on) setMark((m) => (m && m.x === on.offsetLeft && m.w === on.offsetWidth ? m : { x: on.offsetLeft, w: on.offsetWidth }));
+    };
+    measure();
+    // The control can change size after the first paint (fonts, a narrower toolbar), so measure again then.
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    return () => watch.disconnect();
   }, [value, options.length]);
 
   function onKey(e: React.KeyboardEvent) {

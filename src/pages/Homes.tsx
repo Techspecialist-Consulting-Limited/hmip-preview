@@ -216,6 +216,7 @@ export function Homes() {
       <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>Compare property prices</Link></p>
 
       <h2 className="nds-sr-only">Results</h2>
+      {!results && <div className="h-pending" aria-busy="true" />}
       {results && (results.data.length ? (
         <>
           <PropertyGrid listings={results.data.slice(0, shown)} />

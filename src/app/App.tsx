@@ -29,8 +29,8 @@ import { Sell } from '../pages/Sell';
 import { SignIn } from '../pages/SignIn';
 import { Layout } from './Layout';
 
-// The review desk exists only in development; production builds leave it out.
-const ReviewDesk = import.meta.env.DEV ? lazy(() => import('../pages/review/ReviewDesk').then((m) => ({ default: m.ReviewDesk }))) : undefined;
+// The review desk exists only in development and presentation builds; a production build leaves it out.
+const ReviewDesk = __DEMO__ ? lazy(() => import('../pages/review/ReviewDesk').then((m) => ({ default: m.ReviewDesk }))) : undefined;
 
 /** Keeps earlier /calculators links working. */
 function OldCalculators() {

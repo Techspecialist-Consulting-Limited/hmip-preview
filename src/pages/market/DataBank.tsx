@@ -155,7 +155,7 @@ function TableDatasetDetail({ id }: { id: string }) {
   const catalogue = useAsync(() => dataService.catalogue(), 'catalogue');
   const d = found?.data;
   usePageTitle(d?.title);
-  if (!found) return null;
+  if (!found) return <div className="h-pending" aria-busy="true" />;
   if (!d) return <NotFound />;
   const entries = catalogue?.data ?? [];
   const related = d.related.datasets.flatMap((rid) => entries.find((e) => e.id === rid) ?? []);

@@ -174,11 +174,11 @@ Motion makes HMIP feel responsive and finished. It is purposeful, restrained and
 
 ## Commands
 
-`npm run dev` (http://localhost:5173), `npm test`, `npm run typecheck`, `npm run build`, `npm run preview`.
+`npm run dev` (http://localhost:5173), `npm test`, `npm run typecheck`, `npm run build` (production: no sample data, review desk or demonstration accounts), `npm run build:sample` (presentation build, also used by `vercel.json` for the hosted preview), `npm run preview`. Demonstration steps: `docs/DEMO-GUIDE.md`.
 If Vitest fails with "reading 'config'" on Windows, run it from a path with an upper-case drive letter (`C:\`).
 
 See `docs/ARCHITECTURE.md` for structure, routes, states and rules. Review decisions are simulated at `/local-review`
-(development only); nothing in the public, buyer or seller screens may link to it or import `services/reviewService.ts`.
+(development and presentation builds only, `__DEMO__`); nothing in the public, buyer or seller screens may link to it or import `services/reviewService.ts`.
 
 ## Select lists
 

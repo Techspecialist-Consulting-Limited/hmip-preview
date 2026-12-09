@@ -114,3 +114,28 @@ describe('formatting', () => {
     expect(parseAmount('abc')).toBe(0);
   });
 });
+
+describe('unusual input', () => {
+  it('reads negative, empty and unreadable amounts as zero', () => {
+    for (const text of ['-500000', '', '   ', '₦', 'abc', '--5', 'Infinity', '1e999']) expect(parseAmount(text)).toBe(0);
+  });
+  it('never produces a negative or non-finite repayment', () => {
+    for (const [loan, years] of [[0, 20], [-5, 20], [1_000_000, 0], [1_000_000, -3], [Number.MAX_SAFE_INTEGER, 30], [1, 30]] as const) {
+      const t = repaymentTotals(loan, nhf.annualRate, years);
+      for (const n of [t.monthly, t.total, t.interest]) expect(Number.isFinite(n) && n >= 0).toBe(true);
+    }
+  });
+  it('gives no borrowing power for zero or negative income', () => {
+    for (const income of [0, -100_000]) expect(affordability(income, nhf).status).toBe('below-minimum');
+  });
+  it('keeps affordability finite for very large income and savings', () => {
+    const a = affordability(1e12, nhf, 1e15);
+    for (const n of [a.borrow, a.reachPrice, a.withSavings?.price ?? 0]) expect(Number.isFinite(n)).toBe(true);
+    expect(a.borrow).toBeLessThanOrEqual(nhf.maxLoan);
+  });
+  it('shows the same price in short form for any size', () => {
+    expect(formatNairaShort(999_999)).toBe('₦999,999');
+    expect(formatNairaShort(1_000_000)).toBe('₦1m');
+    expect(formatNairaShort(2_500_000_000)).toBe('₦2.5bn');
+  });
+});
