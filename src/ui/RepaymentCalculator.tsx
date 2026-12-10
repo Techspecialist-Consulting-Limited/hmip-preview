@@ -48,19 +48,21 @@ export function RepaymentCalculator({ initialPrice }: { initialPrice: number }) 
           ))}
         </Select>
       </form>
-      <div className={problem ? 'h-answer h-answer--quiet' : 'h-answer'} aria-live="polite">
-        {problem ? (
-          <p>{problem}</p>
-        ) : (
-          <>
-            <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
-            <p className="h-answer__figure" key={monthly}>{formatNaira(monthly)}</p>
-            <RepaymentSplit loan={loan} interest={repaymentTotals(loan, programme.annualRate, term).interest} />
-            <Lines lines={[['Home price', formatNaira(homePrice)], [assumed ? 'Deposit (smallest allowed)' : 'Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term).filter(([l]) => l !== 'Monthly repayment')]} />
-          </>
-        )}
+      <div className="h-calc__result">
+        <div className={problem ? 'h-answer h-answer--quiet' : 'h-answer'} aria-live="polite">
+          {problem ? (
+            <p>{problem}</p>
+          ) : (
+            <>
+              <p>{assumed ? `Monthly repayment with the smallest deposit, ${formatNaira(minDeposit)}` : 'Your monthly repayment'}</p>
+              <p className="h-answer__figure" key={monthly}>{formatNaira(monthly)}</p>
+              <RepaymentSplit loan={loan} interest={repaymentTotals(loan, programme.annualRate, term).interest} />
+              <Lines lines={[['Home price', formatNaira(homePrice)], [assumed ? 'Deposit (smallest allowed)' : 'Deposit', formatNaira(paid)], ...loanLines(loan, programme.annualRate, term).filter(([l]) => l !== 'Monthly repayment')]} />
+            </>
+          )}
+        </div>
+        <p className="h-note">This is an estimate, not a loan approval. Legal, valuation and insurance fees are not included.{programme.depositBasis === 'assumed' && ` ${programme.shortName} does not state a deposit, so HMIP uses ${programme.minDepositShare * 100}%.`}</p>
       </div>
-      <p className="h-note">This is an estimate, not a loan approval. Legal, valuation and insurance fees are not included.{programme.depositBasis === 'assumed' && ` ${programme.shortName} does not state a deposit, so HMIP uses ${programme.minDepositShare * 100}%.`}</p>
     </div>
   );
 }

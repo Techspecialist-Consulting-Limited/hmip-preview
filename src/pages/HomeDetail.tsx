@@ -6,6 +6,8 @@ import { isGone } from '../domain/property';
 import { listingService } from '../services/listingService';
 import { EnquiryForm } from '../ui/EnquiryForm';
 import { Gallery } from '../ui/files';
+import { Icon, type IconName } from '../ui/icons';
+import { Initials } from '../ui/Initials';
 import { date } from '../ui/form';
 import { useAsync, usePageTitle } from '../ui/hooks';
 import { offer, PropertyGrid, shortLocation } from '../ui/PropertyCard';
@@ -26,11 +28,11 @@ export function HomeDetail() {
 
   const check = PROPERTY_CHECKS[listing.propertyCheck];
   const size = `${listing.sizeSqm.toLocaleString('en-NG')} m²`;
-  const headline: [string, string | number | undefined][] = [
-    ['Bedrooms', listing.bedrooms],
-    ['Bathrooms', listing.bathrooms],
-    ['Toilets', listing.toilets],
-    [listing.type === 'Land' ? 'Land size' : 'Floor area', size],
+  const headline: [IconName, string, string | number | undefined][] = [
+    ['bed', 'Bedrooms', listing.bedrooms],
+    ['bath', 'Bathrooms', listing.bathrooms],
+    ['toilet', 'Toilets', listing.toilets],
+    ['area', listing.type === 'Land' ? 'Land size' : 'Floor area', size],
   ];
   const facts: [string, string | undefined][] = [
     ['Reference', listing.reference],
@@ -64,9 +66,12 @@ export function HomeDetail() {
       <div className="h-detail">
         <div>
           <Gallery key={listing.id} photos={listing.photos} />
-          <dl className="h-figures">
-            {headline.filter(([, v]) => v !== undefined).map(([term, value]) => (
-              <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
+          <dl className="h-specs">
+            {headline.filter(([, , v]) => v !== undefined).map(([icon, term, value]) => (
+              <div key={term}>
+                <dt><Icon name={icon} size={20} />{term}</dt>
+                <dd>{value}</dd>
+              </div>
             ))}
           </dl>
           <section aria-labelledby="about-title">
@@ -76,12 +81,12 @@ export function HomeDetail() {
           {listing.amenities.length > 0 && (
             <section aria-labelledby="features-title">
               <h2 id="features-title">Features</h2>
-              <ul className="h-features">{listing.amenities.map((a) => <li key={a}>{a}</li>)}</ul>
+              <ul className="h-features">{listing.amenities.map((a) => <li key={a}><Icon name="check" size={18} />{a}</li>)}</ul>
             </section>
           )}
           <section aria-labelledby="details-title">
             <h2 id="details-title">Details</h2>
-            <dl className="h-facts">
+            <dl className="h-facts h-facts--columns">
               {facts.filter(([, value]) => value).map(([term, value]) => (
                 <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
               ))}
@@ -92,11 +97,11 @@ export function HomeDetail() {
         <aside className="h-side" aria-label="Enquiry, seller and checks">
           <section className="h-side__enquire" id="enquire">
             <h2>Ask the seller</h2>
+            <div className="h-seller">
+              <Initials name={listing.sellerName} />
+              <p><strong>{listing.sellerName}</strong><span>{listing.sellerCategory}</span></p>
+            </div>
             <EnquiryForm key={listing.id} listingId={listing.id} />
-          </section>
-          <section>
-            <h2>Seller</h2>
-            <p><strong>{listing.sellerName}</strong><br />{listing.sellerCategory}</p>
           </section>
           <section>
             <h2>What has been checked</h2>

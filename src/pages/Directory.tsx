@@ -1,4 +1,3 @@
-import { Select } from '../ui/Select';
 import { TextInput } from '@nigerian-design-system/react';
 import { useSearchParams } from 'react-router';
 import { organisations, ORGANISATION_GROUPS } from '../data/organisations';
@@ -16,22 +15,31 @@ export function Directory() {
     else next.delete(key);
     setParams(next, { replace: true });
   };
-  const found = organisations.filter(
-    (o) => (!group || o.group === group) && `${o.name} ${o.short} ${o.role} ${o.group}`.toLowerCase().includes(q.trim().toLowerCase()),
-  );
+  const matching = organisations.filter((o) => `${o.name} ${o.short} ${o.role} ${o.group}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const found = matching.filter((o) => !group || o.group === group);
+  // Each button shows how many organisations it would list for the current search.
+  const categories = [
+    { value: '', label: 'All', count: matching.length },
+    ...ORGANISATION_GROUPS.map((g) => ({ value: g as string, label: g as string, count: matching.filter((o) => o.group === g).length })),
+  ];
 
   return (
     <>
       <PageHero overlap title="Housing market directory" lead="Find the lenders, regulators, developers and agencies that work in Nigeria’s housing market." />
       <div className="nds-container h-searchwrap">
         <div className="h-searchpanel">
-      <form className="h-filters" role="search" onSubmit={(e) => e.preventDefault()}>
-        <TextInput id="q" name="q" label="Search organisations" value={q} onChange={(e) => set('q', e.target.value)} />
-        <Select id="category" name="category" label="Category" value={group} onChange={(e) => set('category', e.target.value)}>
-          <option value="">All categories</option>
-          {ORGANISATION_GROUPS.map((g) => <option key={g}>{g}</option>)}
-        </Select>
-      </form>
+          <form role="search" onSubmit={(e) => e.preventDefault()}>
+            <TextInput id="q" name="q" type="search" label="Search organisations" value={q} onChange={(e) => set('q', e.target.value)} />
+          </form>
+          <ul className="h-categories" aria-label="Category">
+            {categories.map((c) => (
+              <li key={c.label}>
+                <button type="button" aria-pressed={group === c.value} onClick={() => set('category', c.value)}>
+                  {c.label} <span>{c.count}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="h-body nds-container">

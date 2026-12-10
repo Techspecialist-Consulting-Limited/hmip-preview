@@ -11,10 +11,16 @@ import { MoneyInput } from './MoneyInput';
 import { Lines } from './Lines';
 import { ProgrammeChoice } from './ProgrammeChoice';
 
-/** Borrowing capacity from income; affordability only once savings are known. */
-export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
-  const [income, setIncome] = useState('');
-  const [savings, setSavings] = useState('');
+const EXAMPLE = { income: '500,000', savings: '5,000,000' };
+
+/**
+ * Borrowing capacity from income; affordability only once savings are known.
+ * With `example`, it opens on a worked example, named as one until the figures change.
+ */
+export function AffordabilityFinder({ idPrefix, example }: { idPrefix: string; example?: boolean }) {
+  const [income, setIncome] = useState(example ? EXAMPLE.income : '');
+  const [savings, setSavings] = useState(example ? EXAMPLE.savings : '');
+  const isExample = example && income === EXAMPLE.income && savings === EXAMPLE.savings;
   const [programme, setProgramme] = useState(loanProgrammes[0]!);
   const [years, setYears] = useState(30);
 
@@ -72,7 +78,7 @@ export function AffordabilityFinder({ idPrefix }: { idPrefix: string }) {
             </p>
           ) : (
             <>
-              <p>Estimated home budget</p>
+              <p>{isExample ? `Example: home budget on ₦${EXAMPLE.income} a month with ₦${EXAMPLE.savings} saved` : 'Estimated home budget'}</p>
               <p className="h-answer__figure" key={own.price}>{formatNairaShort(own.price)}</p>
               <Lines lines={[
                 ['Loan amount', formatNaira(own.loan)],

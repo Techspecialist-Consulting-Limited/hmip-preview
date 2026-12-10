@@ -2,10 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { identity } from './identity';
 import { Icon } from '../ui/icons';
+import { Initials } from '../ui/Initials';
 import { isGroup, primaryNav, type NavItem } from './routes';
 
 interface Props {
-  account: { label: string; href: string };
+  /** `name` is set when someone is signed in. */
+  account: { label: string; href: string; name?: string };
 }
 
 const matches = (pathname: string, item: NavItem) =>
@@ -144,7 +146,7 @@ export function SiteHeader({ account }: Props) {
             <img className="h-brand__logo" src={identity.logo} width={Math.round(56 * identity.logoRatio)} height={56} alt="" />
             <span className="h-brand__name">
               <strong>HMIP</strong>
-              <span>Housing Market Information Platform</span>
+              <span>Housing Market <br />Information Platform</span>
             </span>
             <span className="nds-sr-only">, home</span>
           </a>
@@ -191,7 +193,10 @@ export function SiteHeader({ account }: Props) {
           </nav>
 
           <div className="h-header__actions">
-            <a className="h-header__signin" href={account.href}>{account.label}</a>
+            <a className="h-header__signin" href={account.href}>
+              {account.name ? <Initials name={account.name} /> : <Icon name="user" size={18} />}
+              {account.label}
+            </a>
             <a className="h-btn h-btn--solid h-btn--small" href="/sell">List a property</a>
           </div>
 

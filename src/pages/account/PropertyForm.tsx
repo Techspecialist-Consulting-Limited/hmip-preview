@@ -17,7 +17,6 @@ import {
   hasRooms,
   STEPS,
   validateStep,
-  type Availability,
   type PropertyDetails,
   type PropertyRecord,
 } from '../../domain/property';
@@ -53,7 +52,6 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
   const asked = Math.min(5, Math.max(1, Number(params.get('step')) || 1));
   const step = record ? asked : 1;
   const [details, setDetails] = useState<PropertyDetails>(record?.details ?? emptyDetails());
-  const [availability, setAvailability] = useState<Availability>(record?.availability ?? 'Available');
   const [response, setResponse] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const { problem, run } = useAction();
@@ -68,10 +66,10 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
   /** Saves what is on screen and returns the property's id. */
   function save(): string {
     if (record) {
-      if (step < 4) propertyService.save(record.id, details, availability);
+      if (step < 4) propertyService.save(record.id, details);
       return record.id;
     }
-    return propertyService.create(details, availability);
+    return propertyService.create(details);
   }
 
   const goTo = (id: string, next: number) => {
@@ -134,7 +132,7 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
       <form className="h-fields" onSubmit={submit} noValidate>
         {step === 1 && (
           <>
-            <Select id="transaction" name="transaction" label="Are you selling or renting it out?" value={details.transaction} onChange={(e) => { set('transaction', e.target.value as Transaction); setAvailability('Available'); }}>
+            <Select id="transaction" name="transaction" label="Are you selling or renting it out?" value={details.transaction} onChange={(e) => set('transaction', e.target.value as Transaction)}>
               {TRANSACTIONS.map((t) => <option key={t} value={t}>{t === 'For sale' ? 'Selling' : 'Renting out'}</option>)}
             </Select>
             <Select id="type" name="type" label="Property type" value={details.type} onChange={(e) => set('type', e.target.value as PropertyType)}>
@@ -142,12 +140,6 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
             </Select>
             {text('title', 'Property name', 'For example, 3-bedroom terraced house. Leave out the location.')}
             <Textarea id="description" name="description" label="Description" rows={6} maxLength={2000} value={details.description} errorMessage={errors.description} onChange={(e) => set('description', e.target.value)} />
-            {!record?.live && (
-              <Select id="availability" name="availability" label="Availability" value={availability} onChange={(e) => setAvailability(e.target.value as Availability)}>
-                <option>Available</option>
-                <option>Under offer</option>
-              </Select>
-            )}
           </>
         )}
         {step === 2 && (
@@ -197,7 +189,7 @@ function Stages({ record, onSend }: { record?: PropertyRecord; onSend: () => voi
         )}
         {step === 5 && record && (
           <>
-            <Summary record={record} />
+            <Summary record={record} hideAvailability />
             <p>{record.documents.length} supporting {record.documents.length === 1 ? 'document' : 'documents'}, visible only to you and HMIP.</p>
             {record.review.status === 'info-requested' && (
               <Textarea id="response" name="response" label="Your reply to HMIP" rows={3} value={response} onChange={(e) => setResponse(e.target.value)} />

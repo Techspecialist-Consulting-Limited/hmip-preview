@@ -14,6 +14,14 @@ const PATHS = {
   upload: 'M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  bed: 'M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15M7 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  bath: 'M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6.5a2 2 0 0 1 4 0M7.5 19 6.5 21M16.5 19l1 2',
+  toilet: 'M7 4h4v7M5 11h14a7 7 0 0 1-5 6.700V20H9v-2.300A7 7 0 0 1 5 11z',
+  area: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  check: 'M5 12.500 10 17l9-10',
+  grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
+  message: 'M4 5h16v11H10l-4.5 3.5V16H4zM8 9h8M8 12h5',
+  signout: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9.5',
 } as const;
 
 export type IconName = keyof typeof PATHS;

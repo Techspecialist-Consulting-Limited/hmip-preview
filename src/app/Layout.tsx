@@ -8,11 +8,10 @@ import { SiteHeader } from './SiteHeader';
 
 export function Layout() {
   const { pathname, hash, key } = useLocation();
-  const focused = ['/sign-in', '/register', '/recover'].includes(pathname);
   const navigationType = useNavigationType();
   const navigate = useNavigate();
   const account = useAccount();
-  const accountLink = account ? { label: 'My account', href: '/account' } : { label: 'Sign in', href: '/sign-in' };
+  const accountLink = account ? { label: 'My account', href: '/account', name: account.name } : { label: 'Sign in', href: '/sign-in' };
 
   // Scroll position. A new page opens at its top, a link with a hash glides to its target, and Back or Forward
   // returns to where the person was. Scrolling itself is never intercepted.
@@ -73,66 +72,24 @@ export function Layout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      {focused ? (
-        <footer className="h-footer h-footer--compact">
-          <div className="nds-container">
-            <img src={identity.logo} width={Math.round(36 * identity.logoRatio)} height={36} alt="" />
-            <p>© {new Date().getFullYear()} {identity.operator}</p>
-            <ul>
-              <li><a href="/homes">Find a property</a></li>
-              <li><a href="/about">About HMIP</a></li>
-              <li><a href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">Contact NMRC</a></li>
-            </ul>
-          </div>
-        </footer>
-      ) : (
       <footer className="h-footer">
         <div className="nds-container">
           <div className="h-footer__top">
             <div className="h-footer__brand">
               <div className="h-footer__logos">
-                <img src={identity.logo} width={Math.round(64 * identity.logoRatio)} height={64} alt={identity.logoAlt} />
-                <img src={identity.operatorLogo} width={Math.round(48 * identity.operatorLogoRatio)} height={48} alt={identity.operator} />
+                <img src={identity.logo} width={Math.round(48 * identity.logoRatio)} height={48} alt={identity.logoAlt} />
+                <img src={identity.operatorLogo} width={Math.round(36 * identity.operatorLogoRatio)} height={36} alt={identity.operator} />
               </div>
               <p>A platform of the {identity.operator} (NMRC).</p>
             </div>
-            <div className="h-footer__cols">
-              <nav aria-labelledby="f-property">
-                <h2 id="f-property">Property services</h2>
-                <ul>
-                  <li><a href="/homes">Find a property</a></li>
-                  <li><a href="/sell">List a property</a></li>
-                  <li><a href={accountLink.href}>{accountLink.label}</a></li>
-                </ul>
-              </nav>
-              <nav aria-labelledby="f-market">
-                <h2 id="f-market">Housing data</h2>
-                <ul>
-                  <li><a href="/market">Housing market overview</a></li>
-                  <li><a href="/market/data">Explore housing data</a></li>
-                  <li><a href="/market/prices">Compare property prices</a></li>
-                  <li><a href="/market/data-bank">Data Bank</a></li>
-                </ul>
-              </nav>
-              <nav aria-labelledby="f-help">
-                <h2 id="f-help">Help and resources</h2>
-                <ul>
-                  <li><a href="/finance">Home loans</a></li>
-                  <li><a href="/resources#guides">Housing guides</a></li>
-                  <li><a href="/resources#reports">Research and publications</a></li>
-                  <li><a href="/directory">Housing directory</a></li>
-                </ul>
-              </nav>
-              <nav aria-labelledby="f-hmip">
-                <h2 id="f-hmip">About HMIP</h2>
-                <ul>
-                  <li><a href="/about">About HMIP</a></li>
-                  <li><a href="/about#sources">Data sources</a></li>
-                  <li><a href="/about#credits">Photograph credits</a></li>
-                  <li><a href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">Contact NMRC</a></li>
-                </ul>
-              </nav>
-            </div>
+            {/* Only what the header does not offer. */}
+            <nav aria-label="Footer">
+              <ul>
+                <li><a href="/about#sources">Data sources</a></li>
+                <li><a href="/about#credits">Photograph credits</a></li>
+                <li><a href="https://nmrc.com.ng/" target="_blank" rel="noreferrer">Contact NMRC</a></li>
+              </ul>
+            </nav>
           </div>
           <div className="h-footer__bottom">
             <p>© {new Date().getFullYear()} {identity.operator}</p>
@@ -144,7 +101,6 @@ export function Layout() {
           </div>
         </div>
       </footer>
-      )}
     </div>
   );
 }

@@ -14,6 +14,17 @@ const NEXT_STEP = {
   rejected: ['Your account was not verified', '', 'Correct your details'],
 };
 
+function Count({ href, value, label, urgent }: { href: string; value: number; label: string; urgent?: boolean }) {
+  return (
+    <li>
+      <a href={href} data-urgent={urgent || undefined}>
+        <strong>{value}</strong>
+        <span>{label}</span>
+      </a>
+    </li>
+  );
+}
+
 export function Overview() {
   usePageTitle('Overview');
   const account = useWorkspace();
@@ -32,6 +43,7 @@ export function Overview() {
 
   const properties = propertyService.mine();
   const attention = properties.filter((p) => listingStatus(p).tone === 'action');
+  const online = properties.filter((p) => listingStatus(p).tone === 'live');
   const unanswered = enquiryService.mine().filter((e) => e.messages.at(-1)?.from === 'buyer');
 
   if (!properties.length) {
@@ -50,11 +62,11 @@ export function Overview() {
         <h1>Overview</h1>
         <Button href="/account/properties/new">Add a property</Button>
       </div>
-      {unanswered.length > 0 && (
-        <p className="h-callout">
-          <a className="nds-link" href="/account/enquiries">{unanswered.length === 1 ? '1 enquiry is waiting' : `${unanswered.length} enquiries are waiting`} for your reply</a>
-        </p>
-      )}
+      <ul className="h-counts">
+        <Count href="/account/properties" value={online.length} label={online.length === 1 ? 'Property buyers can see' : 'Properties buyers can see'} />
+        <Count href="/account/properties" value={attention.length} label={attention.length === 1 ? 'Property needs your action' : 'Properties need your action'} urgent={attention.length > 0} />
+        <Count href="/account/enquiries" value={unanswered.length} label={unanswered.length === 1 ? 'Enquiry waiting for your reply' : 'Enquiries waiting for your reply'} urgent={unanswered.length > 0} />
+      </ul>
       <h2 className="h-subheading">{attention.length ? 'Needs your action' : 'Recently updated'}</h2>
       <PropertyRows properties={attention.length ? attention : properties.slice(0, 3)} />
     </>

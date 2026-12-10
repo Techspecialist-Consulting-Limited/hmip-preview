@@ -188,7 +188,7 @@ export function Homes() {
       </div>
 
       <div className="nds-container h-body">
-      <div className="h-results-bar">
+      <div className="h-results-bar h-results-bar--homes">
         <p role="status">{results && summary}</p>
         {(!compact || showFilters) && (
           <Button variant="tertiary" size="sm" aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
@@ -196,6 +196,7 @@ export function Homes() {
           </Button>
         )}
         {filtered && <Button variant="tertiary" size="sm" onClick={clear}>Clear filters</Button>}
+        <Link className="nds-link h-results-bar__prices" to={`/market/prices${priceChoice()}`}>Compare property prices</Link>
         <Select id="sort" name="sort" label="Sort by" value={get('sort') || 'newest'} onChange={(e) => set('sort', e.target.value)}>
           <option value="newest">Newest</option>
           <option value="price-low">Lowest price</option>
@@ -212,8 +213,6 @@ export function Homes() {
           ))}
         </ul>
       )}
-
-      <p className="h-note"><Link className="nds-link" to={`/market/prices${priceChoice()}`}>Compare property prices</Link></p>
 
       <h2 className="nds-sr-only">Results</h2>
       {!results && <div className="h-pending" aria-busy="true" />}

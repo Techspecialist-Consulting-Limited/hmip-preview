@@ -22,7 +22,7 @@ export function Finance() {
     <section key="afford" id="afford" aria-labelledby="afford-title">
       <h2 id="afford-title">How much can you afford to spend on a home?</h2>
       <p>Enter your monthly income and savings to estimate your home budget.</p>
-      <AffordabilityFinder idPrefix="finance" />
+      <AffordabilityFinder idPrefix="finance" example />
     </section>
   );
   const loans = (
