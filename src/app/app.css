@@ -660,7 +660,7 @@ dialog::backdrop { animation: h-fade var(--h-dur-ui) var(--h-ease); }
 .h-header__bar { height: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--nds-spacing-400); }
 
 .h-brand { display: flex; align-items: center; gap: var(--nds-spacing-150); color: var(--nds-color-text-primary); text-decoration: none; min-width: 0; }
-.h-brand__logo { height: 3.75rem; width: auto; mix-blend-mode: multiply; transition: height var(--h-dur-ui) var(--h-ease); }
+.h-brand__logo { height: 4rem; width: auto; mix-blend-mode: multiply; transition: height var(--h-dur-ui) var(--h-ease); }
 .h-header[data-scrolled='true'] .h-brand__logo, .h-header[data-menu='true'] .h-brand__logo { height: 3rem; }
 /* The wordmark: the short name large, its full form beside it in two lines of the same height. */
 .h-brand__name { display: flex; align-items: center; gap: var(--nds-spacing-150); padding-left: var(--nds-spacing-150); border-left: 1px solid var(--nds-color-border-default); }

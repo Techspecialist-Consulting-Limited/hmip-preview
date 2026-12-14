@@ -7,9 +7,9 @@
 export const identity = {
   platformName: 'Housing Market Information Platform',
   operator: 'Nigeria Mortgage Refinance Company',
-  logo: '/images/brand/hmip-logo.jpg',
-  logoAlt: 'Nigeria Housing Data Centre logo',
-  logoRatio: 225 / 224,
+  logo: '/images/brand/nhdc-logo.jpg',
+  logoAlt: 'National Housing Data Center logo',
+  logoRatio: 506 / 640,
   operatorLogo: '/images/brand/nmrc-logo.svg',
   operatorLogoRatio: 6700 / 3990,
   coatOfArms: '',

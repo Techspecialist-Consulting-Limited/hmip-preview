@@ -116,8 +116,8 @@ with all sample data (`__DEMO__` in `vite.config.ts` is false there). Steps for 
 - **Affordability assumption**: repayments of up to one third of monthly income, applied to every loan. The source
   describes it as a general NHF limit.
 - **NHF deposit**: FMBN does not state one. The calculators use 10% and say so; NMRC or FMBN must confirm it.
-- **Branding**: `src/app/identity.ts` holds the logos. The HMIP logo is the Nigeria Housing Data Centre logo supplied by
-  the client (low resolution, 225 × 224 px; a vector file is needed). The NMRC logo is in the footer. The coat of arms
+- **Branding**: `src/app/identity.ts` holds the logos. The HMIP logo is the National Housing Data Center (NHDC) logo supplied by
+  the client (a 1254 × 1254 px image, trimmed and reduced for the site; a vector file would be sharper). The NMRC logo is in the footer. The coat of arms
   and the "official website" banner are switched off until NMRC confirms it may use them.
 - **Land registries**: none is listed in the directory because no registry site could be verified. NMRC should supply
   verified addresses.
